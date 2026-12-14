@@ -35,6 +35,8 @@ const config: Config = {
     locales: ["en"],
   },
 
+  plugins: ["./plugins/agentSkills.ts"],
+
   presets: [
     [
       "classic",
