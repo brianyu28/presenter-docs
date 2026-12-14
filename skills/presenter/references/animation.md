@@ -149,12 +149,16 @@ import { type Interpolator } from "presenter";
 const numericText: Interpolator<string> = {
   check: (value, property): value is string =>
     property === "text" && typeof value === "string" && !Number.isNaN(Number(value)),
-  interpolate: (from, to, progress) =>
-    String(Math.round(Number(from) + (Number(to) - Number(from)) * progress)),
+  interpolate: (from, to, progress) => {
+    const decimalPlaces = to.split(".")[1]?.length ?? 0;
+    return (Number(from) + (Number(to) - Number(from)) * progress).toFixed(decimalPlaces);
+  },
 };
 
 Animate(counter, { text: "100" }, { duration: 1500, interpolators: [numericText] });
 ```
+
+This keeps as many decimal places as the final text has, so `"1.50"` counts in hundredths. The text has to be only a number, so put units or a `%` in a separate `Text`.
 
 **Morph one path into another:**
 

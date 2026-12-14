@@ -19,7 +19,7 @@ type TextContent = string | ((TextUnit | string)[] | TextParagraph)[];
 | `fontFamily`    | `"sans-serif"`       | Can list fallbacks, separated by commas                            |
 | `fontSize`      | `100`                | Pixels                                                             |
 | `fontStyle`     | `FontStyle.NORMAL`   | Or `ITALIC`, `OBLIQUE`                                             |
-| `fontWeight`    | `FontWeight.NORMAL`  | `THIN` to `BLACK`, or a number                                     |
+| `fontWeight`    | `FontWeight.NORMAL`  | See [Font weights](#font-weights)                                  |
 | `letterSpacing` | `1`                  | **(0.10.1+)** `1` is normal, and `1.05` adds 5% of the font size   |
 | `ligatures`     | `false`              |                                                                    |
 | `lineSpacing`   | `1`                  | Multiplier                                                         |
@@ -28,6 +28,10 @@ type TextContent = string | ((TextUnit | string)[] | TextParagraph)[];
 | `opacity`       | `1`                  |                                                                    |
 
 For centered text with several lines, set both `anchor: Anchor.CENTER` and `alignment: Alignment.CENTER`.
+
+## Font weights
+
+`FontWeight` has `THIN` (100), `EXTRA_LIGHT` (200), `LIGHT` (300), `NORMAL` (400), `MEDIUM` (500), `SEMI_BOLD` (600), `BOLD` (700), `EXTRA_BOLD` (800), and `BLACK` (900). A weight that the font doesn't have is replaced with its closest one.
 
 ## Several lines
 

@@ -43,7 +43,17 @@ Scale these for other slide sizes. Lines and borders look right at 8–20 pixels
 - Use `Grid` for repeated items instead of working out each position.
 - Leave space empty. A slide doesn't need to be filled.
 
-Text width can't be measured while writing a slide. As a rough guide, a line of sans-serif text is about `0.5 × fontSize × characters` wide. Use that to plan, then check the rendered image.
+Text width can't be measured while writing a slide. As a rough guide, a line of sans-serif text is about `0.5 × fontSize × characters` wide, or `0.55` if it's bold. Use that to plan, then check the rendered image.
+
+For a bold title on one line, with 240-pixel margins on a 3840-pixel slide, that's at most:
+
+| `fontSize` | Characters |
+| ---------- | ---------- |
+| 180        | 33         |
+| 200        | 30         |
+| 230        | 26         |
+
+Count the characters in each title before choosing a size, since every slide's title should be the same size. Shorten a title that's too long, or wrap all of them with `width` and leave room for two lines.
 
 ## Color and type
 

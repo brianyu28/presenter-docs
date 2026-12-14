@@ -21,10 +21,10 @@ Those types are also the best source for exact property names and defaults in an
 
 ## Workflow
 
-1. **Set up.** For a new presentation, run `npm create presenter my-talk`. It creates `my-talk/` and installs its packages, without asking questions if a name is included. Install `skia-canvas` too, which is needed to check slides and to export. Give the presentation a proper `title` in `src/presentation.ts` and `index.html`, since exported files are named after it, and replace the sample `TitleSlide.ts`. In an existing project, read the theme, `size.ts`, and two or three slides, and follow their conventions.
+1. **Set up.** For a new presentation, run `npm create presenter my-talk`. It creates `my-talk/` and installs its packages, without asking questions if a name is included. Install `skia-canvas` too, which is needed to check slides and to export. Commands here use npm, but if the project has another package manager's lockfile, such as `pnpm-lock.yaml`, install packages with that instead. Give the presentation a proper `title` in `src/presentation.ts` and `index.html`, since exported files are named after it, and replace the sample `TitleSlide.ts`. In an existing project, read the theme, `size.ts`, and two or three slides, and follow their conventions.
 2. **Plan.** List the slides with the one point each makes and what appears at each build. For a whole deck, share the outline with the user before building it if the content or direction is uncertain.
 3. **Write slides.** Use one file per slide in `src/slides/`, and add each to `src/presentation.ts`. Put shared colors, fonts, and text styles in one place, such as `src/theme.ts`.
-4. **Type check.** Run `npx tsc --noEmit`. It catches misspelled and unsupported properties.
+4. **Type check.** Run `npx tsc --noEmit`, and fix any errors before rendering. It catches misspelled and unsupported properties.
 5. **Render and look.** See [Checking slides](#checking-slides). Fix what's wrong, then render again.
 6. **Export, if they asked for a file.** A PDF or PowerPoint file only has the *final* build of each slide unless others are marked with `isKey`, so mark the important steps of animated slides first. See [references/exporting.md](references/exporting.md), then check the exported file.
 7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`.
@@ -107,7 +107,11 @@ export const ResponseTimeSlide = Slide({
 node <skill-directory>/scripts/render-slides.mjs --slides 3,5-7 --all-builds --sheet --output /tmp/slides
 ```
 
-Leave out `--slides` for the whole deck, and `--all-builds` for only the builds that would be exported. `--sheet` adds `sheet.png`, with every image on one page. Use the sheet to find problems with layout and the order of builds, then open full images to check small text and contrast. It works with 0.7.0 and later, and needs `skia-canvas`. Installing that in an existing project adds a dependency, so mention it. If it can't be installed, look at the slides with a browser tool while `npm run serve` is running.
+Leave out `--slides` for the whole deck, and `--all-builds` for only the builds that would be exported. `--sheet` adds contact sheets with up to 12 images each: `sheet.png`, or `sheet-01.png` and so on if there are more. Use the sheets to find problems with layout and the order of builds, then open full images to check small text and contrast.
+
+The script also lists text that's past an edge of the slide, or within 150 pixels of its left or right. Fix what it lists unless it's intentional, but still look at the images, since it doesn't notice text that overlaps something else. `--margin` changes the distance.
+
+It works with 0.7.0 and later, and needs `skia-canvas`. Installing that in an existing project adds a dependency, so mention it. If it can't be installed, look at the slides with a browser tool while `npm run serve` is running.
 
 Check every build for:
 
@@ -116,7 +120,7 @@ Check every build for:
 - Anything visible before its build, or still hidden after it, including a title that gives away the answer
 - Text that's too small or too low in contrast to read from the back of a room
 
-Still images can't show timing. Review durations in the code, and ask the user to watch important animations.
+To check movement, add `--frames 3` for images at 3 evenly spaced moments during each build, named like `slide-03-build-02-at-00400ms.png`. Use it with `--slides` on slides where things move, count, or happen in sequence. Look for objects that cross or cover each other, old and new text showing at once, and steps in the wrong order. Images still can't show whether the pacing feels right, so ask the user to watch important animations.
 
 3D scenes are left out of these images. Use `npx presenter export images` for those.
 
