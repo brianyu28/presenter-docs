@@ -96,3 +96,17 @@ Presenter.js offers concise helper functions for common types of object transiti
 - `FadeIn(object)` and `FadeOut(object)` animate setting `opacity` to `1` or `0`.
 
 <AnimationUtilities />
+
+## Playing the first build automatically
+
+Normally, advancing to a slide shows its starting state, and advancing again
+plays its first build. Set `autoPlayFirstBuild` to play the first build as soon
+as you advance to the slide:
+
+```typescript
+export const DetailSlide = Slide({
+  objects: [box, label],
+  animations: [Animate(box, { x: 500 }), FadeIn(label)],
+  autoPlayFirstBuild: true,
+});
+```

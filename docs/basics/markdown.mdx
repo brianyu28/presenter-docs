@@ -1,0 +1,93 @@
+---
+sidebar_position: 3.5
+---
+
+import MarkdownText from "@site/src/demos/MarkdownText";
+import MarkdownThemes from "@site/src/demos/MarkdownThemes";
+
+# Markdown
+
+For longer text, `Markdown` creates a `Text` object from
+[Markdown](https://commonmark.org/help/) instead of individual lines and
+`TextUnit`s. Import it from `presenter/markdown`:
+
+<MarkdownText />
+
+`Markdown` accepts all of the same properties as [`Text`](/docs/basics/text),
+and the result can be used and animated like any other text, including with
+`Text.writeOn`.
+
+Usually, you'll want to set a `width`. As in other Markdown, a line break in the
+middle of a paragraph is treated as a space, so without a `width` each paragraph
+is a single line. To start a new line within a paragraph, end the previous line
+with a backslash or two spaces.
+
+Markdown can be indented to match the code around it, as long as it starts on
+the line after the opening backtick.
+
+## What's supported
+
+- Headings, from `#` to `######`
+- Paragraphs, with `**bold**`, `*italic*`, `` `code` ``, and links
+- Bulleted, numbered, and nested lists, and task lists like `- [x] Done`
+- Quotes and code blocks
+
+Links can be styled but not clicked, and code blocks aren't highlighted. Tables,
+images, strikethrough, and HTML are shown as plain text, and horizontal rules
+are left out. In PowerPoint exports, bullets and numbers are always the same
+color as the text next to them.
+
+## Themes
+
+Use `theme` to change how each kind of element looks. Anything that you don't
+include keeps its default style.
+
+<MarkdownThemes />
+
+| Element                      | Styles                                                       |
+| ---------------------------- | ------------------------------------------------------------ |
+| `h1`, `h2`, ... `h6`         | Text styles, `scale`, `spaceBefore`                          |
+| `paragraph`, `codeBlock`     | Text styles, `scale`, `spaceBefore`                          |
+| `list`                       | Text styles, `scale`, `spaceBefore`, `indent`, and `bullets` |
+| `marker` (bullets, numbers)  | Text styles, `scale`                                         |
+| `quote`                      | Text styles, `scale`, `indent`                               |
+| `strong`, `emphasis`, `code` | Text styles, `scale`                                         |
+| `link`                       | Text styles, `scale`                                         |
+
+- **Text styles** are the properties of
+  [`TextStyle`](/docs/objects/text#textstyle), such as `color`, `fontFamily`,
+  and `fontWeight`.
+- `scale` is the size relative to the surrounding text. For example, an `h1`
+  with a `scale` of `2` is twice as large as the text's `fontSize`.
+- `spaceBefore` and `indent` are multiples of the text's `fontSize`.
+- `bullets` lists the bullet to use for each level of nested lists.
+
+Since sizes are relative, changing `fontSize` resizes everything. They're
+calculated when the text is created, though, so animating `fontSize` won't
+resize headings. To animate the size of all of the text, put it in a
+[`Group`](/docs/basics/groups) and animate the group's `scale`.
+
+To use the same theme throughout a presentation, create a function of your own:
+
+```typescript
+import { Markdown, type MarkdownProps } from "presenter/markdown";
+
+export function Notes(source: string, props: MarkdownProps = {}) {
+  return Markdown(source, { fontSize: 100, width: 3200, theme, ...props });
+}
+```
+
+## Changing the text
+
+`parseMarkdown` returns just the [`TextContent`](/docs/objects/text), which is
+useful for changing the text of an existing object. Include the same `fontSize`
+and `theme` as the original:
+
+```typescript
+import { Update } from "presenter";
+import { parseMarkdown } from "presenter/markdown";
+
+Update(notes, {
+  text: parseMarkdown("# A different heading", { fontSize: 130, theme }),
+});
+```

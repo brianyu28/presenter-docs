@@ -6,10 +6,6 @@ import ThreeContent from "@site/src/demos/ThreeContent";
 
 # Rendering 3D
 
-:::note
-3D support in Presenter.js is new as of v0.10.0 and this documentation is not yet complete.
-:::
-
 Presenter also supports rendering 3D content (including custom 3D models) via
 Three.js. To render 3D content in Presenter.js, complete the following steps.
 
@@ -46,18 +42,15 @@ const renderer = new BrowserCanvasRenderer({
 
 ## Notes
 
-3D rendering relies on WebGL, which is only available in browser contexts.
-Node-based rendering (e.g. rendering to PDF or rendering to images) won't
-include 3D content.
+3D rendering relies on WebGL, which is only available in browsers. The
+[`presenter export` command](/docs/basics/exporting#exporting-3d-scenes) handles
+this by using Chrome to draw 3D scenes.
 
-To address this, Presenter.js offers two options:
+If you're exporting from a script of your own, 3D scenes aren't included by
+default. Either:
 
-- Add `THREE_FALLBACK_OBJECT_RENDERERS` or
-  `THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS` to your presentation's
-  `objectRenderers` when exporting. These renderers will render a image
-  placeholder of your choice for any 3D content.
-  - You can use `installThreeSceneCaptureApi` to capture a 3D scene as an image
-    and then use that image as the placeholder. -
-- Use `BrowserImageRenderer` to render your presentation to images in a browser
-  context, which will include 3D content. This can be automated using tools like
-  Puppeteer or Playwright.
+- Add `THREE_FALLBACK_OBJECT_RENDERERS` to the renderer's `objectRenderers`, or
+  `THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS` for PowerPoint, to use an image of
+  your choice in place of each scene. You can use `installThreeSceneCaptureApi`
+  to save a scene as an image.
+- Use `BrowserImageRenderer` to export images from a browser.

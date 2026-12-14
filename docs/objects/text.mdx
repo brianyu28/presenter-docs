@@ -21,6 +21,7 @@ See the [Text Basics](/docs/basics/text) guide for an introduction to `Text` in 
 | `lineSpacing` | `number`         | Relative amount of space between lines       | `1`                            |
 | `opacity`     | `number`         | Opacity of text                              | `1`                            |
 | `text`        | `TextContent`    | Text to render on slide                      | `""`                           |
+| `width`       | `number \| null` | Width at which text wraps                    | `null` (doesn't wrap)          |
 | `x`           | `number`         | Horizontal position of text                  | `0`                            |
 | `y`           | `number`         | Vertical position of text                    | `0`                            |
 
@@ -41,7 +42,7 @@ properties:
 | `subscript`   | `boolean`              | Whether to render text as superscript            | `false`             |
 | `superscript` | `boolean`              | Whether to render text as subscript              | `false`             |
 
-## `TextContent` and `TextUnit`
+## `TextContent`, `TextUnit`, and `TextParagraph`
 
 The text content of a `Text` object has type `TextContent`. `TextContent` can
 either be a `string` (representing a single line of text with consistent
@@ -52,6 +53,19 @@ If `TextContent` is an array of lines of text, each line itself is an array of
 styling as the `Text` object overall. A `TextUnit` represents part of a line
 that can have different text styling.
 
+A line can also be a `TextParagraph`, which supports the properties below.
+Create one with `TextParagraph(content, properties)`, where `content` is a
+`string` or an array of `TextUnit | string`.
+
+| Property       | Type                         | Description                                         | Default |
+| -------------- | ---------------------------- | --------------------------------------------------- | ------- |
+| `indent`       | `number`                     | Pixels to the left of the paragraph                 | `0`     |
+| `marker`       | `TextUnit \| string \| null` | Bullet or number beside the first line              | `null`  |
+| `markerIndent` | `number`                     | Pixels to the left of the marker                    | `0`     |
+| `spaceBefore`  | `number`                     | Extra pixels above the paragraph, unless it's first | `0`     |
+
+Markers aren't included in a text's `length`.
+
 The full TypeScript types are given below:
 
 ```typescript
@@ -59,5 +73,13 @@ interface TextUnit extends Partial<TextStyle> {
   text: string;
 }
 
-type TextContent = string | (TextUnit | string)[][];
+interface TextParagraph {
+  units: readonly (TextUnit | string)[];
+  indent: number;
+  marker: TextUnit | string | null;
+  markerIndent: number;
+  spaceBefore: number;
+}
+
+type TextContent = string | ((TextUnit | string)[] | TextParagraph)[];
 ```

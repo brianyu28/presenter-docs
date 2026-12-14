@@ -6,6 +6,8 @@ import SimpleText from "@site/src/demos/SimpleText";
 import TextAlignment from "@site/src/demos/TextAlignment";
 import RichText from "@site/src/demos/RichText";
 import WriteOnText from "@site/src/demos/WriteOnText";
+import WrappedText from "@site/src/demos/WrappedText";
+import BulletedText from "@site/src/demos/BulletedText";
 
 # Text
 
@@ -29,6 +31,8 @@ Common text properties include:
   number can be used to specify the weight directly (e.g. `400` for normal,
   `700` for bold).
 - `lineSpacing`: Number indicating space between lines. Defaults to `1`.
+- `width`: Number describing the width in pixels to wrap text at. By default, text
+  doesn't wrap.
 
 ## Length and write-on text
 
@@ -51,11 +55,17 @@ you.
 
 ## Multi-line and rich text
 
-A plain string creates one line. For multiple lines, pass an array of rows.
-Each row is an array containing strings, `TextUnit`s, or both:
+Use `\n` in a string to start a new line:
 
 ```typescript
-import { Color, FontWeight Text, TextUnit } from "presenter";
+Text("First line\nSecond line");
+```
+
+To style parts of the text, pass an array of rows. Each row is an array
+containing strings, `TextUnit`s, or both:
+
+```typescript
+import { Color, FontWeight, Text, TextUnit } from "presenter";
 
 Text([
   ["First line"],
@@ -76,6 +86,43 @@ and length.
 
 <RichText />
 
+## Wrapping text
+
+Text stays on one line by default, no matter how long it is. Set `width` to wrap
+it automatically:
+
+<WrappedText />
+
+The text is always exactly `width` pixels wide, even if its lines are shorter, so
+`anchor` and `alignment` are relative to that width. Lines break at spaces and
+after hyphens, and a word is only split if it doesn't fit on a line by itself. Use
+`\n` or multiple rows to start a new line yourself.
+
+Wrapping works along with `length`: words won't move between lines as text is
+written on. The `width` can also be animated.
+
+Text wraps in the same way in exported PDFs and images. In PowerPoint, text is
+wrapped by PowerPoint itself so that you can still edit it, which can
+occasionally put a word on a different line.
+
+## Paragraphs and lists
+
+Use a `TextParagraph` in place of a row to indent it, add space above it, or give
+it a bullet:
+
+<BulletedText />
+
+- `indent`: Pixels to the left of the text.
+- `marker`: A bullet or number to show beside the first line. Can be a string or
+  a `TextUnit`.
+- `markerIndent`: Pixels to the left of the marker. Defaults to `0`.
+- `spaceBefore`: Extra pixels above the paragraph, unless it's the first one.
+
+Lines that wrap line up with the text above them, rather than with the marker.
+
+For longer text with headings and lists, consider using
+[Markdown](/docs/basics/markdown) instead.
+
 ## Alignment
 
 Use `alignment` to align lines inside a text block:
@@ -89,8 +136,8 @@ Text([["Short"], ["A much longer line"]], {
 ```
 
 `Alignment.LEFT` is the default. `Alignment.CENTER` and `Alignment.RIGHT`
-position shorter lines relative to the widest line in the block. This differs
-from `anchor`, which positions the entire text block relative to its `x` and
-`y` coordinates.
+position shorter lines relative to the widest line in the block, or to the
+text's `width` if it has one. This differs from `anchor`, which positions the
+entire text block relative to its `x` and `y` coordinates.
 
 <TextAlignment />

@@ -4,16 +4,80 @@ sidebar_position: 7
 
 # Exporting
 
-Presenter.js includes Node.js renderers for exporting presentations. Import
-them from `presenter/export` and run them in a Node script rather than in the
-browser.
+Presentations can be exported as a PDF, PowerPoint file, images, or speaker
+notes by running a command from the presentation's directory:
+
+| Command                           | Output                                            |
+| --------------------------------- | ------------------------------------------------- |
+| `npx presenter export pdf`        | A PDF with a page for each key build              |
+| `npx presenter export powerpoint` | A PowerPoint file with a slide for each key build |
+| `npx presenter export images`     | An image of each key build                        |
+| `npx presenter export frames`     | An image of every frame, including animations     |
+| `npx presenter export notes`      | Speaker notes alongside images of each key build  |
+
+Presentations made with `npm create presenter` also have these as scripts, such
+as `npm run export:pdf`. Files are saved to an `exports` directory by default.
+
+## Installing export packages
+
+Exporting requires [skia-canvas](https://skia-canvas.org), which isn't
+installed by default:
+
+```bash
+npm install skia-canvas
+```
+
+Exporting to PowerPoint also requires
+[PptxGenJS](https://gitbrent.github.io/PptxGenJS/):
+
+```bash
+npm install skia-canvas pptxgenjs
+```
+
+Notes are created as a [Typst](https://typst.app/) document, which is converted
+to a PDF if you have Typst installed.
+
+## Options
+
+Add options to the end of a command, or run `npx presenter --help` to see them
+all:
+
+```bash
+npx presenter export images --format jpeg --output slides
+npx presenter export frames --fps 60
+```
+
+When using an npm script, include an extra `--` before any options, as in
+`npm run export:images -- --format jpeg`.
+
+To change the defaults, add a `presenter.config.ts` file to your presentation:
+
+```typescript
+import type { ExportConfig } from "presenter/export";
+
+export default {
+  author: "Your Name",
+  outputDirectory: "~/Downloads",
+} satisfies ExportConfig;
+```
+
+The config can also include `objectRenderers` for custom objects, or a
+`presentation` if yours isn't exported by `src/presentation.ts`.
+
+## Exporting 3D scenes
+
+[3D scenes](/docs/advanced/three) can only be drawn by a browser, so exporting
+them requires Chrome or a similar browser to be installed. The command opens it
+in the background to draw each scene, and then adds the results to the export.
+If your browser isn't found, set the `CHROME_PATH` environment variable to its
+location.
 
 ## Key builds
 
 Typically when exporting a presentation, the intent is to capture meaningfully
 different slide states, not necessarily every single animation. By default, only
 the final state of each slide is considered "key", so only the final state of
-each slide shows up in exported images or PDFs.
+each slide shows up in exported images, PDFs, or PowerPoint files.
 
 You can customize for any particular slide which builds are "key" and will
 therefore be included in exports.
@@ -38,7 +102,12 @@ const slide = Slide({
 - `isKey: true` on an animation includes the state after that build.
 - `isAllKey` on a slide treats every build as a key build.
 
-## Exporting Images
+## Exporting from a script
+
+For more control over an export, import a renderer from `presenter/export` and
+use it in a Node.js script of your own.
+
+### Images
 
 `ImageRenderer` writes one image for each key build:
 
@@ -60,7 +129,10 @@ project directory.
 For frame-by-frame output, set `isAnimatedExport: true` and configure
 `framesPerSecond` and `animationHoldFrames`.
 
-## Exporting to PDF
+Images are exported in parallel. Set `concurrency` to change how many are
+exported at once.
+
+### PDF
 
 `PDFRenderer` writes every key build as a page of a PDF document:
 
@@ -73,7 +145,25 @@ await new PDFRenderer({
 }).save("dist/slides.pdf");
 ```
 
-## Exporting Presenter Notes
+### PowerPoint
+
+`PowerPointRenderer` writes every key build as a slide of a PowerPoint file,
+including any speaker notes:
+
+```typescript
+import { PowerPointRenderer } from "presenter/export";
+
+await new PowerPointRenderer({
+  presentation,
+  resourcePathPrefix: process.cwd(),
+}).save("dist/slides.pptx");
+```
+
+Text, images, and common shapes can be edited in PowerPoint. Anything that
+PowerPoint can't show in the same way, such as a rotated group or a custom
+object, is added as an image instead.
+
+### Speaker notes
 
 `NotesRenderer` creates slide images and a [Typst document](https://typst.app/)
 containing the speaker notes associated with each key build:
