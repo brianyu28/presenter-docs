@@ -9,13 +9,13 @@ Presenter.js presentations are TypeScript projects. A presentation is a list of 
 
 ## Check the version first
 
-This skill covers Presenter.js up to **0.11.0**. In an existing project, check what's installed before writing any code:
+This skill covers Presenter.js up to **0.12.0**. In an existing project, check what's installed before writing any code:
 
 ```bash
 npm ls presenter
 ```
 
-If it's older than 0.11.0, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.11.0, the types in `node_modules/presenter/dist` are more current than this skill.
+If it's older than 0.12.0, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.12.0, the types in `node_modules/presenter/dist` are more current than this skill.
 
 Those types are also the best source for exact property names and defaults in any version.
 
@@ -27,7 +27,7 @@ Those types are also the best source for exact property names and defaults in an
 4. **Type check.** Run `npx tsc --noEmit`, and fix any errors before rendering. It catches misspelled and unsupported properties.
 5. **Render and look.** See [Checking slides](#checking-slides). Fix what's wrong, then render again.
 6. **Export, if they asked for a file.** A PDF or PowerPoint file only has the *final* build of each slide unless others are marked with `isKey`, so mark the important steps of animated slides first. See [references/exporting.md](references/exporting.md), then check the exported file.
-7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`.
+7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`. If they'd like to adjust slides by hand, they can run `npx presenter-editor` to open the visual editor, which saves its changes to the same source files. It works with 0.11.0 and later.
 
 ## Project structure
 

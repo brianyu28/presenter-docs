@@ -2,6 +2,7 @@ import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import CommandBlock from "@site/src/components/CommandBlock";
 import HomepageFeatures from "@site/src/components/HomepageFeatures";
+import HomepageWorkflows from "@site/src/components/HomepageWorkflows";
 import Heading from "@theme/Heading";
 import Layout from "@theme/Layout";
 import clsx from "clsx";
@@ -42,6 +43,7 @@ export default function Home(): ReactNode {
       <HomepageHeader />
       <main>
         <HomepageFeatures />
+        <HomepageWorkflows />
       </main>
     </Layout>
   );

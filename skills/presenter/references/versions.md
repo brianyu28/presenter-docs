@@ -4,6 +4,7 @@ Check the installed version with `npm ls presenter`. Presenter.js is before 1.0,
 
 | Version | Added                                                                                                       | Before it                                                        |
 | ------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 0.12.0  | `presenter edit` command, which needs the `presenter-editor` package                                        | Run `npx presenter-editor`, which works with 0.11.0 and later    |
 | 0.11.0  | `Text` `width` (wrapping)                                                                                   | Split lines into rows by hand                                    |
 | 0.11.0  | `\n` in text                                                                                                | Use an array of rows                                             |
 | 0.11.0  | `TextParagraph`                                                                                             | Use a separate `Text` for each bullet and its text               |

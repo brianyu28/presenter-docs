@@ -61,3 +61,29 @@
   white-space: nowrap;
   border: 0;
 }
+
+.surface {
+  max-width: 100%;
+  margin-top: 0;
+  border-color: var(--ifm-color-emphasis-300);
+  background: var(--ifm-code-background);
+  color: var(--ifm-font-color-base);
+}
+
+.surface .copyButton {
+  border-color: var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-primary);
+}
+
+.surface .copyButton:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.surface .copyButtonCopied {
+  color: var(--ifm-color-success);
+}
+
+.surface .copyButton:focus-visible {
+  outline-color: var(--ifm-color-primary);
+}

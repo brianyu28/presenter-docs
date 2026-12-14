@@ -5,6 +5,8 @@ import styles from "./CommandBlock.module.css";
 
 type CommandBlockProps = {
   command: string;
+  /** Whether it's on the homepage's colored banner or an ordinary background */
+  variant?: "banner" | "surface";
 };
 
 function ClipboardIcon(): ReactNode {
@@ -54,7 +56,10 @@ function CheckIcon(): ReactNode {
   );
 }
 
-export default function CommandBlock({ command }: CommandBlockProps): ReactNode {
+export default function CommandBlock({
+  command,
+  variant = "banner",
+}: CommandBlockProps): ReactNode {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -64,7 +69,12 @@ export default function CommandBlock({ command }: CommandBlockProps): ReactNode 
   };
 
   return (
-    <div className={styles.commandBlock}>
+    <div
+      className={clsx(
+        styles.commandBlock,
+        variant === "surface" && styles.surface,
+      )}
+    >
       <code>{command}</code>
       <button
         aria-label={`Copy ${command} command`}
