@@ -9,13 +9,13 @@ Presenter.js presentations are TypeScript projects. A presentation is a list of 
 
 ## Check the version first
 
-This skill covers Presenter.js up to **0.12.0**. In an existing project, check what's installed before writing any code:
+This skill covers Presenter.js up to **0.12.1**. In an existing project, check what's installed before writing any code:
 
 ```bash
 npm ls presenter
 ```
 
-If it's older than 0.12.0, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.12.0, the types in `node_modules/presenter/dist` are more current than this skill.
+If it's older than 0.12.1, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.12.1, the types in `node_modules/presenter/dist` are more current than this skill.
 
 Those types are also the best source for exact property names and defaults in any version.
 
@@ -87,7 +87,7 @@ export const ResponseTimeSlide = Slide({
 ## Core rules
 
 - **Coordinates are pixels** on a 3840×2160 slide by default, so sizes are about twice what they'd be at 1080p. `(0, 0)` is the top left. `position(0.5, 0.5)` returns `{ x, y }` for a proportion of the slide, and `scaleX` and `scaleY` return one number.
-- **`anchor`** is the point of the object placed at `(x, y)`. It defaults to `Anchor.TOP_LEFT` for every object, including circles.
+- **`anchor`** is the point of the object placed at `(x, y)`. It defaults to `Anchor.TOP_LEFT` for every object except `Circle`, whose `(x, y)` is its center.
 - **Order is layering.** Later objects are drawn over earlier ones.
 - **Each entry in `animations` is one build**, played by one press of the arrow key. A nested array is one build whose animations start together.
 - **Objects are never mutated.** Animations refer to the exact object in the slide's `objects`. A copy made with `{ ...title }` is a different object, and animating it does nothing.

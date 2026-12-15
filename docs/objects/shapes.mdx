@@ -41,22 +41,22 @@ The full list of available `Rectangle` properties is below:
 
 ## Circle
 
-Set the center with `x` and `y`, then use `radius` for size.
+Set the center with `x` and `y`, then use `radius` for size. To place a different point of the circle at `(x, y)`, like its top left, set `anchor`.
 
 The full list of available `Circle` properties is below:
 
-| Property      | Type             | Description                                   | Default           |
-| ------------- | ---------------- | --------------------------------------------- | ----------------- |
-| `anchor`      | `Anchor`         | Defines which point of shape sits at `(x, y)` | `Anchor.TOP_LEFT` |
-| `drawn`       | `number`         | Proportion of the shape that is drawn         | `1`               |
-| `description` | `string \| null` | Accessible description of shape               | `null`            |
-| `fillColor`   | `Color`          | Color of shape's fill                         | `Color.BLACK`     |
-| `opacity`     | `number`         | Opacity of shape                              | `1`               |
-| `radius`      | `number`         | Radius of circle, in pixels                   | `50`              |
-| `strokeColor` | `Color`          | Color of shape's border                       | `Color.BLACK`     |
-| `strokeWidth` | `number`         | Size of shape's border in pixels              | `0`               |
-| `x`           | `number`         | Horizontal position of shape                  | `0`               |
-| `y`           | `number`         | Vertical position of shape                    | `0`               |
+| Property      | Type             | Description                                   | Default         |
+| ------------- | ---------------- | --------------------------------------------- | --------------- |
+| `anchor`      | `Anchor`         | Defines which point of shape sits at `(x, y)` | `Anchor.CENTER` |
+| `drawn`       | `number`         | Proportion of the shape that is drawn         | `1`             |
+| `description` | `string \| null` | Accessible description of shape               | `null`          |
+| `fillColor`   | `Color`          | Color of shape's fill                         | `Color.BLACK`   |
+| `opacity`     | `number`         | Opacity of shape                              | `1`             |
+| `radius`      | `number`         | Radius of circle, in pixels                   | `50`            |
+| `strokeColor` | `Color`          | Color of shape's border                       | `Color.BLACK`   |
+| `strokeWidth` | `number`         | Size of shape's border in pixels              | `0`             |
+| `x`           | `number`         | Horizontal position of shape                  | `0`             |
+| `y`           | `number`         | Vertical position of shape                    | `0`             |
 
 ## Polygon
 

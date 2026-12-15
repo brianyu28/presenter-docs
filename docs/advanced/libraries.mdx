@@ -58,10 +58,13 @@ npm create presenter my-presentation -- --theme ./my-library
 npm create presenter my-presentation -- --theme @scope/my-library
 ```
 
-Files in the library's `starter` directory are added to the new presentation,
-replacing any default files with the same name. For example,
-`starter/src/presentation.ts` replaces `src/presentation.ts`. Only include files
-that are different from the defaults.
+Files in the library's `starter` directory are added to the new presentation in
+place of the default starter files, which are `src/presentation.ts`,
+`src/size.ts`, and `src/slides/TitleSlide.ts`. A starter only gets the files it
+includes, so it can leave out any of these, but it needs a `src/presentation.ts`
+that exports `presentation`, since `src/main.ts` imports it. A starter can also
+replace other files, like `index.html`. Without a `starter` directory, the
+presentation gets the default starter files.
 
 Starter files can use `{{ projectTitle }}` and `{{ projectName }}`, which are
 replaced with the new presentation's title and name.

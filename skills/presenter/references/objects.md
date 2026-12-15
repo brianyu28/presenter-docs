@@ -31,14 +31,14 @@ To animate a color in from nothing, start from `Transparent(color)`, which is th
 
 ```typescript
 Rectangle({ x: 200, y: 200, width: 800, height: 400, cornerRadius: 30, fillColor: blue });
-Circle({ x: 1920, y: 1080, radius: 200, anchor: Anchor.CENTER, fillColor: blue });
+Circle({ x: 1920, y: 1080, radius: 200, fillColor: blue });
 Polygon({ points: [{ x: 0, y: 0 }, { x: 400, y: 0 }, { x: 200, y: 300 }], fillColor: blue });
 ```
 
 All three have `fillColor` (default black), `strokeColor` (default black), `strokeWidth` (default `0`), and `drawn` (default `1`).
 
 - For an outline only, use `fillColor: Color.TRANSPARENT` with a `strokeWidth`.
-- A circle's default anchor is the top left of its bounding box, so almost always set `anchor: Anchor.CENTER`.
+- A circle's `x` and `y` are its center. Other anchors, like `Anchor.TOP_LEFT`, work from Presenter.js 0.12.1, and earlier versions ignore them.
 - A polygon has no `x` or `y`. Its points are slide coordinates. Put it in a `Group` to move it.
 
 ## Line and Arrow
@@ -165,7 +165,7 @@ Write a function that returns a group. If parts need to be animated, return thos
 
 ```typescript
 export function Server(name: string, props: { x: number; y: number }) {
-  const status = Circle({ x: 560, y: 60, radius: 24, anchor: Anchor.CENTER, fillColor: green });
+  const status = Circle({ x: 560, y: 60, radius: 24, fillColor: green });
   const group = Group(
     [
       Rectangle({ width: 620, height: 360, cornerRadius: 30, fillColor: theme.surface }),

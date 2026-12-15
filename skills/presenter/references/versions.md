@@ -47,3 +47,4 @@ Suggest an upgrade if a newer feature would make the work much easier, but let t
 2. From before 0.8.0, rename the properties above. `npx tsc --noEmit` finds them.
 3. From before 0.9.4, look closely at text. Its vertical position and line spacing were corrected in 0.9.0, 0.9.1, and 0.9.4, so it may move slightly.
 4. From before 0.11.0, install `skia-canvas` and, for PowerPoint, `pptxgenjs`. They're no longer included. Any `\n` in text now starts a new line.
+5. From before 0.12.1, check circles that set an `anchor` other than `Anchor.CENTER`. It used to be ignored, so those circles move.

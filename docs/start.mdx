@@ -83,7 +83,7 @@ In this `Text` object, we're specifying the following properties:
 - `x` and `y` specify where on the slide the object should render. `0, 0` is the upper-left corner of the slide,
   and the lower-right corner is `3840, 2160` by default.
   - Here, the `position` helper function is a shorthand for specifying `x` and `y` relative to the size of the presentation. `position(0.5, 0.5)` is the center of the slide.
-- `anchor` specifies how to position the object relative to its `x` and `y` coordinates. Objects by default use `Anchor.TOP_LEFT`, which places the upper-left part of the object at its specified coordinates. `Anchor.CENTER` ensures the text shows up perfectly centered on screen.
+- `anchor` specifies how to position the object relative to its `x` and `y` coordinates. Most objects use `Anchor.TOP_LEFT` by default, which places the upper-left part of the object at its specified coordinates. Circles are the exception, and are centered by default. `Anchor.CENTER` ensures the text shows up perfectly centered on screen.
 - `fontSize` specifies how large to render the text.
 
 `Text` also supports other properties like `color`, `opacity`, `fontFamily`, and `fontWeight`.
