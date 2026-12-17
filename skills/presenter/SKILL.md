@@ -27,7 +27,7 @@ Those types are also the best source for exact property names and defaults in an
 4. **Type check.** Run `npx tsc --noEmit`, and fix any errors before rendering. It catches misspelled and unsupported properties.
 5. **Render and look.** See [Checking slides](#checking-slides). Fix what's wrong, then render again.
 6. **Export, if they asked for a file.** A PDF or PowerPoint file only has the *final* build of each slide unless others are marked with `isKey`, so mark the important steps of animated slides first. See [references/exporting.md](references/exporting.md), then check the exported file.
-7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`. If they'd like to adjust slides by hand, they can run `npx presenter-editor` to open the visual editor, which saves its changes to the same source files. It needs 0.13.0 or later, or use `npx presenter-editor@0.2.0` for 0.11 or 0.12.
+7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`. If they'd like to adjust slides by hand, they can run `npx presenter-editor` to open the visual editor, which saves its changes to the same source files. It works with 0.11.0 or later.
 
 ## Project structure
 
