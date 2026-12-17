@@ -39,7 +39,7 @@ Scale these for other slide sizes. Lines and borders look right at 8–20 pixels
 - Keep margins of at least 200 pixels on each side, and use the same ones on every slide.
 - Put titles in the same place on every slide. Use pixels for margins, and `position` or `scaleX` and `scaleY` for proportions of the slide.
 - Calculate positions from other objects or shared constants, such as `y: card.y + card.height / 2`, so things stay aligned when one of them moves.
-- Center a label in a box by giving it `anchor: Anchor.CENTER` at the box's center. Put both in a `Group` if they move together.
+- For a label in a box, give the `Text` its own box **(0.13.0+)**, with `backgroundColor`, padding, and if it needs a fixed size, `width`, `height`, and `verticalAlignment`. See [Boxes](text.md#boxes-0130). In earlier versions, center the text at a `Rectangle`'s center with `anchor: Anchor.CENTER`, and put both in a `Group` if they move together.
 - Use `Grid` for repeated items instead of working out each position.
 - Leave space empty. A slide doesn't need to be filled.
 

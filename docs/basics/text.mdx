@@ -94,7 +94,8 @@ it automatically:
 <WrappedText />
 
 The text is always exactly `width` pixels wide, even if its lines are shorter, so
-`anchor` and `alignment` are relative to that width. Lines break at spaces and
+`anchor` and `alignment` are relative to that width. If the text has
+[padding](#text-in-a-box), it wraps inside the padding. Lines break at spaces and
 after hyphens, and a word is only split if it doesn't fit on a line by itself. Use
 `\n` or multiple rows to start a new line yourself.
 
@@ -120,6 +121,9 @@ it a bullet:
 
 Lines that wrap line up with the text above them, rather than with the marker.
 
+**(0.13.0+)** To reveal a list one paragraph at a time, set `paragraphs` to the
+number of paragraphs to show, and change it in each build.
+
 For longer text with headings and lists, consider using
 [Markdown](/docs/basics/markdown) instead.
 
@@ -141,3 +145,42 @@ text's `width` if it has one. This differs from `anchor`, which positions the
 entire text block relative to its `x` and `y` coordinates.
 
 <TextAlignment />
+
+## Text in a box
+
+**(0.13.0+)** Text can have a box of its own, with a background, a border, and
+padding around the text.
+
+```typescript
+import { Color, Text } from "presenter";
+
+const label = Text("Step 1", {
+  x: 300,
+  y: 300,
+  backgroundColor: Color("#dbeafe"),
+  cornerRadius: 24,
+  paddingX: 60,
+  paddingY: 30,
+});
+```
+
+Give the box a `width`, a `height`, or both to fix its size. Align text in the
+box with `alignment` and `verticalAlignment`:
+
+```typescript
+import { Alignment, Anchor, Color, Text, VerticalAlignment } from "presenter";
+
+const card = Text("Centered in a fixed box", {
+  x: 1920,
+  y: 1080,
+  anchor: Anchor.CENTER,
+  width: 1200,
+  height: 700,
+  alignment: Alignment.CENTER,
+  verticalAlignment: VerticalAlignment.MIDDLE,
+  color: Color.WHITE,
+  backgroundColor: Color("#2563eb"),
+  cornerRadius: 40,
+  paddingX: 80,
+});
+```

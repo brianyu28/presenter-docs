@@ -24,8 +24,11 @@ type TextContent = string | ((TextUnit | string)[] | TextParagraph)[];
 | `ligatures`     | `false`              |                                                                    |
 | `lineSpacing`   | `1`                  | Multiplier                                                         |
 | `length`        | `null`               | Number of characters to show, where `null` is all of them          |
+| `paragraphs`    | `null`               | **(0.13.0+)** Number of paragraphs to show, where `null` is all    |
 | `width`         | `null`               | **(0.11.0+)** Width to wrap at, where `null` doesn't wrap          |
 | `opacity`       | `1`                  |                                                                    |
+
+Text can also have a box around it **(0.13.0+)**, with `backgroundColor`, `borderColor`, `borderWidth`, `cornerRadius`, `paddingX`, `paddingY`, `height`, and `verticalAlignment`. See [Boxes](#boxes-0130).
 
 For centered text with several lines, set both `anchor: Anchor.CENTER` and `alignment: Alignment.CENTER`.
 
@@ -66,6 +69,58 @@ The block is always exactly `width` pixels wide, so `anchor` and `alignment` are
 
 PowerPoint wraps text itself so that it stays editable, which can occasionally move a word to another line.
 
+## Boxes (0.13.0+)
+
+Give text a background, border, or padding instead of putting a `Rectangle` behind it. The box is part of the text, so it can fit the text, and it moves and fades with it:
+
+```typescript
+// A label as big as its text, with padding around it
+const label = Text("Step 1", {
+  x: 240,
+  y: 600,
+  fontSize: 90,
+  color: Color.WHITE,
+  backgroundColor: theme.accent,
+  cornerRadius: 1000, // Capped at half the height, which makes a pill
+  paddingX: 60,
+  paddingY: 24,
+});
+
+// A box of a fixed size, with the text in its middle
+const card = Text("Batched requests", {
+  ...position(0.5, 0.5),
+  anchor: Anchor.CENTER,
+  width: 1200,
+  height: 700,
+  alignment: Alignment.CENTER,
+  verticalAlignment: VerticalAlignment.MIDDLE,
+  backgroundColor: theme.surface,
+  borderColor: theme.accent,
+  borderWidth: 6,
+  paddingX: 80,
+});
+```
+
+| Property            | Default                 | Notes                                                                  |
+| ------------------- | ----------------------- | ---------------------------------------------------------------------- |
+| `backgroundColor`   | `Color.TRANSPARENT`     | Fills the box                                                          |
+| `borderColor`       | `Color.BLACK`           | Only drawn when `borderWidth` is more than `0`                         |
+| `borderWidth`       | `0`                     | Centered on the box's edge, like a `Rectangle`'s stroke                |
+| `cornerRadius`      | `0`                     |                                                                        |
+| `paddingX`          | `0`                     | Pixels between the box's left and right sides and the text             |
+| `paddingY`          | `0`                     | Pixels between the box's top and bottom and the text                   |
+| `width`             | `null`                  | The box's width, including padding. Text wraps inside the padding      |
+| `height`            | `null`                  | The box's height, including padding. `null` fits the text              |
+| `verticalAlignment` | `VerticalAlignment.TOP` | `TOP`, `MIDDLE`, or `BOTTOM`. Places text in a box that has a `height` |
+
+- `anchor`, `x`, and `y` position the whole box, and `alignment` places lines between its sides.
+- For text in the top left of a box, keep the default alignments and use the padding.
+- Every box property can be animated, such as `backgroundColor` to highlight text, or `paddingX` and `paddingY` to grow the box. Animating `width` or `height` to or from `null` jumps instead of animating.
+- Text written on with `length`, or revealed a paragraph at a time, keeps its box at full size from the start.
+- Text that doesn't fit in a box with a `height` spills out of it, so check the rendered image.
+- PowerPoint exports the text and its box as one editable shape.
+- Before 0.13.0, put a `Rectangle` and a `Text` with `anchor: Anchor.CENTER` at its center in a `Group`, and size the rectangle by hand.
+
 ## Lists (0.11.0+)
 
 ```typescript
@@ -79,7 +134,20 @@ Text([TextParagraph("First point", item), TextParagraph("Second point", item)], 
 
 `TextParagraph` accepts `indent`, `marker` (a string or `TextUnit`), `markerIndent`, and `spaceBefore`, all in pixels. Wrapped lines align with the text, not the marker.
 
-To reveal a list one item at a time, make each item its own `Text` and fade them in.
+To reveal a list one item at a time **(0.13.0+)**, start with `paragraphs: 0` and raise it in each build. Each row, and each line of a string, is one paragraph. The text is laid out in full from the start, so nothing moves:
+
+```typescript
+const list = Text([TextParagraph("First point", item), TextParagraph("Second point", item)], {
+  width: 3000,
+  fontSize: 130,
+  paragraphs: 0,
+});
+
+// In the slide's animations
+[Update(list, { paragraphs: 1 }), Update(list, { paragraphs: 2 })];
+```
+
+Use `Animate` instead of `Update` to fade each one in. Before 0.13.0, make each item its own `Text` and fade them in.
 
 ## Markdown (0.11.0+)
 

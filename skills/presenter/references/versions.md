@@ -9,6 +9,8 @@ Check the installed version with `npm ls presenter`. Presenter.js is before 1.0,
 | 0.13.0  | `delay` on `Update`, `Show`, and `Hide`                                                                     | Use an `Animate` with a `duration` of `0` and a `delay`          |
 | 0.13.0  | `presenter export video`, and `--width`, `--slides`, `--from`, and `--to`                                   | Export frames and combine them with ffmpeg                       |
 | 0.13.0  | `Equation` from `presenter/equation`, for LaTeX. Install `@mathjax/src` and `@mathjax/mathjax-newcm-font`   | Use an `SVG` of the equation rendered elsewhere                  |
+| 0.13.0  | `Text` boxes: `backgroundColor`, `borderWidth`, `paddingX`, `height`, `verticalAlignment`, and more         | Put a `Rectangle` behind the text in a `Group`                   |
+| 0.13.0  | `paragraphs` on `Text`, to reveal a list one item at a time                                                 | Make each item its own `Text`                                    |
 | 0.13.0  | `extendSlide`, for slide templates                                                                          | Combine the template's objects and animations by hand            |
 | 0.13.0  | 3D: `shadows`, `shadowFloorY`, `environmentLightIntensity`, `toneMapping`, and `exposure` on `ThreeScene`   |                                                                  |
 | 0.13.0  | 3D: `clip`, `clipTime`, and `clipLoop` on `ThreeModel`, for a model's own animations                        | Animate its parts with `ThreeModelNode`                          |

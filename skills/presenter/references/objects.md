@@ -115,6 +115,8 @@ const card = Group([background, label], {
 });
 ```
 
+For text on a background, give the `Text` a box of its own instead **(0.13.0+)**. See [Boxes](text.md#boxes-0130).
+
 Children are positioned relative to the group's top left. `width` and `height` aren't calculated from the children, and without them `anchor` has no effect.
 
 A group can be animated with `x`, `y`, `scale`, `scaleX`, `scaleY`, `rotation` (degrees), `skewX`, `skewY`, and `opacity`. Its children can be animated too, as long as you keep references to them. Set `previewColor` temporarily to see a group's bounds.
