@@ -26,7 +26,7 @@ npm run editor
 ```
 
 If your presentation doesn't have an `editor` script, run this from its
-directory instead. It works with Presenter.js 0.11.0 and later.
+directory instead.
 
 ```bash
 npx presenter-editor
@@ -34,12 +34,13 @@ npx presenter-editor
 
 ## Editing slides
 
-Use the toolbar to add slides, text, shapes, images, and components. Then, edit
+Use the toolbar to add slides, text, shapes, equations, images, and components. Then, edit
 them directly on the slide:
 
 - **Move** an object by dragging it, or with the arrow keys.
 - **Resize** an object by dragging its handles.
 - **Edit text** by double-clicking it.
+- **Edit an [equation](/docs/objects/equation)'s LaTeX** by double-clicking it.
 - **Reorder slides** by dragging them in the list.
 
 The **Properties** tab has the rest of an object's options, like its colors,
@@ -60,6 +61,23 @@ The timeline below the slide shows the slide's
   edge to make it longer or shorter.
 - **Change where an object ends up** by selecting its animation, and then moving
   the object on the slide.
+
+## Editing 3D scenes
+
+In a presentation that uses [3D](/docs/advanced/three), drop a `.glb` file onto
+a slide to add a model, or choose one that the presentation already has from the
+**3D models** menu.
+
+## Timing a video
+
+Drop an audio file onto a slide to copy it into the presentation and make it the
+[soundtrack](/docs/advanced/videos).
+
+- **Change a slide's duration** by dragging its end.
+- **Add a change at the playhead** by selecting an object and pressing K.
+- **Mark a moment** in the audio by pressing M.
+- **Play part of a slide** by dragging across the audio to choose it, and
+  pressing space.
 
 ## Editing code
 

@@ -4,7 +4,15 @@ Check the installed version with `npm ls presenter`. Presenter.js is before 1.0,
 
 | Version | Added                                                                                                       | Before it                                                        |
 | ------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 0.12.0  | `presenter edit` command, which needs the `presenter-editor` package                                        | Run `npx presenter-editor`, which works with 0.11.0 and later    |
+| 0.13.0  | The current `presenter-editor`, with 3D and audio editing                                                   | Run `npx presenter-editor@0.2.0`                                 |
+| 0.13.0  | `duration` on slides, `soundtrack` on presentations, and `Soundtrack`                                       | Export frames with `--hold`, and time them in a video editor     |
+| 0.13.0  | `delay` on `Update`, `Show`, and `Hide`                                                                     | Use an `Animate` with a `duration` of `0` and a `delay`          |
+| 0.13.0  | `presenter export video`, and `--width`, `--slides`, `--from`, and `--to`                                   | Export frames and combine them with ffmpeg                       |
+| 0.13.0  | `Equation` from `presenter/equation`, for LaTeX. Install `@mathjax/src` and `@mathjax/mathjax-newcm-font`   | Use an `SVG` of the equation rendered elsewhere                  |
+| 0.13.0  | `extendSlide`, for slide templates                                                                          | Combine the template's objects and animations by hand            |
+| 0.13.0  | 3D: `shadows`, `shadowFloorY`, `environmentLightIntensity`, `toneMapping`, and `exposure` on `ThreeScene`   |                                                                  |
+| 0.13.0  | 3D: `clip`, `clipTime`, and `clipLoop` on `ThreeModel`, for a model's own animations                        | Animate its parts with `ThreeModelNode`                          |
+| 0.12.0  | `presenter edit` command, which needs the `presenter-editor` package                                        | Run `npx presenter-editor@0.2.0`, which works with 0.11.0        |
 | 0.11.0  | `Text` `width` (wrapping)                                                                                   | Split lines into rows by hand                                    |
 | 0.11.0  | `\n` in text                                                                                                | Use an array of rows                                             |
 | 0.11.0  | `TextParagraph`                                                                                             | Use a separate `Text` for each bullet and its text               |
@@ -48,3 +56,4 @@ Suggest an upgrade if a newer feature would make the work much easier, but let t
 3. From before 0.9.4, look closely at text. Its vertical position and line spacing were corrected in 0.9.0, 0.9.1, and 0.9.4, so it may move slightly.
 4. From before 0.11.0, install `skia-canvas` and, for PowerPoint, `pptxgenjs`. They're no longer included. Any `\n` in text now starts a new line.
 5. From before 0.12.1, check circles that set an `anchor` other than `Anchor.CENTER`. It used to be ignored, so those circles move.
+6. From before 0.13.0, check builds that change the same property more than once with different delays. Changes are now applied in the order they start, rather than the order they're written in.

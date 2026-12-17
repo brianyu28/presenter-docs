@@ -40,6 +40,47 @@ const renderer = new BrowserCanvasRenderer({
 
 <ThreeContent />
 
+## Lighting and shadows (0.13.0+)
+
+By default, a scene is lit by an ambient light and a directional light. These
+options on `ThreeScene` make models look more like they do in 3D software like
+Blender:
+
+```ts
+import { ThreeScene, ThreeToneMapping } from "presenter/3d";
+
+const scene = ThreeScene([model], {
+  width: 3840,
+  height: 2160,
+  shadows: true,
+  shadowFloorY: 0,
+  environmentLightIntensity: 1,
+  toneMapping: ThreeToneMapping.AGX,
+});
+```
+
+- `shadows` makes the directional light cast shadows from objects onto each
+  other.
+- `shadowFloorY` adds an invisible floor at that height, which only shows the
+  light's shadows, so that objects look like they're standing on something.
+  Shadow darkness is `shadowFloorOpacity`.
+- `environmentLightIntensity` adds soft light from all around, like in a photo
+  studio, which brings out metal and shine. It defaults to `0`.
+- `toneMapping` sets how lighting is turned into colors on screen.
+- `exposure` sets how bright the scene is before tone mapping.
+
+## Model animations (0.13.0+)
+
+A model's own animations, like those made in Blender, can be played by choosing
+one as the model's `clip` and animating `clipTime`, in milliseconds:
+
+```ts
+const robot = ThreeModel({ src: "/models/robot.glb", clip: "Wave" });
+
+// In animations:
+Animate(robot, { clipTime: 2000 }, { duration: 2000 });
+```
+
 ## Notes
 
 3D rendering relies on WebGL, which is only available in browsers. The

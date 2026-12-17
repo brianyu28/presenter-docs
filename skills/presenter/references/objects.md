@@ -9,6 +9,7 @@ Import everything here from `presenter`. Every object also has `opacity` (defaul
 - [Line and Arrow](#line-and-arrow)
 - [Path](#path)
 - [Image and SVG](#image-and-svg)
+- [Equation](#equation-0130) **(0.13.0+)**
 - [Group](#group)
 - [Grid](#grid)
 - [Mask](#mask)
@@ -86,6 +87,21 @@ SVG({ svg: "<svg viewBox=\"0 0 24 24\">...</svg>", x: 200, y: 200, width: 300, h
 - Before 0.10.0, or to reuse an image, register it in the presentation and refer to it by ID: `Presentation({ resources: { images: { photo: "/photo.jpg" } } })`, then `Image({ imageId: "photo" })`.
 - `smooth: false` keeps pixel art sharp.
 - `SVG` takes complete markup as a string. For an SVG file, use `Image`.
+
+## Equation (0.13.0+)
+
+Run `npm install @mathjax/src @mathjax/mathjax-newcm-font`, then import `Equation` from `presenter/equation`. It needs no renderer setup.
+
+```typescript
+import { Equation } from "presenter/equation";
+
+const loss = Equation(String.raw`\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2`, {
+  ...position(0.5, 0.5),
+  anchor: Anchor.CENTER,
+  fontSize: 140,
+  color: Color("#1e293b"),
+});
+```
 
 ## Group
 

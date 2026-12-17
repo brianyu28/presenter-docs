@@ -9,6 +9,7 @@
 - [Other patterns](#other-patterns)
 - [Continuing from one slide to the next](#continuing-from-one-slide-to-the-next)
 - [Builds in exports](#builds-in-exports)
+- [Narrated videos](#narrated-videos-0130)
 
 ## Builds
 
@@ -32,7 +33,7 @@ A slide first shows build 0, its starting state. Each press of the arrow key pla
 | `Text.writeOn(text, options)`     | Shows text one character at a time    | 1000 ms, linear       |
 | `Pause(duration)`                 | Delays what comes after it in a build | 1000 ms               |
 
-Options are `duration`, `delay`, `easing`, `block`, `interpolators`, `isKey`, `notes` **(0.9.2+)**, and `shortcut`. For `Animate`, `FadeIn`, and `FadeOut`, a number by itself is a shorthand for `duration`. `Update`, `Show`, `Hide`, and `Pause` also take a last argument, with only `isKey`, `notes`, and `shortcut`.
+Options are `duration`, `delay`, `easing`, `block`, `interpolators`, `isKey`, `notes` **(0.9.2+)**, and `shortcut`. For `Animate`, `FadeIn`, and `FadeOut`, a number by itself is a shorthand for `duration`. `Update`, `Show`, `Hide`, and `Pause` also take a last argument, with only `isKey`, `notes`, and `shortcut`, plus `delay` for `Update`, `Show`, and `Hide` **(0.13.0+)**.
 
 Easings are `Easing.LINEAR`, `CUBIC`, `CUBIC_IN`, `CUBIC_OUT`, and `BACK_IN_OUT`, or any function from `0`–`1` to progress.
 
@@ -69,7 +70,7 @@ items.map((item, index) => FadeIn(item, { delay: index * 100 })),
 
 Don't animate the same property of an object twice at the same time.
 
-Animations in a build are applied in order, so `Update(pointer, { x: 900 })` followed by `FadeIn(pointer)` safely moves something while it's hidden.
+Animations in a build are applied in order, so `Update(pointer, { x: 900 })` followed by `FadeIn(pointer)` safely moves something while it's hidden. **(0.13.0+)** With delays, they're applied in the order they start.
 
 ## Speaker notes
 
@@ -196,3 +197,30 @@ animations: [
 ```
 
 In a nested build, `isKey` on any one animation is enough. Mark builds that make sense as a page on their own, such as each completed step of a diagram, rather than every small change.
+
+## Narrated videos (0.13.0+)
+
+A presentation with a `soundtrack`, or with a `duration` on any slide, is a video. It plays in real time when exported as a video or frames and in the editor, but presenting it still advances one build at a time, without the audio.
+
+```typescript
+import { FadeIn, Presentation, Show, Slide, Soundtrack } from "presenter";
+
+const StepsSlide = Slide({
+  duration: 12000, // Milliseconds in the video
+  objects: [title, first, second],
+  animations: [[FadeIn(first, { delay: 1500 }), Show(second, { delay: 6000 })]],
+});
+
+export const presentation = Presentation({
+  title: "How Search Works",
+  slides: [TitleSlide, StepsSlide],
+  soundtrack: Soundtrack({ src: "/narration.mp3", start: 0 }),
+});
+```
+
+- A slide's builds play one after another as soon as it starts, with no wait between them. Delays count from the start of their build, so with one build per slide, each `delay` is the time since the slide started. Time changes to the narration this way.
+- A slide without a `duration` lasts as long as its builds take, so a slide with neither is left out. Builds that run past the `duration` are cut off, with a warning.
+- `Soundtrack` `src` is a path in `public/`, like an image's, or a URL. `start` is where in the audio the first slide starts, in milliseconds, and must be 0 or more.
+- Ask the user for the narration's timings, such as when each slide's topic starts, rather than guessing. The editor shows the audio on the timeline, where they can drag a slide's end to set its `duration`.
+
+To export it, see "Videos" in [exporting.md](exporting.md).

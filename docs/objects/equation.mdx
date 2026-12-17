@@ -1,0 +1,49 @@
+---
+sidebar_position: 3.5
+---
+
+# Equation
+
+`Equation` **(0.13.0+)** draws a math formula written in LaTeX. Equations are
+typeset with [MathJax](https://www.mathjax.org/), and are placed and sized like
+[`Text`](./text.mdx).
+
+## Setup
+
+Presenter.js doesn't come with MathJax. If you need LaTeX in slides, install
+MathJax it in your presentation:
+
+```bash
+npm install @mathjax/src @mathjax/mathjax-newcm-font
+```
+
+Then import `Equation` from `presenter/equation`:
+
+```typescript
+import { Anchor, Color } from "presenter";
+import { Equation } from "presenter/equation";
+
+const formula = Equation(String.raw`\frac{1}{n} \sum_{i=1}^{n} x_i^2`, {
+  anchor: Anchor.CENTER,
+  x: 1920,
+  y: 1080,
+  fontSize: 120,
+  color: Color("#1a56db"),
+});
+```
+
+Write LaTeX in a `String.raw` template so that its backslashes are kept.
+
+## Properties
+
+| Property      | Type             | Description                                            | Default           |
+| ------------- | ---------------- | ------------------------------------------------------ | ----------------- |
+| `anchor`      | `Anchor`         | Defines which point of the equation sits at `(x, y)`   | `Anchor.TOP_LEFT` |
+| `color`       | `Color`          | Color of the equation                                  | `Color.BLACK`     |
+| `description` | `string \| null` | Accessible description of the equation                 | `null`            |
+| `display`     | `boolean`        | Whether the equation is laid out as a block of its own | `true`            |
+| `fontSize`    | `number`         | Size of the equation's font, as for text               | `100`             |
+| `latex`       | `string`         | The equation, in LaTeX                                 | Required          |
+| `opacity`     | `number`         | Opacity of the equation                                | `1`               |
+| `x`           | `number`         | Horizontal position of the equation                    | `0`               |
+| `y`           | `number`         | Vertical position of the equation                      | `0`               |

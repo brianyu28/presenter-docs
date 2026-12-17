@@ -32,6 +32,29 @@ Animate(box, { rotationY: 210 }, { duration: 1500, easing: Easing.CUBIC });
 - `ThreeModel({ src: "/models/house.glb" })` loads a model from `public/`. Set `debugNames: true` to log the names of its parts, then animate them with `ThreeModelNode({ name })` and `ThreeModelMaterial({ name })`, passed as the model's `nodes` and `materials`.
 - `ThreePresenterGroup(objects, { width, height, textureWidth, textureHeight })` shows ordinary objects on a surface in 3D.
 
+**(0.13.0+)** For models from Blender, these `ThreeScene` options make them look closer to how they do there:
+
+```typescript
+import { ThreeModel, ThreeScene, ThreeToneMapping } from "presenter/3d";
+
+const robot = ThreeModel({ src: "/models/robot.glb", clip: "Wave" });
+const scene = ThreeScene([robot], {
+  width: 3840,
+  height: 2160,
+  shadows: true, //                 The directional light casts shadows
+  shadowFloorY: 0, //               An invisible floor that only shows shadows
+  environmentLightIntensity: 1, //  Soft light from all around, for metal and shine
+  toneMapping: ThreeToneMapping.AGX,
+});
+
+// In animations, plays 2 seconds of the clip at its own speed:
+Animate(robot, { clipTime: 2000 }, { duration: 2000 });
+```
+
+- `toneMapping` is `NONE` by default, which keeps flat colors exact. `NEUTRAL` softens highlights, and `ACES` and `AGX` look filmic. `exposure` (default 1) brightens or darkens the scene before it.
+- `shadowFloorOpacity` (default 0.25) sets how dark the floor's shadows are. Presenter groups, wireframes, and mostly see-through meshes don't cast shadows.
+- `clip` names one of the model's own animations, and `clipTime` is how far into it the model is posed, in milliseconds. Use linear easing, which is `Animate`'s default, to play it at its own speed. `clipLoop: true` repeats it. A wrong name logs a warning that lists the model's clips.
+
 ## Web content on a slide
 
 `IFrame` and `ScreenCapture` go in a slide's `extras`, not its `objects`. They're shown on top of everything else and are left out of exports:
@@ -68,6 +91,10 @@ const gap = Variable({ name: "Gap", min: 0, max: 400, default: 120, increment: 1
 ```
 
 Offer it when the user wants to fine-tune something themselves, and replace it with a plain number once they've chosen.
+
+## Slide templates (0.13.0+)
+
+A function that returns a slide is a template. Give it a last parameter `slide: Partial<Slide> = {}` and return `extendSlide(Slide({ ... }), slide)`, so each use can add its own `objects` and `animations` (added after the template's) and replace `title` or `notes`: `TopicSlide("Learning", { objects: [diagram] })`. For a template without that parameter, use `extendSlide(TopicSlide("Learning"), { objects: [diagram] })`. A slide's own animations can only refer to its own objects, not to the template's.
 
 ## Sharing a theme between presentations
 

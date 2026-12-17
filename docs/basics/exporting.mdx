@@ -4,16 +4,17 @@ sidebar_position: 7
 
 # Exporting
 
-Presentations can be exported as a PDF, PowerPoint file, images, or speaker
-notes by running a command from the presentation's directory:
+Presentations can be exported as a PDF, PowerPoint file, images, a video, or
+speaker notes by running a command from the presentation's directory:
 
-| Command                           | Output                                            |
-| --------------------------------- | ------------------------------------------------- |
-| `npx presenter export pdf`        | A PDF with a page for each key build              |
-| `npx presenter export powerpoint` | A PowerPoint file with a slide for each key build |
-| `npx presenter export images`     | An image of each key build                        |
-| `npx presenter export frames`     | An image of every frame, including animations     |
-| `npx presenter export notes`      | Speaker notes alongside images of each key build  |
+| Command                           | Output                                               |
+| --------------------------------- | ---------------------------------------------------- |
+| `npx presenter export pdf`        | A PDF with a page for each key build                 |
+| `npx presenter export powerpoint` | A PowerPoint file with a slide for each key build    |
+| `npx presenter export images`     | An image of each key build                           |
+| `npx presenter export frames`     | An image of every frame, including animations        |
+| `npx presenter export video`      | An MP4 of every frame, with the soundtrack (0.13.0+) |
+| `npx presenter export notes`      | Speaker notes alongside images of each key build     |
 
 Presentations made with `npm create presenter` also have these as scripts, such
 as `npm run export:pdf`. Files are saved to an `exports` directory by default.
@@ -36,6 +37,9 @@ npm install skia-canvas pptxgenjs
 
 Notes are created as a [Typst](https://typst.app/) document, which is converted
 to a PDF if you have Typst installed.
+
+Videos require [ffmpeg](https://ffmpeg.org). If it isn't found, set the
+`FFMPEG_PATH` environment variable to its location.
 
 ## Options
 
@@ -61,8 +65,34 @@ export default {
 } satisfies ExportConfig;
 ```
 
-The config can also include `objectRenderers` for custom objects, or a
+The config can also set `framesPerSecond`, `animationHoldFrames`, and `width`
+**(0.13.0+)**, include `objectRenderers` for custom objects, or a
 `presentation` if yours isn't exported by `src/presentation.ts`.
+
+## Videos and frames
+
+`frames` saves an image of every frame, and `video` **(0.13.0+)** saves them as
+an MP4 with the presentation's
+[soundtrack](/docs/advanced/videos#adding-a-soundtrack). On Macs, videos are
+encoded with Apple's hardware HEVC encoder, and elsewhere as H.264.
+
+Presentations with a soundtrack, or with a `duration` on any slide, play in
+[real time](/docs/advanced/videos#how-timing-works). Otherwise, each build plays
+in turn, and `--hold` sets how many frames to stay on each one.
+
+```bash
+npx presenter export video --width 1920 --fps 29.97
+npx presenter export frames --slides 2,5-7
+npx presenter export video --from 1:30 --to 2:00
+```
+
+| Option             | Meaning                                                                      |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `--fps <rate>`     | Frames per second, such as `30` (the default), `29.97`, or `30000/1001`      |
+| `--hold <frames>`  | Frames to stay on each build, for presentations that don't play in real time |
+| `--width <pixels>` | Width of the frames or video, and of images too **(0.13.0+)**                |
+| `--slides <list>`  | Slides to include, by number **(0.13.0+)**                                   |
+| `--from`, `--to`   | A time range, in seconds or minutes, like `83` or `1:23.5` **(0.13.0+)**     |
 
 ## Exporting 3D scenes
 
@@ -127,7 +157,8 @@ await new ImageRenderer({
 project directory.
 
 For frame-by-frame output, set `isAnimatedExport: true` and configure
-`framesPerSecond` and `animationHoldFrames`.
+`framesPerSecond` and `animationHoldFrames`. Set `resolution` **(0.13.0+)** to
+change the images' size, like `0.5` for half the presentation's size.
 
 Images are exported in parallel. Set `concurrency` to change how many are
 exported at once.
