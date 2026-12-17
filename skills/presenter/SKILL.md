@@ -9,13 +9,13 @@ Presenter.js presentations are TypeScript projects. A presentation is a list of 
 
 ## Check the version first
 
-This skill covers Presenter.js up to **0.13.0**. In an existing project, check what's installed before writing any code:
+This skill covers Presenter.js up to **0.14.0**. In an existing project, check what's installed before writing any code:
 
 ```bash
 npm ls presenter
 ```
 
-If it's older than 0.13.0, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.13.0, the types in `node_modules/presenter/dist` are more current than this skill.
+If it's older than 0.14.0, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.14.0, the types in `node_modules/presenter/dist` are more current than this skill.
 
 Those types are also the best source for exact property names and defaults in any version.
 

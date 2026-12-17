@@ -22,8 +22,7 @@ export default function HomepageWorkflows(): ReactNode {
           <div className={styles.card}>
             <Heading as="h3">Write code</Heading>
             <p>
-              Use your favorite code editor to create and edit slides
-              programmatically.
+              Use your favorite text editor to create and edit slides in code.
             </p>
             <div className={styles.actions}>
               <CommandBlock command="npm create presenter" variant="surface" />
@@ -34,23 +33,22 @@ export default function HomepageWorkflows(): ReactNode {
             <Heading as="h3">Prompt an AI agent</Heading>
             <p>
               Install the Presenter.js skill to teach agents like Claude Code
-              and Codex how to create and edit presentations.
+              and Codex to create and edit presentations.
             </p>
             <div className={styles.actions}>
               <CommandBlock
                 command="npx skills add presenter.js.org"
                 variant="surface"
               />
-              <Link to="/docs/agents">Learn about the skill</Link>
+              <Link to="/docs/agents">Learn more</Link>
             </div>
           </div>
           <div className={`${styles.card} ${styles.editorCard}`}>
             <div>
               <Heading as="h3">Use the visual editor</Heading>
               <p>
-                Design slides by dragging, resizing, and animating objects
-                directly. You can also edit the code or prompt AI from the
-                visual editor.
+                Design slides by moving and animating objects directly. You can
+                also edit the code or prompt AI from the visual editor.
               </p>
               <div className={styles.actions}>
                 <CommandBlock

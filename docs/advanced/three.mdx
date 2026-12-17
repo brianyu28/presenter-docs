@@ -15,7 +15,18 @@ Three.js. To render 3D content in Presenter.js, complete the following steps.
 npm install three
 ```
 
-2. Add the Presenter.js 3D object renderers to your presentation's `BrowserCanvasRenderer`. You can do so by adding to `objectRenderers` via:
+2. Create a `ThreeScene` that is added as an object to a slide. Presenter.js loads `three` the first time a scene needs it. The `ThreeScene` itself can include animatable objects like:
+
+- `ThreeBox`: a rectangular prism
+- `ThreeSphere`: a sphere
+- `ThreeModel`: a 3D model loaded from a file (e.g. a `.glb` file)
+  - Within the `ThreeModel`, you can specify identifiers for `ThreeModelNode`s and `ThreeModelMaterial`s that appear within the model, to give your presentation the ability to animate particular nodes or materials within the model.
+- `ThreePresenterGroup`: acts as a Presenter.js `Group` that exists in 3D space and can live in the same world as other 3D objects
+
+:::note
+
+Before 0.14.0, 3D scenes also need the Presenter.js 3D object renderers, added
+to your presentation's `BrowserCanvasRenderer`:
 
 ```ts
 import { getThreeObjectRenderers } from "presenter/3d";
@@ -28,23 +39,20 @@ const renderer = new BrowserCanvasRenderer({
 });
 ```
 
-3. Create a `ThreeScene` that is added as an object to a slide. The `ThreeScene` itself can include animatable objects like:
+From 0.14.0, they're no longer needed, and `getThreeObjectRenderers` returns
+nothing.
 
-- `ThreeBox`: a rectangular prism
-- `ThreeSphere`: a sphere
-- `ThreeModel`: a 3D model loaded from a file (e.g. a `.glb` file)
-  - Within the `ThreeModel`, you can specify identifiers for `ThreeModelNode`s and `ThreeModelMaterial`s that appear within the model, to give your presentation the ability to animate particular nodes or materials within the model.
-- `ThreePresenterGroup`: acts as a Presenter.js `Group` that exists in 3D space and can live in the same world as other 3D objects
+:::
 
 ## Example
 
 <ThreeContent />
 
-## Lighting and shadows (0.13.0+)
+## Lighting and shadows
 
-By default, a scene is lit by an ambient light and a directional light. These
-options on `ThreeScene` make models look more like they do in 3D software like
-Blender:
+**(0.13.0+)** By default, a scene is lit by an ambient light and a directional
+light. These options on `ThreeScene` allow models to be shown with more
+realistic lighting and shadows:
 
 ```ts
 import { ThreeScene, ThreeToneMapping } from "presenter/3d";
@@ -69,10 +77,11 @@ const scene = ThreeScene([model], {
 - `toneMapping` sets how lighting is turned into colors on screen.
 - `exposure` sets how bright the scene is before tone mapping.
 
-## Model animations (0.13.0+)
+## Model animations
 
-A model's own animations, like those made in Blender, can be played by choosing
-one as the model's `clip` and animating `clipTime`, in milliseconds:
+**(0.13.0+)** A model's own animations, like those made in Blender, can be
+played by choosing one as the model's `clip` and animating `clipTime`, in
+milliseconds:
 
 ```ts
 const robot = ThreeModel({ src: "/models/robot.glb", clip: "Wave" });
@@ -87,11 +96,10 @@ Animate(robot, { clipTime: 2000 }, { duration: 2000 });
 [`presenter export` command](/docs/basics/exporting#exporting-3d-scenes) handles
 this by using Chrome to draw 3D scenes.
 
-If you're exporting from a script of your own, 3D scenes aren't included by
-default. Either:
-
-- Add `THREE_FALLBACK_OBJECT_RENDERERS` to the renderer's `objectRenderers`, or
-  `THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS` for PowerPoint, to use an image of
-  your choice in place of each scene. You can use `installThreeSceneCaptureApi`
-  to save a scene as an image.
-- Use `BrowserImageRenderer` to export images from a browser.
+If you're exporting from a script of your own outside a browser, each scene is
+drawn with its fallback image, set with `fallbackImagePath` or `fallbackImageId`,
+or left out if it has none. You can use `installThreeSceneCaptureApi` to save a
+scene as an image. For PowerPoint, add `THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS`
+to the renderer's `objectRenderers` to add those images as pictures of their own.
+To draw the scenes themselves, use `BrowserImageRenderer` to export images from a
+browser.

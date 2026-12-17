@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3.5
+sidebar_position: 4
 ---
 
 import MarkdownText from "@site/src/demos/MarkdownText";
@@ -14,13 +14,9 @@ For longer text, `Markdown` creates a `Text` object from
 <MarkdownText />
 
 `Markdown` accepts all of the same properties as [`Text`](/docs/basics/text),
-and the result can be used and animated like any other text, including with
-`Text.writeOn`.
+and the result can be used and animated like any other text.
 
-Usually, you'll want to set a `width`. As in other Markdown, a line break in the
-middle of a paragraph is treated as a space, so without a `width` each paragraph
-is a single line. To start a new line within a paragraph, end the previous line
-with a backslash or two spaces.
+Usually, you'll want to set a `width` to ensure that Markdown text wraps.
 
 Markdown can be indented to match the code around it, as long as it starts on
 the line after the opening backtick.
@@ -32,10 +28,8 @@ the line after the opening backtick.
 - Bulleted, numbered, and nested lists, and task lists like `- [x] Done`
 - Quotes and code blocks
 
-Links can be styled but not clicked, and code blocks aren't highlighted. Tables,
-images, strikethrough, and HTML are shown as plain text, and horizontal rules
-are left out. In PowerPoint exports, bullets and numbers are always the same
-color as the text next to them.
+Tables, images, strikethrough, and HTML are shown as plain text, and horizontal
+rules are left out.
 
 ## Themes
 
@@ -66,16 +60,6 @@ Since sizes are relative, changing `fontSize` resizes everything. They're
 calculated when the text is created, though, so animating `fontSize` won't
 resize headings. To animate the size of all of the text, put it in a
 [`Group`](/docs/basics/groups) and animate the group's `scale`.
-
-To use the same theme throughout a presentation, create a function of your own:
-
-```typescript
-import { Markdown, type MarkdownProps } from "presenter/markdown";
-
-export function Notes(source: string, props: MarkdownProps = {}) {
-  return Markdown(source, { fontSize: 100, width: 3200, theme, ...props });
-}
-```
 
 ## Changing the text
 

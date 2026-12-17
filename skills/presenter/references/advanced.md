@@ -2,19 +2,18 @@
 
 ## 3D scenes (0.10.0+)
 
-Run `npm install three`, then add the 3D renderers in `src/main.ts`:
+Run `npm install three`. Presenter.js loads it the first time a scene needs it. Before 0.14.0, also add the 3D renderers in `src/main.ts`:
 
 ```typescript
-import { BrowserCanvasRenderer } from "presenter";
 import { getThreeObjectRenderers } from "presenter/3d";
-import { presentation } from "./presentation";
 
 const renderer = new BrowserCanvasRenderer({
   presentation,
   objectRenderers: { ...(await getThreeObjectRenderers(presentation)) },
 });
-renderer.present();
 ```
+
+**(0.14.0+)** Leave `getThreeObjectRenderers` out.
 
 A `ThreeScene` is an object on a slide, and what's inside it is animated like anything else:
 
