@@ -4,6 +4,7 @@ Check the installed version with `npm ls presenter`. Presenter.js is before 1.0,
 
 | Version | Added                                                                                                       | Before it                                                        |
 | ------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 0.14.1  | `ThreeModelMorph` and a model's `morphs`; `radius` and `front` on `ThreeBox`                                | Make a model per shape; put a `ThreePresenterGroup` on the box   |
 | 0.14.0  | 3D scenes draw without `getThreeObjectRenderers`                                                            | Add `getThreeObjectRenderers` to `objectRenderers`               |
 | 0.13.0  | The current `presenter-editor`, with 3D and audio editing                                                   | Run `npx presenter-editor@0.2.0`                                 |
 | 0.13.0  | `duration` on slides, `soundtrack` on presentations, and `Soundtrack`                                       | Export frames with `--hold`, and time them in a video editor     |

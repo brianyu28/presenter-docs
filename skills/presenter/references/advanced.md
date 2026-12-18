@@ -30,6 +30,8 @@ Animate(box, { rotationY: 210 }, { duration: 1500, easing: Easing.CUBIC });
 - Inside a scene, units are 3D units rather than pixels, `y` points up, and rotations are in degrees. The camera starts at `cameraZ: 5`, looking at the origin.
 - `ThreeModel({ src: "/models/house.glb" })` loads a model from `public/`. Set `debugNames: true` to log the names of its parts, then animate them with `ThreeModelNode({ name })` and `ThreeModelMaterial({ name })`, passed as the model's `nodes` and `materials`.
 - `ThreePresenterGroup(objects, { width, height, textureWidth, textureHeight })` shows ordinary objects on a surface in 3D.
+- **(0.14.1+)** `ThreeModelMorph({ name, weight })`, passed in a model's `morphs`, sets one of its morph targets (Blender's shape keys) by name. Animate `weight` to reshape the model.
+- **(0.14.1+)** `ThreeBox` takes `radius` for rounded edges, and `front`: objects drawn on its front face, in a `textureWidth` by `textureHeight` space (500 per unit of size by default).
 
 **(0.13.0+)** For models from Blender, these `ThreeScene` options make them look closer to how they do there:
 
@@ -103,4 +105,4 @@ npm create presenter my-library -- --lib --source     # Only for your own presen
 npm create presenter my-talk -- --theme ./my-library  # A presentation that uses it
 ```
 
-Before building from scratch, ask whether the user has a library, or look for one in the dependencies of their other presentations. If a project already uses one, prefer its components. These options need the version of `create-presenter` from 0.11.0 or later, which is what `npm create presenter` uses by default.
+Before building from scratch, ask whether the user has a library, or look for one in the dependencies of their other presentations. If a project already uses one, prefer its components. These options need the version of `create-presenter` from 0.11.0 or later, which is what `npm create presenter` uses by default. From 0.14.1, `--theme` also installs the library's peer dependencies, like `three`.
