@@ -46,7 +46,7 @@ const card = Text("Batched requests", {
 });
 ```
 
-`width` and `height` include padding. Text that doesn't fit spills out.
+`width` and `height` include padding. Text that doesn't fit spills out. For a box that fits its text but wraps at a limit, like a speech bubble, use `maxWidth` instead of `width` (0.15.2+).
 
 ## Numbers and changing text (0.15.0+)
 

@@ -66,5 +66,8 @@ that exports `presentation`, since `src/main.ts` imports it. A starter can also
 replace other files, like `index.html`. Without a `starter` directory, the
 presentation gets the default starter files.
 
+A theme can also be only starter files, for presentations that don't need a
+library: use a directory that has a `starter` directory but no `package.json`.
+
 Starter files can use `{{ projectTitle }}` and `{{ projectName }}`, which are
 replaced with the new presentation's title and name.

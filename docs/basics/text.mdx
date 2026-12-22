@@ -6,6 +6,7 @@ import SimpleText from "@site/src/demos/SimpleText";
 import TextAlignment from "@site/src/demos/TextAlignment";
 import RichText from "@site/src/demos/RichText";
 import WriteOnText from "@site/src/demos/WriteOnText";
+import MaxWidthText from "@site/src/demos/MaxWidthText";
 import WrappedText from "@site/src/demos/WrappedText";
 import BulletedText from "@site/src/demos/BulletedText";
 import ChangingText from "@site/src/demos/ChangingText";
@@ -35,6 +36,8 @@ Common text properties include:
 - `lineSpacing`: Number indicating space between lines. Defaults to `1`.
 - `width`: Number describing the width in pixels to wrap text at. By default, text
   doesn't wrap.
+- `maxWidth`: Number describing the most pixels wide that text can be before it
+  wraps.
 
 ## Length and write-on text
 
@@ -130,6 +133,11 @@ Text stays on one line by default, no matter how long it is. Set `width` to wrap
 it automatically:
 
 <WrappedText />
+
+Use `maxWidth` instead for text that's only as wide as its longest line, such as a
+speech bubble that fits what's in it:
+
+<MaxWidthText />
 
 ## Paragraphs and lists
 

@@ -7,7 +7,7 @@ description: Create, edit, animate, review, and export slide presentations built
 
 A presentation is a TypeScript project: a list of slides, each with objects and animations, drawn to a canvas at exact pixel coordinates. Little is laid out automatically, so always render slides and look at them before saying they're done.
 
-This skill covers up to **0.15.1**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
+This skill covers up to **0.15.2**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
 
 ## Workflow
 
@@ -75,7 +75,7 @@ export const ResponseTimeSlide = Slide({
 - To make something appear, start it with `opacity: 0` and use `FadeIn`, or with `drawn: 0` and animate `drawn` to `1`.
 - `Animate` is linear by default. Pass `easing: Easing.CUBIC` for nearly all movement.
 - Text, shapes, and lines are black by default. Set colors on a dark background.
-- Text only wraps if it has a `width`.
+- Text only wraps if it has a `width` or `maxWidth` (0.15.2+).
 - Don't use browser globals like `document` in modules, since exports load slides in Node.js.
 
 ## Checking slides

@@ -56,4 +56,4 @@ animations: [
 ];
 ```
 
-Cells can be text, numbers, objects, or `null`. Style it with `highlightColor`, `headerBackgroundColor`, `stripeColor`, `gridColor`, `showColumnLines`, `borderWidth`, `cornerRadius`, `paddingX`, and `paddingY`.
+Cells can be text, numbers, objects, or `null`. Style it with `highlightColor`, `headerBackgroundColor`, `stripeColor`, `gridColor`, `showColumnLines`, `borderWidth`, `cornerRadius`, `paddingX`, and `paddingY`. Since 0.15.2, also `headerFontSize`, `headerFontWeight`, `lineWidth`, `headerLineWidth`, and `showColumnLines: "body"`, which leaves the header without column lines.

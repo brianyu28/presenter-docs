@@ -25,6 +25,8 @@ Arrow({ startX: 400, startY: 1080, endX: 1600, endY: 1080, width: 12, color: gra
 
 `width` is the thickness. Both have `drawn`. `Line` has `isRounded`, and `Arrow` has `arrowheadSize`, `isArrowheadDoubled`, and `isArrowheadFilled`. Leave a gap of 20–40 pixels between an arrow and what it connects.
 
+For dashes, set `dashLength` and optionally `dashGap` on a `Line`, `Arrow`, or `Path` (0.15.2+). For dots, use `isRounded: true` with a `dashLength` equal to the thickness.
+
 ## Path
 
 ```typescript

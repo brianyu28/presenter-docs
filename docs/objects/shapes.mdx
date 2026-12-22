@@ -84,21 +84,23 @@ size. This makes one path easy to reuse at different sizes.
 
 The full list of available `Path` properties is below:
 
-| Property        | Type             | Description                                   | Default              |
-| --------------- | ---------------- | --------------------------------------------- | -------------------- |
-| `anchor`        | `Anchor`         | Defines which point of shape sits at `(x, y)` | `Anchor.TOP_LEFT`    |
-| `description`   | `string \| null` | Accessible description of shape               | `null`               |
-| `drawn`         | `number`         | Proportion of the shape that is drawn         | `1`                  |
-| `fillColor`     | `Color`          | Color of shape's fill                         | `Transparent()`      |
-| `height`        | `number`         | Height of shape, in pixels                    | `100`                |
-| `isRounded`     | `boolean`        | Whether stroke has rounded line caps          | `false`              |
-| `opacity`       | `number`         | Opacity of shape                              | `1`                  |
-| `path`          | `string`         | SVG path string                               | `M 0 0 L 100 100`    |
-| `pathLength`    | `number`         | Length of SVG path                            | Computed path length |
-| `strokeColor`   | `Color`          | Color of shape's border                       | `Color.BLACK`        |
-| `strokeWidth`   | `number`         | Size of shape's border in pixels              | `4`                  |
-| `viewboxHeight` | `number`         | Coordinate height of SVG viewbox              | `height`             |
-| `viewboxWidth`  | `number`         | Coordinate width of SVG viewbox               | `width`              |
-| `width`         | `number`         | Width of shape, in pixels                     | `100`                |
-| `x`             | `number`         | Horizontal position of shape                  | `0`                  |
-| `y`             | `number`         | Vertical position of shape                    | `0`                  |
+| Property        | Type             | Description                                                   | Default              |
+| --------------- | ---------------- | ------------------------------------------------------------- | -------------------- |
+| `anchor`        | `Anchor`         | Defines which point of shape sits at `(x, y)`                 | `Anchor.TOP_LEFT`    |
+| `dashGap`       | `number \| null` | Pixels between dashes, or `null` for the same as `dashLength` | `null`               |
+| `dashLength`    | `number`         | Length of each dash in pixels, or `0` for a solid stroke      | `0`                  |
+| `description`   | `string \| null` | Accessible description of shape                               | `null`               |
+| `drawn`         | `number`         | Proportion of the shape that is drawn                         | `1`                  |
+| `fillColor`     | `Color`          | Color of shape's fill                                         | `Transparent()`      |
+| `height`        | `number`         | Height of shape, in pixels                                    | `100`                |
+| `isRounded`     | `boolean`        | Whether stroke has rounded line caps                          | `false`              |
+| `opacity`       | `number`         | Opacity of shape                                              | `1`                  |
+| `path`          | `string`         | SVG path string                                               | `M 0 0 L 100 100`    |
+| `pathLength`    | `number`         | Length of SVG path                                            | Computed path length |
+| `strokeColor`   | `Color`          | Color of shape's border                                       | `Color.BLACK`        |
+| `strokeWidth`   | `number`         | Size of shape's border in pixels                              | `4`                  |
+| `viewboxHeight` | `number`         | Coordinate height of SVG viewbox                              | `height`             |
+| `viewboxWidth`  | `number`         | Coordinate width of SVG viewbox                               | `width`              |
+| `width`         | `number`         | Width of shape, in pixels                                     | `100`                |
+| `x`             | `number`         | Horizontal position of shape                                  | `0`                  |
+| `y`             | `number`         | Vertical position of shape                                    | `0`                  |

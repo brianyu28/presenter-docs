@@ -75,20 +75,25 @@ Cells can be text, numbers, other objects, or `null` for an empty cell.
 
 These are the most useful `Table` properties:
 
-| Property                | Type                                | Description                                                   | Default            |
-| ----------------------- | ----------------------------------- | ------------------------------------------------------------- | ------------------ |
-| `anchor`                | `Anchor`                            | Defines which point of the table sits at `(x, y)`             | `Anchor.TOP_LEFT`  |
-| `color`                 | `Color`                             | Color of text, which the lines are based on                   | `Color.BLACK`      |
-| `columns`               | `(string \| TableColumn)[] \| null` | Titles of the columns, or `null` for no header                | `null`             |
-| `columnsShown`          | `number \| null`                    | Number of columns to show, or `null` for all of them          | `null`             |
-| `fontSize`              | `number`                            | Size of the text, in pixels                                   | `80`               |
-| `headerBackgroundColor` | `Color \| null`                     | Color behind the header                                       | `null`             |
-| `highlight`             | `string \| string[] \| null`        | Rows and columns to mark                                      | `null`             |
-| `highlightColor`        | `Color`                             | Color behind what's highlighted                               | A transparent blue |
-| `rows`                  | `TableCell[][]`                     | Cells of each row                                             | `[]`               |
-| `rowsShown`             | `number \| null`                    | Number of rows to show, or `null` for all of them             | `null`             |
-| `stripeColor`           | `Color \| null`                     | Color behind every second row                                 | `null`             |
-| `width`                 | `number \| null`                    | Width of the table, which its text wraps to, or `null` to fit | `null`             |
+| Property                | Type                                | Description                                                     | Default            |
+| ----------------------- | ----------------------------------- | --------------------------------------------------------------- | ------------------ |
+| `anchor`                | `Anchor`                            | Defines which point of the table sits at `(x, y)`               | `Anchor.TOP_LEFT`  |
+| `color`                 | `Color`                             | Color of text, which the lines are based on                     | `Color.BLACK`      |
+| `columns`               | `(string \| TableColumn)[] \| null` | Titles of the columns, or `null` for no header                  | `null`             |
+| `columnsShown`          | `number \| null`                    | Number of columns to show, or `null` for all of them            | `null`             |
+| `fontSize`              | `number`                            | Size of the text, in pixels                                     | `80`               |
+| `headerBackgroundColor` | `Color \| null`                     | Color behind the header                                         | `null`             |
+| `headerFontSize`        | `number \| null`                    | Size of the header's text, or `null` for the same as `fontSize` | `null`             |
+| `headerFontWeight`      | `FontWeight \| number`              | Weight of the header's text                                     | `FontWeight.BOLD`  |
+| `headerLineWidth`       | `number \| null`                    | Width of the line under the header, or `null` to scale it       | `null`             |
+| `highlight`             | `string \| string[] \| null`        | Rows and columns to mark                                        | `null`             |
+| `highlightColor`        | `Color`                             | Color behind what's highlighted                                 | A transparent blue |
+| `lineWidth`             | `number \| null`                    | Width of the other lines, or `null` to scale with `fontSize`    | `null`             |
+| `rows`                  | `TableCell[][]`                     | Cells of each row                                               | `[]`               |
+| `rowsShown`             | `number \| null`                    | Number of rows to show, or `null` for all of them               | `null`             |
+| `showColumnLines`       | `boolean \| "body"`                 | Whether to draw lines between columns, or only below the header | `false`            |
+| `stripeColor`           | `Color \| null`                     | Color behind every second row                                   | `null`             |
+| `width`                 | `number \| null`                    | Width of the table, which its text wraps to, or `null` to fit   | `null`             |
 
 A `TableColumn` is an object with a `title`, and optionally a `width`,
 `alignment`, and `format`.
