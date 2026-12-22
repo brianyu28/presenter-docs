@@ -76,6 +76,7 @@ export const ResponseTimeSlide = Slide({
 - `Animate` is linear by default. Pass `easing: Easing.CUBIC` for nearly all movement.
 - Text, shapes, and lines are black by default. Set colors on a dark background.
 - Text only wraps if it has a `width` or `maxWidth` (0.15.2+).
+- Show code and terminals with the `presenter-code` package, which highlights and animates them. See [text.md](references/text.md#code).
 - Don't use browser globals like `document` in modules, since exports load slides in Node.js.
 
 ## Checking slides
@@ -99,7 +100,7 @@ Check every build for text that overflows or overlaps, uneven margins, objects t
 ## References
 
 - [design.md](references/design.md): sizes, layout, motion, and a starting theme
-- [text.md](references/text.md): styling, wrapping, boxes, lists, numbers, Markdown, code, and fonts
+- [text.md](references/text.md): styling, wrapping, boxes, lists, numbers, Markdown, code and terminals, and fonts
 - [objects.md](references/objects.md): shapes, lines, images, QR codes, equations, groups, grids, masks, and custom objects
 - [charts.md](references/charts.md): charts and tables
 - [animation.md](references/animation.md): builds, timing, notes, diagrams, transitions between slides, and narrated videos

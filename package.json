@@ -23,9 +23,11 @@
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "presenter": "^0.15.2",
+    "presenter-code": "^0.1.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "shiki": "^4.7.0",
     "three": "^0.185.1"
   },
   "devDependencies": {

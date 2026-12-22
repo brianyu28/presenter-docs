@@ -93,26 +93,34 @@ Returns a `Text`. It supports headings, lists, quotes, links, inline styles, and
 
 ## Code
 
-Nothing highlights code automatically. Make each line its own `Text` with `TextUnit`s for color, so that a highlight can move between lines:
+For code or a terminal, use `presenter-code`, a separate package that needs Presenter.js 0.15.1+. It highlights syntax, types and edits code, moves what moved between two versions, focuses on parts of the code, and runs commands in a terminal. Run `npm install presenter-code shiki` (`shiki` is only for highlighting).
 
 ```typescript
-const getLineY = (line: number) => 560 + line * 120;
+import { Code, Terminal } from "presenter-code";
+import { codeLanguage } from "presenter-code/shiki";
+import pythonGrammar from "shiki/langs/python.mjs";
 
-const lines = [
-  [TextUnit("while", { color: theme.accent }), " low <= high:"],
-  ["    middle = (low + high) // 2"],
-].map((units, index) =>
-  Text([units], {
-    x: 280,
-    y: getLineY(index),
-    anchor: Anchor.LEFT,
-    fontFamily: "Menlo, Consolas, monospace",
-    fontSize: 84,
-  }),
-);
+const python = codeLanguage(pythonGrammar);
+
+const code = Code(before, { language: python, x: 240, y: 400, fontSize: 84, fit: [after] });
+const terminal = Terminal({ window: { title: "zsh" }, x: 240, y: 1400, fontSize: 84 });
+
+Slide({
+  objects: [code.group, terminal.group],
+  animations: [
+    code.to(after), // Type the changes, or morph with { transition: "morph" }
+    code.focus({ lines: [2, 3] }), // Or text that appears once, like "{name}"
+    [...code.unfocus(), ...terminal.run("python3 greet.py", "Hello, Ada!")],
+  ],
+});
 ```
 
-Put a `Rectangle` before the lines, and animate its `y` and `height`. A monospace character is about `0.6 × fontSize` wide.
+- Add `.group` to `objects`. Each method returns a list of animations for one build, so spread several to combine them. `Animate(code.group, { x: 200 })` works too.
+- Call methods in the order they play, make a new `Code` or `Terminal` for each slide, and edit each at most once per build.
+- `Code` also has `write`, `erase`, `replace`, `insert`, `remove`, `move`, `addFocus`, and `scroll`. `Terminal` has `type`, `enter`, `print`, `rerun`, `clear`, and the same focus methods.
+- The default theme is GitHub Dark. `codeTheme` uses any other Shiki theme.
+
+More: https://presenter.js.org/docs/advanced/code. For every option, read the types in `node_modules/presenter-code/dist`.
 
 ## Fonts
 

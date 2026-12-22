@@ -1,0 +1,140 @@
+---
+sidebar_position: 8
+---
+
+import CodeEditing from "@site/src/demos/CodeEditing";
+import TerminalCommands from "@site/src/demos/TerminalCommands";
+
+# Code
+
+[`presenter-code`](https://www.npmjs.com/package/presenter-code) is a separate
+package for showing code and terminals. It can type code, change it from one
+version to another, highlight parts of it, and run commands in a terminal.
+
+```bash
+npm install presenter-code shiki
+```
+
+[Shiki](https://shiki.style) highlights the code's syntax. Leave it out if you're
+only using terminals or plain text. `presenter-code` works with Presenter.js
+0.15.1 and later.
+
+## Showing code
+
+<CodeEditing />
+
+`Code` returns a `group` to add to the slide's objects, and methods that each
+return the animations for one build. Position it with `x`, `y`, and `anchor`, as
+with any other object.
+
+### Changing code
+
+`to` takes the next version of the code and works out how to get there: code
+that moved glides to its new place, and the rest is typed or deleted. To change
+the code all at once instead of typing, use a morph:
+
+```typescript
+code.to(after, { transition: "morph" });
+```
+
+Other methods make one particular change:
+
+| Method                  | Description                                                    |
+| ----------------------- | -------------------------------------------------------------- |
+| `write()`               | Types all of the code, if it was created with `hidden: true`   |
+| `erase()`               | Deletes all of the code                                        |
+| `replace(target, text)` | Replaces part of the code                                      |
+| `insert(text, point)`   | Types new code at a point, like `{ afterLine: 2 }`             |
+| `remove(target)`        | Deletes part of the code                                       |
+| `move(target, point)`   | Moves part of the code to a point, like `{ before: "return" }` |
+
+By default, there's only room for the code that the block starts with, and it
+grows when an edit needs more. List later versions in `fit` to make room for them
+from the start.
+
+### Focusing on code
+
+`focus` highlights part of the code and dims the rest, or moves the highlight if
+there already is one. `addFocus` highlights another part as well, and `unfocus`
+removes every highlight.
+
+A target can be:
+
+- Text that appears once, like `"{name}"`, or a regular expression
+- One of several matches, like `{ text: "name", nth: 2 }`
+- Lines, like `{ line: 3 }` or `{ lines: [2, 3] }`
+- A range, like `{ from: "def", to: ":" }`
+
+### Languages and themes
+
+Import a grammar from Shiki for each language you use, and pass it to
+`codeLanguage`. Themes work the same way, with `codeTheme`:
+
+```typescript
+import { Code } from "presenter-code";
+import { codeLanguage, codeTheme } from "presenter-code/shiki";
+import rustGrammar from "shiki/langs/rust.mjs";
+import nordTheme from "shiki/themes/nord.mjs";
+
+const rust = codeLanguage(rustGrammar);
+const nord = codeTheme(nordTheme);
+
+const code = Code("let x = 5;", { language: rust, theme: nord });
+```
+
+The default theme is GitHub Dark. Set `lineNumbers: true` to show line numbers,
+and `window: { title: "main.rs" }` to put the code in a window.
+
+### Code from files
+
+In a presentation that uses Vite, like those made with `npm create presenter`,
+you can keep code in files of its own and import them with `?raw`:
+
+```typescript
+import before from "../code/greet-1.py?raw";
+import after from "../code/greet-2.py?raw";
+```
+
+## Terminals
+
+<TerminalCommands />
+
+`run` types a command, presses Enter, and prints its output. Output is a line of
+text, or a list of steps:
+
+- A line, which can be text, `{ text, color }`, or a list of either
+- `{ write: line }`, which prints a line without starting a new one after it
+- `{ wait: 600 }`, which waits for a number of milliseconds
+- `{ input: "text" }`, which types input into a running program
+
+To pause before running a command, use `type` and then `enter`. `rerun` changes
+the last command and runs it again, and `clear` clears the screen. Terminals also
+have `focus`, `addFocus`, and `unfocus`.
+
+## Combining animations
+
+Each method returns a list of animations, so spread several into one build to
+play them together:
+
+```typescript
+animations: [
+  [...code.to(after), ...code.focus({ line: 2 })],
+  [
+    ...code.unfocus(),
+    Animate(code.group, { x: 240 }, { easing: Easing.CUBIC }),
+  ],
+];
+```
+
+A `Code` or `Terminal` keeps track of how it looks after each animation, so:
+
+- Call its methods in the order that the animations play.
+- Create a new one for each slide.
+- Edit it, or run a command in it, only once per build.
+
+## Learn more
+
+For every method and option, see the full documentation for
+[`Code`](https://github.com/brianyu28/presenter/blob/main/packages/presenter-code/docs/Code.md)
+and
+[`Terminal`](https://github.com/brianyu28/presenter/blob/main/packages/presenter-code/docs/Terminal.md).
