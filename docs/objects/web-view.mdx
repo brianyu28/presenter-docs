@@ -1,0 +1,116 @@
+---
+sidebar_position: 12
+---
+
+import WebViewDemo from "@site/src/demos/WebViewDemo";
+
+# Web View
+
+A `WebView` is a box of live HTML. It can be moved, resized, rotated and faded
+like any other object.
+
+<WebViewDemo />
+
+## Pages
+
+Set `url` to show a page. Note that not all websites can be embedded.
+
+```typescript
+const site = WebView({
+  url: "https://example.com",
+  x: 400,
+  y: 400,
+  width: 3000,
+  height: 1500,
+  scale: 2,
+});
+```
+
+`scale` enlarges what's inside, and leaves the box the same size.
+
+## HTML
+
+Set `mount` to make the HTML yourself. It's called with an element to fill when
+the slide opens, and can return a function that cleans up when the slide goes
+away.
+
+```typescript
+const clock = WebView({
+  x: 400,
+  y: 400,
+  width: 1200,
+  height: 300,
+  mount: (root) => {
+    root.style.font = "200px sans-serif";
+    const tick = () => (root.textContent = new Date().toLocaleTimeString());
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  },
+});
+```
+
+`mount` also gets a `ctx`, which follows and controls the presentation:
+
+| Property                   | Description                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `buildIndex`               | The build that's showing, where 0 is before the first                        |
+| `slideIndex`               | The slide that's showing                                                     |
+| `onBuild(listener)`        | Calls `listener(buildIndex, slideIndex)` now, and whenever the build changes |
+| `next()`, `previous()`     | Do what → and ← do                                                           |
+| `goTo(slide, buildIndex?)` | Shows a slide, by its title or index                                         |
+
+Going back or jumping skips the builds between, so a listener should work from
+the number that it's given:
+
+```typescript
+mount: (root, ctx) => {
+  ctx.onBuild((buildIndex) => root.classList.toggle("open", buildIndex >= 1));
+};
+```
+
+## Layers
+
+A `WebView` is in front of everything on the canvas. With `layer: "below"`, it's
+behind the canvas, and objects after it in `objects` are drawn over it. Use that
+for pages that aren't transparent, since only the slide's background color is
+under them.
+
+## Exports
+
+Exports, the navigator and phone remotes can't show live HTML. Set `poster` to
+an image to show there instead.
+
+## ScreenCapture
+
+`ScreenCapture` is a `WebView` that shows a window or screen, which the browser asks
+for when the slide opens.
+
+```typescript
+const demo = ScreenCapture({ x: 400, y: 400, width: 3000, height: 1600 });
+```
+
+## Properties
+
+| Property          | Type                    | Description                                              | Default             |
+| ----------------- | ----------------------- | -------------------------------------------------------- | ------------------- |
+| `anchor`          | `Anchor`                | Defines which point of the box sits at `(x, y)`          | `Anchor.TOP_LEFT`   |
+| `backgroundColor` | `Color`                 | Color behind the HTML                                    | `Color.TRANSPARENT` |
+| `cornerRadius`    | `number`                | Amount of corner rounding, in pixels                     | `0`                 |
+| `description`     | `string \| null`        | Accessible description                                   | `null`              |
+| `height`          | `number`                | Height of the box, in pixels                             | `1000`              |
+| `layer`           | `"above" \| "below"`    | Whether it's in front of the canvas or behind it         | `"above"`           |
+| `mount`           | `WebViewMount \| null`  | Function that makes the HTML                             | `null`              |
+| `opacity`         | `number`                | Opacity                                                  | `1`                 |
+| `overflow`        | `"hidden" \| "visible"` | Whether what's inside can spill out                      | `"hidden"`          |
+| `pointerEvents`   | `string`                | Set to `"none"` to let clicks through                    | `"auto"`            |
+| `poster`          | `string \| null`        | Image to show where live HTML can't be                   | `null`              |
+| `releaseKeyboard` | `boolean`               | Whether a page gives up the keyboard when pointer leaves | `false`             |
+| `rotation`        | `number`                | Rotation around the center, in degrees                   | `0`                 |
+| `scale`           | `number`                | How much to enlarge what's inside                        | `1`                 |
+| `strokeColor`     | `Color`                 | Color of the border                                      | `Color.BLACK`       |
+| `strokeWidth`     | `number`                | Width of the border inside the edges, in pixels          | `0`                 |
+| `url`             | `string \| null`        | Page to show                                             | `null`              |
+| `width`           | `number`                | Width of the box, in pixels                              | `1000`              |
+| `x`               | `number`                | Horizontal position                                      | `0`                 |
+| `y`               | `number`                | Vertical position                                        | `0`                 |

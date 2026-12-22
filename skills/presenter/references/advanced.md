@@ -7,8 +7,19 @@ Run `npm install three`.
 ```typescript
 import { ThreeBox, ThreeModel, ThreeScene } from "presenter/3d";
 
-const box = ThreeBox({ width: 2, height: 1, depth: 1, color: blue, rotationY: 30 });
-const scene = ThreeScene([box], { width: 3840, height: 2160, cameraZ: 6, cameraY: 1 });
+const box = ThreeBox({
+  width: 2,
+  height: 1,
+  depth: 1,
+  color: blue,
+  rotationY: 30,
+});
+const scene = ThreeScene([box], {
+  width: 3840,
+  height: 2160,
+  cameraZ: 6,
+  cameraY: 1,
+});
 
 Animate(box, { rotationY: 210 }, ease(1500)); // Animate what's inside like any object
 ```
@@ -42,17 +53,43 @@ Slide({
 - To check slides without an audience, set `live: { sampleData: true }`.
 - While presenting, Q shows a QR code to join, and the navigator has one for a phone remote. Phones must be on the same network, unless a relay is deployed: https://presenter.js.org/docs/advanced/relay
 
-## Web content
+## Web content (0.17.0+)
 
-`IFrame` and `ScreenCapture` go in a slide's `extras` rather than `objects`, and are shown above everything else:
+A `WebView` is a box of live HTML, from a `url` or a `mount` function. It animates like a rectangle.
 
 ```typescript
-Slide({
-  extras: [IFrame({ url: "https://example.com", x: 400, y: 500, width: 3000, height: 1500, scale: 2 })],
+const site = WebView({
+  url: "https://example.com",
+  x: 400,
+  y: 500,
+  width: 3000,
+  height: 1500,
+  scale: 2,
+  poster: "/site.png",
+});
+
+const counter = WebView({
+  x: 400,
+  y: 500,
+  width: 1200,
+  height: 400,
+  mount: (root, ctx) => {
+    root.style.font = "120px sans-serif";
+    ctx.onBuild((buildIndex) => (root.textContent = `Build ${buildIndex}`));
+    return () => {}; // Optional: stop timers and remove listeners here
+  },
 });
 ```
 
-`SlideWebExtra({ setup })` adds any HTML element.
+- HTML is measured in the slide's pixels, so set large font sizes, or `scale` to enlarge it all.
+- `ctx` also has `buildIndex`, `slideIndex`, `next()`, `previous()`, and `goTo(titleOrIndex)`. Going back gives `onBuild` only the new number, so set the whole state from it.
+- It's in front of everything on the canvas. For `layer: "below"`, it's behind, and later objects are drawn over it. That needs a page that isn't transparent.
+- It starts when its slide opens, even at `opacity: 0`. To keep it running on the next slide, use the same object or `key` there.
+- Exports and the navigator show its `poster`, an image path, instead. Exports leave it out without one.
+- A page from a `url` keeps the keyboard once clicked. `releaseKeyboard: true` gives it back when the pointer leaves. Many sites refuse to be embedded, so check that it loads.
+- `ScreenCapture({ x, y, width, height })` is a `WebView` that shows a shared window or screen.
+
+Before 0.17.0, use `IFrame` or `ScreenCapture` in a slide's `extras` instead.
 
 ## Presenting
 

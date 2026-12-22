@@ -18,7 +18,7 @@ Files are saved to `exports/`, named after the presentation's `title`. `--output
 
 - Only installed fonts are used. See "Fonts" in [text.md](text.md).
 - 3D scenes need Chrome.
-- `IFrame` and `ScreenCapture` are left out.
+- A `WebView` or `ScreenCapture` shows its `poster`, or nothing without one.
 
 Defaults go in `presenter.config.ts`:
 

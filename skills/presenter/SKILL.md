@@ -7,7 +7,7 @@ description: Create, edit, animate, review, and export slide presentations built
 
 A presentation is a TypeScript project: a list of slides, each with objects and animations, drawn to a canvas at exact pixel coordinates. Little is laid out automatically, so always render slides and look at them before saying they're done.
 
-This skill covers up to **0.16.0**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
+This skill covers up to **0.17.0**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
 
 ## Workflow
 

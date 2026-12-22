@@ -113,6 +113,8 @@ export default function PresenterDemo({
       if (rendererRef.current === renderer) {
         rendererRef.current = null;
       }
+      // Also stops anything running in web views
+      renderer?.destroy();
       demoHost.replaceChildren();
     };
   }, [presentation, updateControlState]);
