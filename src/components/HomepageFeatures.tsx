@@ -1,4 +1,12 @@
-import { Anchor, Animate, Chart, Circle, Color, Slide, Text } from "presenter";
+import {
+  Anchor,
+  Animate,
+  Chart,
+  Color,
+  Rectangle,
+  Slide,
+  Text,
+} from "presenter";
 import type { ReactNode } from "react";
 import { ease } from "../utils/ease";
 import { position } from "../utils/size";
@@ -95,42 +103,45 @@ const slide = Slide({
  * Coding slide
  */
 
-const rings = Array.from({ length: 10 }, (_, i) =>
-  Circle({
-    ...position(0.5, 0.5),
-    radius: 90 * (i + 1),
-    strokeColor: Color(25 * i, 120, 255),
-    strokeWidth: 50,
-    fillColor: Color.TRANSPARENT,
-    drawn: 0.1,
+const bars = Array.from({ length: 30 }, (_, i) =>
+  Rectangle({
+    anchor: Anchor.CENTER,
+    x: 180 + 120 * i,
+    y: 1080,
+    width: 70,
+    height: 70,
+    cornerRadius: 35,
+    fillColor: Color(8 * i, 120, 255),
   }),
 );
 
 const codingSlide = Slide({
-  objects: rings,
+  objects: bars,
   animations: [
-    rings.map((ring, i) =>
-      Animate(ring, { drawn: 1 }, { ...ease, delay: 100 * i }),
-    ),
+    bars.map((bar, i) => {
+      const height = 800 + 600 * Math.sin(i / 3);
+      return Animate(bar, { height }, { ...ease, delay: 40 * i });
+    }),
   ],
 });
 
 const codingCode = `
-const rings = Array.from({ length: 10 }, (_, i) =>
-  Circle({
-    radius: 90 * (i + 1),
-    strokeColor: Color(25 * i, 120, 255),
-    drawn: 0.1,
+const bars = Array.from({ length: 30 }, (_, i) =>
+  Rectangle({
+    x: 180 + 120 * i,
+    height: 70,
+    fillColor: Color(8 * i, 120, 255),
     /* ... additional properties ... */
   }),
 );
 
 const slide = Slide({
-  objects: rings,
+  objects: bars,
   animations: [
-    rings.map((ring, i) =>
-      Animate(ring, { drawn: 1 }, { delay: 100 * i }),
-    ),
+    bars.map((bar, i) => {
+      const height = 800 + 600 * Math.sin(i / 3);
+      return Animate(bar, { height }, { delay: 40 * i });
+    }),
   ],
 });
 `;
