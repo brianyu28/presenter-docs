@@ -91,6 +91,35 @@ const notes = Markdown("- Requests are **batched**\n- Results are cached for `60
 
 Returns a `Text`. It supports headings, lists, quotes, links, inline styles, and code blocks without highlighting, but not tables, images, or HTML. Theme keys are `h1`–`h6`, `paragraph`, `codeBlock`, `list`, `marker`, `quote`, `strong`, `emphasis`, `code`, and `link`.
 
+## Markdown slides (0.16.0+)
+
+`import slides from "./slides.md"` gives an array of slides, to use alone or among TypeScript ones: `slides: [TitleSlide, ...slides]`. Use TypeScript for diagrams and custom animation.
+
+```markdown
+---
+layout: two-columns
+---
+
+# Title
+
+- Shown first
+
+<!-- pause -->
+
+- Shown in the next build, like everything after it
+
+<!-- Any other comment is a speaker note for the current build. -->
+
+::right::
+
+![Description](./photo.png)
+```
+
+- `---` starts a slide, optionally with options: `layout` (`default`, `title`, `section`, `two-columns`, `image`, `blank`), `builds: items` (one list item at a time), `transition: match`, `export: all`, `title`, `shortcut`, `description`, and `duration`.
+- Tables, `$$ LaTeX $$` on lines of its own, and code work too. Code needs `presenter-code`, `shiki`, and a language on the fence. `<!-- change -->` between two code blocks or equations animates one into the other.
+- Images are local files, each in its own paragraph.
+- Set colors, fonts, and custom layouts with `defineSlideTheme` in `src/theme.ts`. See https://presenter.js.org/docs/markdown/themes.
+
 ## Code
 
 For code or a terminal, use `presenter-code`, a separate package that needs Presenter.js 0.15.1+. It highlights syntax, types and edits code, moves what moved between two versions, focuses on parts of the code, and runs commands in a terminal. Run `npm install presenter-code shiki` (`shiki` is only for highlighting).

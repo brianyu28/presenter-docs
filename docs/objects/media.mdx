@@ -32,21 +32,29 @@ const presentation = Presentation({
 You only need to specify either an `imagePath` or an `imageId`, not both. If
 both are specified, `imageId` takes precedence.
 
+Give an image a `width` or a `height`, and the other follows from the file's
+proportions. An image with neither is drawn at the file's own size, and an image
+with both is stretched to fit.
+
+```typescript
+const photo = Image({ imagePath: "/images/photo.jpg", width: 1600 });
+```
+
 The full list of available `Image` properties is below:
 
-| Property       | Type             | Description                                     | Default           |
-| -------------- | ---------------- | ----------------------------------------------- | ----------------- |
-| `anchor`       | `Anchor`         | Defines which point of image sits at `(x, y)`   | `Anchor.TOP_LEFT` |
-| `cornerRadius` | `number`         | Amount of corner rounding, in pixels            | `0`               |
-| `description`  | `string \| null` | Accessible description of image                 | `null`            |
-| `height`       | `number`         | Height of image, in pixels                      | `100`             |
-| `imageId`      | `string \| null` | Identifier of image to render                   | `null`            |
-| `imagePath`    | `string \| null` | Path of image to render                         | `null`            |
-| `opacity`      | `number`         | Opacity of image                                | `1`               |
-| `smooth`       | `boolean`        | Whether to smooth colors along pixel boundaries | `true`            |
-| `width`        | `number`         | Width of image, in pixels                       | `100`             |
-| `x`            | `number`         | Horizontal position of image                    | `0`               |
-| `y`            | `number`         | Vertical position of image                      | `0`               |
+| Property       | Type             | Description                                     | Default                |
+| -------------- | ---------------- | ----------------------------------------------- | ---------------------- |
+| `anchor`       | `Anchor`         | Defines which point of image sits at `(x, y)`   | `Anchor.TOP_LEFT`      |
+| `cornerRadius` | `number`         | Amount of corner rounding, in pixels            | `0`                    |
+| `description`  | `string \| null` | Accessible description of image                 | `null`                 |
+| `height`       | `number \| null` | Height of image, in pixels                      | `null` (from the file) |
+| `imageId`      | `string \| null` | Identifier of image to render                   | `null`                 |
+| `imagePath`    | `string \| null` | Path of image to render                         | `null`                 |
+| `opacity`      | `number`         | Opacity of image                                | `1`                    |
+| `smooth`       | `boolean`        | Whether to smooth colors along pixel boundaries | `true`                 |
+| `width`        | `number \| null` | Width of image, in pixels                       | `null` (from the file) |
+| `x`            | `number`         | Horizontal position of image                    | `0`                    |
+| `y`            | `number`         | Vertical position of image                      | `0`                    |
 
 ## SVG
 

@@ -6,7 +6,6 @@ const image = Image({
   x: 1000,
   y: 1080,
   width: 1050,
-  height: 1050,
   anchor: Anchor.CENTER,
   cornerRadius: 120,
 });
@@ -62,6 +61,7 @@ import { Image, SVG } from "presenter";
 
 const image = Image({
   imagePath: "/img/presenter.png",
+  width: 1050,
   /* ... additional properties ... */
 });
 

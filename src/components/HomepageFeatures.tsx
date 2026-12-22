@@ -7,39 +7,28 @@ import {
   Slide,
   Text,
 } from "presenter";
+import { defineSlideTheme } from "presenter/markdown";
 import type { ReactNode } from "react";
 import { ease } from "../utils/ease";
-import { position } from "../utils/size";
 import styles from "./HomepageFeatures.module.css";
+import MarkdownDemo from "./MarkdownDemo";
 import PresenterDemo from "./PresenterDemo";
 
 /**
  * Create slide
  */
 
-const hello = Text("Hello, world!", {
-  anchor: Anchor.CENTER,
-  color: Color.WHITE,
-  fontSize: 300,
-  ...position(0.5, 0.5),
-});
-
-const createSlide = Slide({
-  objects: [hello],
-});
-
 const createCode = `
-const hello = Text("Hello, world!", {
-  anchor: Anchor.CENTER,
-  color: Color.WHITE,
-  fontSize: 300,
-  ...position(0.5, 0.5),
-});
+# Hello, world!
 
-const slide = Slide({
-  objects: [hello],
-});
+- Slides can be generated from Markdown
+- Slides can also be generated with code
 `;
+
+const createTheme = defineSlideTheme({
+  text: { color: Color.WHITE, fontSize: 120 },
+  title: { fontSize: 220 },
+});
 
 /**
  * Animation slide
@@ -153,13 +142,13 @@ export default function HomepageFeatures(): ReactNode {
         <div className={styles.section}>
           <h2>Create</h2>
           <p>
-            Presenter.js enables you to write JavaScript or TypeScript code to
-            create slide presentations. Each presentation is just code, so you
-            can create pixel-perfect designs, version control your work, create
-            reusable slide components, and programmatically generate complex and
-            dynamic content.
+            Presenter.js enables you to write Markdown, JavaScript, or
+            TypeScript to create slide presentations. Each presentation is just
+            text and/or code, so you can create pixel-perfect designs, version
+            control your work, create reusable slide components, and
+            programmatically generate complex and dynamic content.
           </p>
-          <PresenterDemo slide={createSlide} code={createCode} />
+          <MarkdownDemo code={createCode} theme={createTheme} />
         </div>
         <div className={styles.section}>
           <h2>Animate</h2>

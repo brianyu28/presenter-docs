@@ -1,15 +1,24 @@
-import { Anchor, Color, Slide, Text } from "presenter";
+import { Alignment, Anchor, Color, FontWeight, Slide, Text } from "presenter";
 import PresenterDemo from "../components/PresenterDemo";
-import { position } from "../utils/size";
+import { position, scaleX } from "../utils/size";
 
-const text = Text("Welcome to Presenter.js!", {
-  anchor: Anchor.CENTER,
-  fontSize: 150,
+const title = Text("My Presentation", {
+  alignment: Alignment.CENTER,
+  anchor: Anchor.BOTTOM,
+  fontSize: 200,
+  fontWeight: FontWeight.BOLD,
+  maxWidth: scaleX(0.9),
   ...position(0.5, 0.5),
 });
 
+const subtitle = Text("Open src/presentation.ts to add or edit slides", {
+  anchor: Anchor.TOP,
+  fontSize: 100,
+  ...position(0.5, 0.54),
+});
+
 const slide = Slide({
-  objects: [text],
+  objects: [title, subtitle],
 });
 
 export default function WelcomeExample() {

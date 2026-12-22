@@ -1,0 +1,172 @@
+---
+sidebar_position: 1
+---
+
+import MarkdownBuilds from "@site/src/demos/MarkdownBuilds";
+import MarkdownChange from "@site/src/demos/MarkdownChange";
+import MarkdownEquation from "@site/src/demos/MarkdownEquation";
+import MarkdownItems from "@site/src/demos/MarkdownItems";
+
+# Markdown Slides
+
+Import a Markdown file to get an array of its slides. They can go next to slides
+written in code:
+
+```typescript
+import { Presentation } from "presenter";
+import slides from "./slides.md";
+import { TitleSlide } from "./slides/TitleSlide";
+
+export const presentation = Presentation({
+  title: "My Presentation",
+  slides: [TitleSlide, ...slides],
+});
+```
+
+This works in any presentation made with `npm create presenter`. In another
+project, add `presenter()` from `presenter/vite` to the plugins in
+`vite.config.ts`, and `"presenter/client"` to the `types` in `tsconfig.json`.
+
+## Slides
+
+A line of `---` starts a new slide. The first `#` heading on a slide is its
+title.
+
+```markdown
+# First Slide
+
+Some text
+
+---
+
+# Second Slide
+
+More text
+```
+
+### Options
+
+A slide can start with options, followed by another line of `---`. The first
+slide's options go at the start of the file.
+
+```markdown
+---
+layout: section
+transition: match
+---
+
+# Part 2
+```
+
+| Option        | Value                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `layout`      | The name of a [layout](/docs/markdown/layout)                                                                                  |
+| `builds`      | `items` to show [list items one at a time](#builds)                                                                            |
+| `transition`  | `match` for a [match transition](/docs/advanced/match-transition), which moves the title to its new place, or `none`           |
+| `title`       | The slide's name, if it should be different from its heading                                                                   |
+| `shortcut`    | A keyboard shortcut for the slide                                                                                              |
+| `description` | A [description](/docs/basics/accessibility) for screen readers                                                                 |
+| `duration`    | How long the slide lasts in a [video](/docs/advanced/videos), in milliseconds                                                  |
+| `export`      | Which builds to include when [exporting](/docs/basics/exporting) pages or images: `start`, `end`, or `all`. Defaults to `end`. |
+| `theme`       | A file with a [theme](/docs/markdown/themes) for every slide in the file, relative to the Markdown. Only for the first slide.  |
+
+## Content
+
+Slides can include:
+
+- Headings, paragraphs, quotes, and links
+- `**bold**`, `*italic*`, and `` `code` ``
+- Bulleted, numbered, nested, and task lists
+- Tables
+- Images, code, and equations
+
+Text wraps to fit the slide. If something doesn't fit, there's a warning in the
+browser's console.
+
+### Images
+
+Put an image in a paragraph of its own. Its path is relative to the Markdown
+file, or to the `public` directory if it starts with a `/`:
+
+```markdown
+![A map of the solar system](./images/map.png)
+```
+
+### Code
+
+To highlight code, install [`presenter-code`](/docs/advanced/code) and Shiki:
+
+```bash
+npm install presenter-code shiki
+```
+
+Then, start each code block with its language, like ` ```python `. Without a
+language, a code block is plain monospace text.
+
+### Equations
+
+Write equations in LaTeX between `$$`. They need the same packages as an
+[`Equation`](/docs/objects/equation).
+
+```markdown
+$$ E = mc^2 $$
+```
+
+## Builds
+
+Use `<!-- pause -->` to wait until you advance to show the rest of the slide:
+
+<MarkdownBuilds />
+
+To show each item in a list one at a time, use `builds: items` instead:
+
+<MarkdownItems />
+
+### Changing code and equations
+
+Use `<!-- change -->` between two code blocks to change the first into the second:
+
+<MarkdownChange />
+
+It works for equations, too:
+
+<MarkdownEquation />
+
+## Speaker notes
+
+Any other comment is a speaker note. Notes after a pause are for that build.
+
+```markdown
+# Planets
+
+- Mercury
+
+<!-- Mercury is the smallest planet. -->
+
+<!-- pause -->
+
+- Venus
+
+<!-- Venus is the hottest. -->
+```
+
+## Creating slides from text
+
+To create slides from Markdown that isn't in a file, use `createMarkdownSlides`:
+
+```typescript
+import { createMarkdownSlides } from "presenter/markdown";
+
+const slides = createMarkdownSlides("# Hello, world!", { theme });
+```
+
+Slides with equations or code need `Equation` from `presenter/equation` or `Code`
+from `presenter-code` as options too. Each image needs its URL and size:
+
+```typescript
+createMarkdownSlides(source, {
+  Code,
+  Equation,
+  images: { "./map.png": { url: "/map.png", width: 800, height: 600 } },
+});
+```

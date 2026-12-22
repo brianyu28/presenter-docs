@@ -1,17 +1,17 @@
 ---
 name: presenter
-description: Create, edit, animate, review, and export slide presentations built with Presenter.js, the `presenter` npm package. Use when the user asks for a Presenter.js presentation or deck, wants slides or animated diagrams written as TypeScript code, or is working in a project that depends on `presenter`.
+description: Create, edit, animate, review, and export slide presentations built with Presenter.js, the `presenter` npm package. Use when the user asks for a Presenter.js presentation or deck, wants slides or animated diagrams written as TypeScript or Markdown, or is working in a project that depends on `presenter`.
 ---
 
 # Presenter.js
 
 A presentation is a TypeScript project: a list of slides, each with objects and animations, drawn to a canvas at exact pixel coordinates. Little is laid out automatically, so always render slides and look at them before saying they're done.
 
-This skill covers up to **0.15.2**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
+This skill covers up to **0.16.0**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
 
 ## Workflow
 
-1. **Set up.** For a new presentation, run `npm create presenter my-talk` (it asks nothing if given a name), then `npm install skia-canvas` in it, for checking slides and exporting. Set the `title` in `src/presentation.ts` and `index.html`, and replace the sample slide. In an existing project, read the theme, `size.ts`, and a few slides, and follow their conventions and package manager.
+1. **Set up.** For a new presentation, run `npm create presenter my-talk` (it asks nothing if given a name), then `npm install skia-canvas` in it, for checking slides and exporting. Set the `title` in `src/presentation.ts` and `index.html`, and replace the sample slide. If the user wants slides in Markdown, add `-- --markdown` and see [text.md](references/text.md#markdown-slides). In an existing project, read the theme, `size.ts`, and a few slides, and follow their conventions and package manager.
 2. **Plan.** List each slide's one point and its builds. For a whole deck, share the outline first if the direction is uncertain. Read [design.md](references/design.md) before designing.
 3. **Write.** One file per slide in `src/slides/`, each added to `src/presentation.ts`. Keep colors, fonts, and text styles in `src/theme.ts`.
 4. **Type check** with `npx tsc --noEmit`.
@@ -100,7 +100,7 @@ Check every build for text that overflows or overlaps, uneven margins, objects t
 ## References
 
 - [design.md](references/design.md): sizes, layout, motion, and a starting theme
-- [text.md](references/text.md): styling, wrapping, boxes, lists, numbers, Markdown, code and terminals, and fonts
+- [text.md](references/text.md): styling, wrapping, boxes, lists, numbers, Markdown text and slides, code and terminals, and fonts
 - [objects.md](references/objects.md): shapes, lines, images, QR codes, equations, groups, grids, masks, and custom objects
 - [charts.md](references/charts.md): charts and tables
 - [animation.md](references/animation.md): builds, timing, notes, diagrams, transitions between slides, and narrated videos

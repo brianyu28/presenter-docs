@@ -1,0 +1,79 @@
+---
+sidebar_position: 3
+---
+
+import MarkdownSlideTheme from "@site/src/demos/MarkdownSlideTheme";
+
+# Themes
+
+A theme sets how Markdown slides look. Export one from a file, like
+`src/theme.ts`:
+
+```typescript
+import { Color } from "presenter";
+import { defineSlideTheme } from "presenter/markdown";
+
+export default defineSlideTheme({
+  text: { color: Color("#1e293b"), fontFamily: "Georgia", fontSize: 150 },
+  title: { color: Color("#b45309") },
+  markdown: {
+    marker: { color: Color("#b45309") },
+    strong: { color: Color("#b45309") },
+  },
+});
+```
+
+<MarkdownSlideTheme />
+
+The background color comes from the
+[presentation](/docs/basics/presentation), rather than the theme.
+
+## Using a theme
+
+To use a theme for every Markdown file, set it in `vite.config.ts`. Presentations
+made with `npm create presenter -- --markdown` have this already.
+
+```typescript
+plugins: [presenter({ markdown: { theme: "./src/theme.ts" } })],
+```
+
+To use one for a single Markdown file, set the `theme` option of its first slide.
+The path is relative to the Markdown file:
+
+```markdown
+---
+theme: ./theme.ts
+---
+```
+
+## Properties
+
+| Property   | Description                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `text`     | Styles for text, tables, and equations, such as `color`, `fontFamily`, and `fontSize`                                    |
+| `title`    | Styles for titles, in addition to those in `text`. A `fontSize` is used for every built-in layout.                       |
+| `markdown` | Styles for each kind of element, like `h2`, `list`, `code`, and `link`. See [all of them](/docs/basics/markdown#themes). |
+| `table`    | Properties for [tables](/docs/objects/charts-and-tables), like `headerColor` and `gridColor`                             |
+| `Code`     | A function that creates code blocks                                                                                      |
+| `layouts`  | [Layouts](/docs/markdown/layout#your-own-layouts) of your own                                                            |
+| `size`     | The presentation's size, if it isn't 3840x2160                                                                           |
+
+### Code blocks
+
+`Code` is called with a code block's source and properties. Use it to change how
+[`Code`](/docs/advanced/code) from `presenter-code` looks:
+
+```typescript
+import { Color } from "presenter";
+import { Code } from "presenter-code";
+import { defineSlideTheme } from "presenter/markdown";
+
+export default defineSlideTheme({
+  Code: (source, props) =>
+    Code(source, {
+      ...props,
+      backgroundColor: Color.BLACK,
+      fontFamily: "Menlo",
+    }),
+});
+```

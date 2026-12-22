@@ -3,6 +3,7 @@ sidebar_position: 9
 ---
 
 import GridLayout from "@site/src/demos/GridLayout";
+import RowAndStack from "@site/src/demos/RowAndStack";
 
 # Grid
 
@@ -35,6 +36,19 @@ The full list of available `Grid` properties is below:
 
 With an alignment of `null`, items are placed by their own `x` or `y` within
 their cells.
+
+## Row and Stack
+
+`Row` lays out objects from left to right, and `Stack` from top to bottom. `gap`
+is the space between them:
+
+<RowAndStack />
+
+Each one makes a `Grid` with a single row or column, so they have `Grid`'s other
+options too. To animate the space between items, animate the `gapX` of a `Row` or
+the `gapY` of a `Stack`.
+
+## Older grids
 
 Presentations that used `Grid` before Presenter.js 0.15 can use `Grid.cells`
 instead, which works the same way.

@@ -23,9 +23,22 @@ const card = Group([background, title, icon], {
 });
 ```
 
-Always set the group's `width` and `height` when positioning it. Presenter.js
-uses those dimensions to calculate anchors and transformations. The dimensions
-do not automatically come from the children.
+A group's `anchor` is a point of its box, which has the group's `width` and
+`height`. Both are 0 by default, so set them when using an `anchor`, or use `null`
+to fit the children:
+
+```typescript
+const badge = Group([icon, label], {
+  x: 1920,
+  y: 1080,
+  width: null,
+  height: null,
+  anchor: Anchor.CENTER,
+});
+```
+
+A group that fits its children stays anchored as they change, so moving one child
+can shift the others. Give the group a fixed size to prevent that.
 
 Add only the group to the slide's top-level `objects` array; its children render
 as part of the group. Keep references to the children if you also want to

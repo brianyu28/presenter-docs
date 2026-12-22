@@ -1,0 +1,134 @@
+---
+sidebar_position: 2
+---
+
+import MarkdownCustomLayout from "@site/src/demos/MarkdownCustomLayout";
+import MarkdownLayoutDemo from "@site/src/demos/MarkdownLayoutDemo";
+
+# Layout
+
+A slide's `layout` option sets where its title and content go:
+
+```markdown
+---
+layout: two-columns
+---
+```
+
+## Built-in layouts
+
+### `default`
+
+The title at the top, with content below it. Slides use this layout if they don't
+have a `layout` option.
+
+<MarkdownLayoutDemo layout="default" />
+
+### `title`
+
+A large, centered title, with content below it.
+
+<MarkdownLayoutDemo layout="title" />
+
+### `section`
+
+A large title on the left, for the start of a new section.
+
+<MarkdownLayoutDemo layout="section" />
+
+### `two-columns`
+
+Two columns of the same width. A line of `::right::` starts the right column.
+
+<MarkdownLayoutDemo layout="two-columns" />
+
+### `image`
+
+Centered content, with room for a larger image.
+
+<MarkdownLayoutDemo layout="image" />
+
+### `blank`
+
+Only content. A `#` heading is part of the text, rather than a title.
+
+<MarkdownLayoutDemo layout="blank" />
+
+## Your own layouts
+
+Add layouts to a [theme](/docs/markdown/themes). A layout is a function that
+returns a slide's `objects`:
+
+```typescript
+import { Color, Rectangle, Text } from "presenter";
+import { defineSlideTheme } from "presenter/markdown";
+
+export default defineSlideTheme({
+  layouts: {
+    quote: ({ options, regions }) => ({
+      objects: [
+        Rectangle({
+          x: 400,
+          y: 700,
+          width: 16,
+          height: 640,
+          fillColor: Color("#60a5fa"),
+        }),
+        regions.main({ x: 520, y: 700, width: 2900, fontSize: 160 }),
+        Text(options["author"] ?? "", {
+          x: 520,
+          y: 1220,
+          /* ... additional properties ... */
+        }),
+      ],
+    }),
+  },
+});
+```
+
+Then, use the layout by its name:
+
+<MarkdownCustomLayout />
+
+A layout named like a built-in one, such as `default`, replaces it.
+
+Layouts are called with:
+
+| Property  | Description                                                                     |
+| --------- | ------------------------------------------------------------------------------- |
+| `title`   | The slide's title, to show with `Text(title)`, or `null` if it doesn't have one |
+| `regions` | A function for each region of the slide's content                               |
+| `options` | The slide's options, including any of your own, like `author`                   |
+| `theme`   | The theme                                                                       |
+| `size`    | The presentation's size                                                         |
+
+### Regions
+
+A region is a part of a slide's content. Everything is in the `main` region, until
+a line like `::right::` starts another. Regions can have any name:
+
+```markdown
+This is in `main`.
+
+::footer::
+
+This is in `footer`.
+```
+
+Call a region's function to get an object with its content. Only `main` is always
+there, so use `?.` for the others:
+
+```typescript
+objects: [
+  regions.main({ x: 240, y: 180, width: 3360 }),
+  regions["footer"]?.({ x: 240, y: 1900, width: 3360, fontSize: 60 }),
+];
+```
+
+| Property      | Description                                                               |
+| ------------- | ------------------------------------------------------------------------- |
+| `width`       | How wide the content can be. Required.                                    |
+| `x`, `y`      | The region's position                                                     |
+| `anchor`      | How the region is positioned relative to `x` and `y`                      |
+| `imageHeight` | How tall images can be                                                    |
+| Text styles   | Any of [`Text`](/docs/objects/text)'s styles, like `fontSize` and `color` |

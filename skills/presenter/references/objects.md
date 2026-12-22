@@ -49,12 +49,12 @@ No fill by default. Animate `drawn` to draw it. To morph it, animate `path` with
 ## Images and QR codes
 
 ```typescript
-Image({ imagePath: "/photo.jpg", x: 200, y: 200, width: 1600, height: 900, cornerRadius: 30 });
+Image({ imagePath: "/photo.jpg", x: 200, y: 200, width: 1600, cornerRadius: 30 });
 SVG({ svg: "<svg viewBox=\"0 0 24 24\">...</svg>", x: 200, y: 200, width: 300, height: 300 });
 QRCode({ text: "https://example.com", x: 200, y: 200, size: 800 }); // 0.15.0+
 ```
 
-Images are stretched to `width` and `height`, so match the file's aspect ratio. `SVG` takes markup. For a file, use `Image`.
+Give an image a `width` or a `height`, and the other follows from its file (0.16.0+; before that, give both). With neither, it's the file's own size. With both, it's stretched. To switch, animate `{ width: null, height: 900 }`. A size left out is `null` in code, so to place things beside the image, use `boundsOf` in a custom object. `SVG` takes markup and needs both sizes. For a file, use `Image`.
 
 ## Equation
 
@@ -80,7 +80,7 @@ Parts in both equations move, and the rest fade. To choose what matches, wrap pa
 Group([background, label], { x: 1920, y: 1080, width: 1200, height: 700, anchor: Anchor.CENTER });
 ```
 
-Children are positioned from the group's top left. Set `width` and `height`, which aren't calculated, for `anchor` and rotation to work. Add only the group to the slide. Groups animate `x`, `y`, `scale`, `scaleX`, `scaleY`, `rotation` (degrees), `skewX`, `skewY`, and `opacity`, and their children can still be animated.
+Children are positioned from the group's own origin. For `anchor` to work, set `width` and `height`, which are 0 by default, or use `null` to fit the children (0.16.0+). A fitted group shifts when its children move or resize, so give it numbers if they're animated. In types, a group whose size is a number is a `SizedGroup`. Add only the group to the slide. Groups animate `x`, `y`, `scale`, `scaleX`, `scaleY`, `rotation` (degrees), `skewX`, `skewY`, and `opacity`, and their children can still be animated.
 
 For copies, write a function that returns a group, along with any parts to animate. One object can't be in two places.
 
@@ -106,7 +106,9 @@ const grid = Grid({
 });
 ```
 
-Add only the grid to the slide. Each card can still be animated, and animating `items` or `cols` moves cards to their new places. Cells fit their items unless `cellWidth` or `cellHeight` is set, and `null` leaves one empty. A grid that takes `rows` and an `objects` function is the older kind, which is now `Grid.cells`.
+Add only the grid to the slide. Each card can still be animated, and animating `items` or `cols` moves cards to their new places. Cells fit their items, including groups without a size (0.16.0+), unless `cellWidth` or `cellHeight` is set, and `null` leaves one empty. A grid that takes `rows` and an `objects` function is the older kind, which is now `Grid.cells`.
+
+`Row([icon, label], { gap: 40 })` and `Stack([title, row], { gap: 80, alignX: Alignment.LEFT })` make grids with one row or column (0.16.0+), and take `Grid`'s other options. To animate the gap, use a `Row`'s `gapX` or a `Stack`'s `gapY`.
 
 ## Mask and Spotlight
 

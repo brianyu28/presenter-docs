@@ -23,6 +23,7 @@ interface PresenterDemoProps {
   readonly backgroundColor?: Color;
   readonly images?: Readonly<Record<string, string>>;
   readonly code?: string;
+  readonly codeLanguage?: string;
   readonly showControls?: boolean;
   readonly slideWidthPercent?: number;
   readonly slideMaxWidth?: number;
@@ -37,6 +38,7 @@ export default function PresenterDemo({
   backgroundColor = DEFAULT_BACKGROUND_COLOR,
   images = NO_IMAGES,
   code,
+  codeLanguage = "tsx",
   showControls = false,
   slideWidthPercent = 50,
   slideMaxWidth = 800,
@@ -169,6 +171,7 @@ export default function PresenterDemo({
         <CodeBlock
           code={code}
           height={codeHeight}
+          language={codeLanguage}
           isPairedWithSlide={hasSlide}
         />
       )}
@@ -179,16 +182,18 @@ export default function PresenterDemo({
 function CodeBlock({
   code,
   height,
+  language,
   isPairedWithSlide,
 }: {
   readonly code: string;
   readonly height?: string;
+  readonly language: string;
   readonly isPairedWithSlide: boolean;
 }): ReactNode {
   const prismTheme = usePrismTheme();
 
   return (
-    <Highlight code={code.trim()} language="tsx" theme={prismTheme}>
+    <Highlight code={code.trim()} language={language} theme={prismTheme}>
       {({ className, getLineProps, getTokenProps, style, tokens }) => (
         <pre
           className={`${className} ${
