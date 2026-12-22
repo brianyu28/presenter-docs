@@ -1,0 +1,26 @@
+---
+sidebar_position: 8
+---
+
+import QRCodeDemo from "@site/src/demos/QRCodeDemo";
+
+# QR Code
+
+`QRCode` draws a code that phones can scan to open a link.
+
+<QRCodeDemo />
+
+The full list of available `QRCode` properties is below:
+
+| Property          | Type                       | Description                                                            | Default           |
+| ----------------- | -------------------------- | ---------------------------------------------------------------------- | ----------------- |
+| `anchor`          | `Anchor`                   | Defines which point of the code sits at `(x, y)`                       | `Anchor.TOP_LEFT` |
+| `backgroundColor` | `Color`                    | Color behind the code, which should be lighter than `color`            | `Color.WHITE`     |
+| `color`           | `Color`                    | Color of the squares                                                   | `Color.BLACK`     |
+| `cornerRadius`    | `number`                   | Amount of corner rounding on the background, in pixels                 | `0`               |
+| `errorCorrection` | `"L" \| "M" \| "Q" \| "H"` | How much of the code can be covered and still scan, from least to most | `"M"`             |
+| `margin`          | `number`                   | Space around the code, measured in squares                             | `2`               |
+| `size`            | `number`                   | Width and height of the code with its margin, in pixels                | `600`             |
+| `text`            | `string`                   | What the code holds, usually a link                                    | `""`              |
+| `x`               | `number`                   | Horizontal position of the code                                        | `0`               |
+| `y`               | `number`                   | Vertical position of the code                                          | `0`               |

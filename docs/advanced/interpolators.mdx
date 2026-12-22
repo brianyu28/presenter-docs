@@ -4,7 +4,6 @@ sidebar_position: 1
 
 import CustomEasing from "@site/src/demos/CustomEasing";
 import CustomInterpolator from "@site/src/demos/CustomInterpolator";
-import NumericTextInterpolation from "@site/src/demos/NumericTextInterpolation";
 
 # Interpolation
 
@@ -68,13 +67,3 @@ Provide custom interpolators through the `interpolators` option. Presenter.js
 checks them in array order before its built-in interpolators and uses the first
 one that matches both values. Built-in number and color interpolation remains
 available when none of the custom entries match.
-
-### Interpolating numeric text
-
-Text objects normally don't have special interpolation handling so they fall
-back to default behavior, where changing a `Text` object's `text` property from
-`"0"` to `"100"` is an immediate change rather than a smooth one. A custom
-interpolator can recognize numeric strings and calculate the text for each
-frame:
-
-<NumericTextInterpolation />

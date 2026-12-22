@@ -1,18 +1,7 @@
-import {
-  Anchor,
-  Animate,
-  Arrow,
-  Color,
-  FadeIn,
-  Grid,
-  Group,
-  Rectangle,
-  Slide,
-  Text,
-} from "presenter";
+import { Anchor, Animate, Chart, Circle, Color, Slide, Text } from "presenter";
 import type { ReactNode } from "react";
 import { ease } from "../utils/ease";
-import { position, scaleX, scaleY } from "../utils/size";
+import { position } from "../utils/size";
 import styles from "./HomepageFeatures.module.css";
 import PresenterDemo from "./PresenterDemo";
 
@@ -48,126 +37,101 @@ const slide = Slide({
  * Animation slide
  */
 
-const rect1 = Rectangle({
-  width: 800,
-  height: 400,
-  strokeColor: Color("#407abe"),
-  strokeWidth: 40,
-  fillColor: Color.WHITE,
-  cornerRadius: 20,
-});
-
-const text1 = Text("Step 1", {
-  fontSize: 200,
-  x: 400,
-  y: 200,
-  anchor: Anchor.CENTER,
-});
-
-const group1 = Group([rect1, text1], {
-  width: 800,
-  height: 400,
-  ...position(0.5, 0.5),
-  anchor: Anchor.CENTER,
-});
-
-const rect2 = Rectangle({
-  width: 800,
-  height: 400,
-  strokeColor: Color("#407abe"),
-  strokeWidth: 40,
-  fillColor: Color.WHITE,
-  cornerRadius: 20,
-});
-
-const text2 = Text("Step 2", {
-  fontSize: 200,
-  x: 400,
-  y: 200,
-  anchor: Anchor.CENTER,
-});
-
-const group2 = Group([rect2, text2], {
-  width: 800,
-  height: 400,
-  ...position(0.74, 0.5),
-  anchor: Anchor.CENTER,
-  opacity: 0,
-});
-
-const arrow = Arrow({
-  startX: scaleX(0.4),
-  endX: scaleX(0.6),
-  startY: scaleY(0.5),
-  endY: scaleY(0.5),
+const total = Text(200, {
+  format: { suffix: " visitors" },
+  x: 360,
+  y: 260,
+  fontSize: 280,
   color: Color.WHITE,
-  width: 40,
-  drawn: 0,
 });
+
+const chart = Chart({
+  data: { Mon: 60, Tue: 90, Wed: 50 },
+  x: 360,
+  y: 760,
+  width: 3120,
+  height: 1160,
+  fontSize: 100,
+  color: Color.WHITE,
+});
+
+const week = { Mon: 210, Tue: 260, Wed: 340 };
 
 const animateSlide = Slide({
-  objects: [group1, arrow, group2],
+  objects: [total, chart],
   animations: [
-    Animate(group1, { x: 1000 }, ease),
-    FadeIn(group2, ease),
-    Animate(arrow, { drawn: 1 }, ease),
     [
-      Animate(group1, { y: 700 }, ease),
-      Animate(group2, { y: 1500 }, ease),
-      Animate(arrow, { startY: 700, endY: 1500 }, ease),
+      Animate(total, { value: 810 }, ease),
+      Animate(chart, { data: week }, ease),
+    ],
+    [
+      Animate(total, { value: 1200 }, ease),
+      Animate(chart, { data: { ...week, Thu: 390 } }, ease),
     ],
   ],
 });
 
 const animateCode = `
+const total = Text(200, { format: { suffix: " visitors" } });
+const chart = Chart({ data: { Mon: 60, Tue: 90, Wed: 50 } });
+const week = { Mon: 210, Tue: 260, Wed: 340 };
+
 const slide = Slide({
-  objects: [step1, arrow, step2],
+  objects: [total, chart],
   animations: [
-    Animate(step1, { x: 1000 }),
-    FadeIn(step2),
-    Animate(arrow, { drawn: 1 }),
     [
-      Animate(step1, { y: 700 }),
-      Animate(step2, { y: 1500 }),
-      Animate(arrow, { startY: 700, endY: 1500 }),
+      Animate(total, { value: 810 }),
+      Animate(chart, { data: week }),
+    ],
+    [
+      Animate(total, { value: 1200 }),
+      Animate(chart, { data: { ...week, Thu: 390 } }),
     ],
   ],
 });
 `;
 
-const colors = Grid({
-  rows: 8,
-  cols: 8,
-  height: 100,
-  width: 100,
-  objects: (i, j) =>
-    Rectangle({
-      fillColor: Color(i * 32, j * 32, 128),
-    }),
-  ...position(0.5, 0.5),
-  anchor: Anchor.CENTER,
-  groupProps: {
-    scale: 2,
-  },
-});
+/**
+ * Coding slide
+ */
+
+const rings = Array.from({ length: 10 }, (_, i) =>
+  Circle({
+    ...position(0.5, 0.5),
+    radius: 90 * (i + 1),
+    strokeColor: Color(25 * i, 120, 255),
+    strokeWidth: 50,
+    fillColor: Color.TRANSPARENT,
+    drawn: 0.1,
+  }),
+);
 
 const codingSlide = Slide({
-  objects: [colors.grid],
+  objects: rings,
+  animations: [
+    rings.map((ring, i) =>
+      Animate(ring, { drawn: 1 }, { ...ease, delay: 100 * i }),
+    ),
+  ],
 });
 
 const codingCode = `
-const colors = Grid({
-  rows: 8,
-  cols: 8,
-  objects: (i, j) =>
-    Rectangle({
-      fillColor: Color(i * 32, j * 32, 128),
-    }),
-  ...props,
-});
+const rings = Array.from({ length: 10 }, (_, i) =>
+  Circle({
+    radius: 90 * (i + 1),
+    strokeColor: Color(25 * i, 120, 255),
+    drawn: 0.1,
+    /* ... additional properties ... */
+  }),
+);
 
 const slide = Slide({
-  objects: [colors.grid],
+  objects: rings,
+  animations: [
+    rings.map((ring, i) =>
+      Animate(ring, { drawn: 1 }, { delay: 100 * i }),
+    ),
+  ],
 });
 `;
 
@@ -201,7 +165,7 @@ export default function HomepageFeatures(): ReactNode {
             quickly generate content and animations with functions, loops, and
             other programming constructs.
           </p>
-          <PresenterDemo slide={codingSlide} code={codingCode} />
+          <PresenterDemo slide={codingSlide} code={codingCode} showControls />
         </div>
       </div>
     </section>

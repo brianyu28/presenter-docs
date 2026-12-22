@@ -7,14 +7,14 @@ sidebar_position: 8
 Presentations can be exported as a PDF, PowerPoint file, images, a video, or
 speaker notes by running a command from the presentation's directory:
 
-| Command                           | Output                                               |
-| --------------------------------- | ---------------------------------------------------- |
-| `npx presenter export pdf`        | A PDF with a page for each key build                 |
-| `npx presenter export powerpoint` | A PowerPoint file with a slide for each key build    |
-| `npx presenter export images`     | An image of each key build                           |
-| `npx presenter export frames`     | An image of every frame, including animations        |
-| `npx presenter export video`      | An MP4 of every frame, with the soundtrack (0.13.0+) |
-| `npx presenter export notes`      | Speaker notes alongside images of each key build     |
+| Command                           | Output                                            |
+| --------------------------------- | ------------------------------------------------- |
+| `npx presenter export pdf`        | A PDF with a page for each key build              |
+| `npx presenter export powerpoint` | A PowerPoint file with a slide for each key build |
+| `npx presenter export images`     | An image of each key build                        |
+| `npx presenter export frames`     | An image of every frame, including animations     |
+| `npx presenter export video`      | An MP4 of every frame, with the soundtrack        |
+| `npx presenter export notes`      | Speaker notes alongside images of each key build  |
 
 Presentations made with `npm create presenter` also have these as scripts, such
 as `npm run export:pdf`. Files are saved to an `exports` directory by default.
@@ -67,7 +67,7 @@ export default {
 
 ## Videos and frames
 
-`frames` saves an image of every frame, and `video` **(0.13.0+)** saves them as
+`frames` saves an image of every frame, and `video` saves them as
 an MP4 with the presentation's
 [soundtrack](/docs/advanced/videos#adding-a-soundtrack). On Macs, videos are
 encoded with Apple's hardware HEVC encoder, and elsewhere as H.264.
@@ -86,9 +86,9 @@ npx presenter export video --from 1:30 --to 2:00
 | ------------------ | ---------------------------------------------------------------------------- |
 | `--fps <rate>`     | Frames per second, such as `30` (the default), `29.97`, or `30000/1001`      |
 | `--hold <frames>`  | Frames to stay on each build, for presentations that don't play in real time |
-| `--width <pixels>` | Width of the frames or video, and of images too **(0.13.0+)**                |
-| `--slides <list>`  | Slides to include, by number **(0.13.0+)**                                   |
-| `--from`, `--to`   | A time range, in seconds or minutes, like `83` or `1:23.5` **(0.13.0+)**     |
+| `--width <pixels>` | Width of the frames or video, and of images too                              |
+| `--slides <list>`  | Slides to include, by number                                                 |
+| `--from`, `--to`   | A time range, in seconds or minutes, like `83` or `1:23.5`                   |
 
 ## Exporting 3D scenes
 
@@ -153,7 +153,7 @@ await new ImageRenderer({
 project directory.
 
 For frame-by-frame output, set `isAnimatedExport: true` and configure
-`framesPerSecond` and `animationHoldFrames`. Set `resolution` **(0.13.0+)** to
+`framesPerSecond` and `animationHoldFrames`. Set `resolution` to
 change the images' size, like `0.5` for half the presentation's size.
 
 Images are exported in parallel. Set `concurrency` to change how many are

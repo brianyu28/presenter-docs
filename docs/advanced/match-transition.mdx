@@ -1,0 +1,51 @@
+---
+sidebar_position: 2
+---
+
+import MatchTransitionDemo from "@site/src/demos/MatchTransitionDemo";
+
+# Match Transition
+
+`MatchTransition` moves the objects that two slides share from one slide to the
+next, and fades everything else in or out.
+
+<MatchTransitionDemo />
+
+Set `transition` on the second slide, and give objects the same `key` on both
+slides to match them. A `key` should be used only once on each slide.
+
+Objects that look exactly the same on both slides match without a `key`, so
+things like backgrounds and titles stay in place.
+
+## Using it on every slide
+
+Set `transition` on the presentation to use it for every slide. A slide with a
+`transition` of `null` appears right away instead.
+
+```typescript
+const presentation = Presentation({
+  slides: [PlanetsSlide, EarthSlide, SummarySlide],
+  transition: MatchTransition(),
+});
+```
+
+## Timing
+
+```typescript
+MatchTransition({ duration: 600, easing: Easing.CUBIC_OUT });
+```
+
+`duration` defaults to 1000 ms, and `easing` to `Easing.CUBIC`.
+
+The transition plays when advancing to the next slide, but not when going back
+or jumping to a slide.
+
+## Groups
+
+Objects inside a `Group` can have keys too. They match when their groups do:
+
+```typescript
+Group([Rectangle({ key: "box" }), Text("Earth", { key: "name" })], {
+  key: "card",
+});
+```

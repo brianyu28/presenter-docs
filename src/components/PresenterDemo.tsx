@@ -5,7 +5,6 @@ import {
   Presentation,
   type Slide as PresenterSlide,
 } from "presenter";
-import { getThreeObjectRenderers } from "presenter/3d";
 import { Highlight } from "prism-react-renderer";
 import {
   useCallback,
@@ -19,7 +18,8 @@ import {
 import styles from "./PresenterDemo.module.css";
 
 interface PresenterDemoProps {
-  readonly slide?: PresenterSlide;
+  /** The slide to show, or several to move between. */
+  readonly slide?: PresenterSlide | readonly PresenterSlide[];
   readonly backgroundColor?: Color;
   readonly images?: Readonly<Record<string, string>>;
   readonly code?: string;
@@ -27,7 +27,6 @@ interface PresenterDemoProps {
   readonly slideWidthPercent?: number;
   readonly slideMaxWidth?: number;
   readonly codeHeight?: string;
-  readonly useThreeRenderer?: boolean;
 }
 
 const DEFAULT_BACKGROUND_COLOR = Color("#1c1c1c");
@@ -42,7 +41,6 @@ export default function PresenterDemo({
   slideWidthPercent = 50,
   slideMaxWidth = 800,
   codeHeight,
-  useThreeRenderer = false,
 }: PresenterDemoProps): ReactNode {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<BrowserCanvasRenderer | null>(null);
@@ -51,18 +49,18 @@ export default function PresenterDemo({
   const hasSlide = slide !== undefined;
   const hasCode = code !== undefined;
 
-  const presentation = useMemo(
-    () =>
-      slide === undefined
-        ? null
-        : Presentation({
-            title: slide.title || "Presenter.js",
-            backgroundColor,
-            slides: [slide],
-            resources: { images: { ...images } },
-          }),
-    [backgroundColor, images, slide],
-  );
+  const presentation = useMemo(() => {
+    if (slide === undefined) {
+      return null;
+    }
+    const slides = "objects" in slide ? [slide] : [...slide];
+    return Presentation({
+      title: slides[0]?.title || "Presenter.js",
+      backgroundColor,
+      slides,
+      resources: { images: { ...images } },
+    });
+  }, [backgroundColor, images, slide]);
 
   const updateControlState = useCallback(() => {
     const renderer = rendererRef.current;
@@ -90,19 +88,12 @@ export default function PresenterDemo({
     let renderer: BrowserCanvasRenderer | null = null;
 
     async function presentDemo(): Promise<void> {
-      const objectRenderers = useThreeRenderer
-        ? await getThreeObjectRenderers(demoPresentation)
-        : undefined;
-
-      if (isDisposed) {
-        return;
-      }
-
       renderer = new BrowserCanvasRenderer({
         // Don't cache presentation state, since multiple presentations share same title
         cacheDurationMinutes: 0,
+        // The demo has buttons of its own
+        controls: false,
         element: demoHost,
-        objectRenderers,
         presentation: demoPresentation,
       });
       rendererRef.current = renderer;
@@ -122,7 +113,7 @@ export default function PresenterDemo({
       }
       demoHost.replaceChildren();
     };
-  }, [presentation, updateControlState, useThreeRenderer]);
+  }, [presentation, updateControlState]);
 
   if (!hasSlide && !hasCode) {
     return null;

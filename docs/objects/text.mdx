@@ -12,32 +12,32 @@ See the [Text Basics](/docs/basics/text) guide for an introduction to `Text` in 
 
 `Text` supports all of the properties of `TextStyle` (described next in this document), plus the properties below:
 
-| Property            | Type                | Description                                            | Default                         |
-| ------------------- | ------------------- | ------------------------------------------------------ | ------------------------------- |
-| `alignment`         | `Alignment`         | Defines how lines of text should be aligned            | `Alignment.LEFT`                |
-| `anchor`            | `Anchor`            | Defines which point of the text's box sits at `(x, y)` | `Anchor.TOP_LEFT`               |
-| `backgroundColor`   | `Color`             | Color that fills the box behind the text               | `Color.TRANSPARENT`             |
-| `borderColor`       | `Color`             | Color of the line around the box                       | `Color.BLACK`                   |
-| `borderWidth`       | `number`            | Width of the line around the box                       | `0`                             |
-| `cornerRadius`      | `number`            | Radius of the box's corners                            | `0`                             |
-| `description`       | `string \| null`    | Accessible description of text                         | String version of text content  |
-| `height`            | `number \| null`    | Height of the box                                      | `null` (fits the text)          |
-| `length`            | `number \| null`    | Number of visible characters of text                   | `null` (shows all)              |
-| `lineSpacing`       | `number`            | Relative amount of space between lines                 | `1`                             |
-| `opacity`           | `number`            | Opacity of text                                        | `1`                             |
-| `paddingX`          | `number`            | Space between the box's left and right sides and text  | `0`                             |
-| `paddingY`          | `number`            | Space between the box's top and bottom and text        | `0`                             |
-| `paragraphs`        | `number \| null`    | Number of visible paragraphs of text                   | `null` (shows all)              |
-| `text`              | `TextContent`       | Text to render on slide                                | `""`                            |
-| `verticalAlignment` | `VerticalAlignment` | Where text goes in a box with a `height`               | `VerticalAlignment.TOP`         |
-| `width`             | `number \| null`    | Width of the box, which text wraps inside of           | `null` (fits the text; no wrap) |
-| `x`                 | `number`            | Horizontal position of text                            | `0`                             |
-| `y`                 | `number`            | Vertical position of text                              | `0`                             |
+| Property            | Type                 | Description                                            | Default                         |
+| ------------------- | -------------------- | ------------------------------------------------------ | ------------------------------- |
+| `alignment`         | `Alignment`          | Defines how lines of text should be aligned            | `Alignment.LEFT`                |
+| `anchor`            | `Anchor`             | Defines which point of the text's box sits at `(x, y)` | `Anchor.TOP_LEFT`               |
+| `backgroundColor`   | `Color`              | Color that fills the box behind the text               | `Color.TRANSPARENT`             |
+| `borderColor`       | `Color`              | Color of the line around the box                       | `Color.BLACK`                   |
+| `borderWidth`       | `number`             | Width of the line around the box                       | `0`                             |
+| `cornerRadius`      | `number`             | Radius of the box's corners                            | `0`                             |
+| `description`       | `string \| null`     | Accessible description of text                         | String version of text content  |
+| `format`            | `TextFormat \| null` | How to write `value`                                   | `null`                          |
+| `height`            | `number \| null`     | Height of the box                                      | `null` (fits the text)          |
+| `length`            | `number \| null`     | Number of visible characters of text                   | `null` (shows all)              |
+| `lineSpacing`       | `number`             | Relative amount of space between lines                 | `1`                             |
+| `opacity`           | `number`             | Opacity of text                                        | `1`                             |
+| `paddingX`          | `number`             | Space between the box's left and right sides and text  | `0`                             |
+| `paddingY`          | `number`             | Space between the box's top and bottom and text        | `0`                             |
+| `paragraphs`        | `number \| null`     | Number of visible paragraphs of text                   | `null` (shows all)              |
+| `text`              | `TextContent`        | Text to render on slide                                | `""`                            |
+| `value`             | `number \| null`     | Number to show instead of `text`                       | `null`                          |
+| `verticalAlignment` | `VerticalAlignment`  | Where text goes in a box with a `height`               | `VerticalAlignment.TOP`         |
+| `width`             | `number \| null`     | Width of the box, which text wraps inside of           | `null` (fits the text; no wrap) |
+| `x`                 | `number`             | Horizontal position of text                            | `0`                             |
+| `y`                 | `number`             | Vertical position of text                              | `0`                             |
 
-`backgroundColor`, `borderColor`, `borderWidth`, `cornerRadius`, `height`,
-`paddingX`, `paddingY`, `paragraphs`, and `verticalAlignment` need Presenter.js
-**0.13.0** or later. See [Text in a box](/docs/basics/text#text-in-a-box) for how they work
-together.
+See [Text in a box](/docs/basics/text#text-in-a-box) for how the box's properties
+work together, and [Numbers](/docs/basics/text#numbers) for `value` and `format`.
 
 `VerticalAlignment` is one of `VerticalAlignment.TOP`, `VerticalAlignment.MIDDLE`,
 or `VerticalAlignment.BOTTOM`.
@@ -48,16 +48,17 @@ or `VerticalAlignment.BOTTOM`.
 `Text` object or individual units of text. `TextStyle` supports the following
 properties:
 
-| Property      | Type                   | Description                                      | Default             |
-| ------------- | ---------------------- | ------------------------------------------------ | ------------------- |
-| `color`       | `Color`                | Color to use to render text                      | `Color.BLACK`       |
-| `fontFamily`  | `string`               | Font name or comma-separated list of fonts       | `sans-serif`        |
-| `fontSize`    | `number`               | Size to use to render text                       | `100`               |
-| `fontStyle`   | `FontStyle`            | Style of font (e.g. normal, italic)              | `FontStyle.NORMAL`  |
-| `fontWeight`  | `FontWeight \| number` | Weight of font (e.g. 400 is normal, 700 is bold) | `FontWeight.NORMAL` |
-| `ligatures`   | `boolean`              | Whether to render text with ligatures            | `false`             |
-| `subscript`   | `boolean`              | Whether to render text as superscript            | `false`             |
-| `superscript` | `boolean`              | Whether to render text as subscript              | `false`             |
+| Property        | Type                   | Description                                      | Default             |
+| --------------- | ---------------------- | ------------------------------------------------ | ------------------- |
+| `color`         | `Color`                | Color to use to render text                      | `Color.BLACK`       |
+| `fontFamily`    | `string`               | Font name or comma-separated list of fonts       | `sans-serif`        |
+| `fontSize`      | `number`               | Size to use to render text                       | `100`               |
+| `fontStyle`     | `FontStyle`            | Style of font (e.g. normal, italic)              | `FontStyle.NORMAL`  |
+| `fontWeight`    | `FontWeight \| number` | Weight of font (e.g. 400 is normal, 700 is bold) | `FontWeight.NORMAL` |
+| `letterSpacing` | `number`               | Space between letters, where `1` is normal       | `1`                 |
+| `ligatures`     | `boolean`              | Whether to render text with ligatures            | `false`             |
+| `subscript`     | `boolean`              | Whether to render text as subscript              | `false`             |
+| `superscript`   | `boolean`              | Whether to render text as superscript            | `false`             |
 
 ## `TextContent`, `TextUnit`, and `TextParagraph`
 

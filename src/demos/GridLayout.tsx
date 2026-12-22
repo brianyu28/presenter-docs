@@ -1,103 +1,78 @@
 import {
   Alignment,
   Anchor,
+  Animate,
   Color,
+  Easing,
   Grid,
-  Group,
-  Rectangle,
   Slide,
   Text,
+  VerticalAlignment,
 } from "presenter";
 import PresenterExample from "../components/PresenterExample";
 
-const COLORS = [
-  Color("#2563eb"),
-  Color("#7c3aed"),
-  Color("#db2777"),
-  Color("#ea580c"),
-  Color("#0891b2"),
-  Color("#059669"),
-  Color("#65a30d"),
-  Color("#ca8a04"),
-];
+const cards = [1, 2, 3, 4, 5, 6].map((number) =>
+  Text(number, {
+    width: 800,
+    height: 500,
+    alignment: Alignment.CENTER,
+    verticalAlignment: VerticalAlignment.MIDDLE,
+    fontSize: 200,
+    color: Color.WHITE,
+    backgroundColor: Color("#2563eb"),
+    cornerRadius: 60,
+  }),
+);
 
-function createCell(row: number, col: number) {
-  const number = row * 4 + col + 1;
-  return Group(
-    [
-      Rectangle({
-        width: 650,
-        height: 400,
-        cornerRadius: 60,
-        fillColor: COLORS[number - 1],
-      }),
-      Text(String(number), {
-        x: 325,
-        y: 200,
-        anchor: Anchor.CENTER,
-        alignment: Alignment.CENTER,
-        fontSize: 150,
-        color: Color.WHITE,
-      }),
-    ],
-    {
-      width: 650,
-      height: 400,
-    },
-  );
-}
-
-const { grid } = Grid({
-  rows: 2,
-  cols: 4,
-  width: 650,
-  height: 400,
+const grid = Grid({
+  items: cards,
+  cols: 3,
   gapX: 80,
-  gapY: 100,
+  gapY: 80,
   x: 1920,
   y: 1080,
   anchor: Anchor.CENTER,
-  objects: createCell,
 });
 
 const slide = Slide({
   objects: [grid],
+  animations: [
+    Animate(grid, { cols: 2 }, { easing: Easing.CUBIC }),
+    Animate(cards[0], { backgroundColor: Color("#db2777") }),
+  ],
 });
 
 const code = `
-import { Grid, Rectangle, Slide, Text } from "presenter";
+import { Anchor, Animate, Color, Grid, Slide, Text } from "presenter";
 
-const { grid } = Grid({
-  rows: 2,
-  cols: 4,
-  width: 650,
-  height: 400,
-  gapX: 80,
-  gapY: 100,
-  objects: (row, col) =>
-    Group(
-      [
-        Rectangle({
-          fillColor: COLORS[row * 4 + col],
-          /* ... additional properties ... */
-        }),
-        Text(String(row * 4 + col + 1), {
-          /* ... additional properties ... */
-        }),
-      ],
-      {
-        width: 650,
-        height: 400,
-      },
-    ),
+const cards = [1, 2, 3, 4, 5, 6].map((number) =>
+  Text(number, {
+    width: 800,
+    height: 500,
+    backgroundColor: Color("#2563eb"),
     /* ... additional properties ... */
+  }),
+);
+
+const grid = Grid({
+  items: cards,
+  cols: 3,
+  gapX: 80,
+  gapY: 80,
+  x: 1920,
+  y: 1080,
+  anchor: Anchor.CENTER,
 });
 
 const slide = Slide({
   objects: [grid],
+  animations: [
+    Animate(grid, { cols: 2 }),
+    Animate(cards[0], { backgroundColor: Color("#db2777") }),
+  ],
 });
 `;
 
 export default function GridLayout() {
-  return <PresenterExample code={code} slide={slide} />;
+  return <PresenterExample code={code} slide={slide} showControls />;
 }

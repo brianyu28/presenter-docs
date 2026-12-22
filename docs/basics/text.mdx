@@ -8,6 +8,8 @@ import RichText from "@site/src/demos/RichText";
 import WriteOnText from "@site/src/demos/WriteOnText";
 import WrappedText from "@site/src/demos/WrappedText";
 import BulletedText from "@site/src/demos/BulletedText";
+import ChangingText from "@site/src/demos/ChangingText";
+import NumberText from "@site/src/demos/NumberText";
 
 # Text
 
@@ -52,6 +54,42 @@ Alternatively, the `Text.writeOn` function can generate a write-on animation for
 you.
 
 <WriteOnText />
+
+## Changing text
+
+Animating `text` fades out the old text and fades in the new text. `Text.retype`
+deletes back to where the two differ and types the rest instead. To change text
+immediately, use `Update`.
+
+<ChangingText />
+
+## Numbers
+
+Text can show a number instead, which is its `value`. Animate `value` to count
+from one number to another, and use `format` to choose how it's written:
+
+<NumberText />
+
+`format` accepts any of the
+[options of `Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options),
+along with a `prefix`, a `suffix`, and a `locale`, which is `"en-US"` by default:
+
+| Format                                 | `Text(1500, { format })` |
+| -------------------------------------- | ------------------------ |
+| None                                   | 1,500                    |
+| `{ minimumFractionDigits: 2 }`         | 1,500.00                 |
+| `{ notation: "compact" }`              | 1.5K                     |
+| `{ style: "unit", unit: "kilometer" }` | 1,500 km                 |
+| `{ prefix: "+", suffix: " points" }`   | +1,500 points            |
+
+For anything else, `format` can be a function that returns the text to show:
+
+```typescript
+const timer = Text(90, {
+  format: (seconds) =>
+    `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`,
+}); // 1:30
+```
 
 ## Multi-line and rich text
 
@@ -108,7 +146,7 @@ it a bullet:
 
 Lines that wrap line up with the text above them, rather than with the marker.
 
-**(0.13.0+)** To reveal a list one paragraph at a time, animate the value of
+To reveal a list one paragraph at a time, animate the value of
 `paragraphs` to the number of paragraphs to show.
 
 For longer text with headings and lists, consider using
@@ -135,8 +173,8 @@ entire text block relative to its `x` and `y` coordinates.
 
 ## Text in a box
 
-**(0.13.0+)** Text can have a box of its own, with a background, border, and
-padding around the text.
+Text can have a box of its own, with a background, border, and padding around
+the text.
 
 ```typescript
 import { Color, Text } from "presenter";

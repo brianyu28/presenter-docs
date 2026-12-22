@@ -1,56 +1,40 @@
 ---
-sidebar_position: 6
+sidebar_position: 9
 ---
 
 import GridLayout from "@site/src/demos/GridLayout";
 
 # Grid
 
-`Grid` lays objects out in rows and columns and returns a backing `Group` that
-can be positioned or animated as one object.
+`Grid` lays out objects in rows and columns.
 
 <GridLayout />
 
-Set `rows`, `cols`, the cell `width` and `height`, and optional `gapX` and
-`gapY`. The `objects(row, col)` callback creates the object for each cell; return
-`null` to leave a cell empty.
+Add only the grid to the slide, not its items. Animating `items` or `cols` moves
+items to their new places, and each item can still be animated on its own.
 
-```typescript
-import { Grid } from "presenter";
-
-const { grid, objects } = Grid({
-  rows: 3,
-  cols: 4,
-  width: 600,
-  height: 300,
-  objects: (row, col) => createCard(row, col),
-});
-```
-
-Add `grid` to the slide. The two-dimensional `objects` array contains the
-original object for each cell, which is useful for animating individual cells
-later.
-
-`width` and `height` may also be functions of `(row, col)` when cell dimensions
-vary. Pass additional backing-group properties through `groupProps`.
+By default, each column is as wide as its widest item, and each row is as tall as
+its tallest. Set `cellWidth` and `cellHeight` for cells of a fixed size, and use
+`null` as an item to leave a cell empty.
 
 The full list of available `Grid` properties is below:
 
-| Property     | Type                                                | Description                                    | Default           |
-| ------------ | --------------------------------------------------- | ---------------------------------------------- | ----------------- |
-| `anchor`     | `Anchor`                                            | Defines which point of grid sits at `(x, y)`   | `Anchor.TOP_LEFT` |
-| `cols`       | `number`                                            | Number of columns in the grid                  | `1`               |
-| `gapX`       | `number`                                            | Horizontal space between grid cells, in pixels | `0`               |
-| `gapY`       | `number`                                            | Vertical space between grid cells, in pixels   | `0`               |
-| `groupProps` | `Partial<Group>`                                    | `Group` properties to apply to grid            | `{}`              |
-| `height`     | `number \| (row: number, col: number) => number`    | Height of a cell in the grid, in pixels        | `0`               |
-| `objects`    | `(row: number, col: number) => SlideObject \| null` | Function that generates grid cells             | `() => null`      |
-| `rows`       | `number`                                            | Number of rows in the grid                     | `1`               |
-| `width`      | `number \| (row: number, col: number) => number`    | Width of a cell in the grid, in pixels         | `0`               |
-| `x`          | `number`                                            | Horizontal position of grid                    | `0`               |
-| `y`          | `number`                                            | Vertical position of grid                      | `0`               |
+| Property     | Type                                     | Description                                       | Default                    |
+| ------------ | ---------------------------------------- | ------------------------------------------------- | -------------------------- |
+| `alignX`     | `Alignment \| null`                      | Where items sit across their cells                | `Alignment.CENTER`         |
+| `alignY`     | `VerticalAlignment \| null`              | Where items sit up and down their cells           | `VerticalAlignment.MIDDLE` |
+| `anchor`     | `Anchor`                                 | Defines which point of the grid sits at `(x, y)`  | `Anchor.TOP_LEFT`          |
+| `cellHeight` | `number \| (row, col) => number \| null` | Height of each cell, in pixels, or `null` to fit  | `null`                     |
+| `cellWidth`  | `number \| (row, col) => number \| null` | Width of each cell, in pixels, or `null` to fit   | `null`                     |
+| `cols`       | `number \| null`                         | Number of columns, or `null` for a single row     | `null`                     |
+| `gapX`       | `number`                                 | Space between columns, in pixels                  | `0`                        |
+| `gapY`       | `number`                                 | Space between rows, in pixels                     | `0`                        |
+| `items`      | `(SlideObject \| null)[]`                | Objects to lay out, from left to right, then down | `[]`                       |
+| `x`          | `number`                                 | Horizontal position of the grid                   | `0`                        |
+| `y`          | `number`                                 | Vertical position of the grid                     | `0`                        |
 
-The `Grid` constructor returns:
+With an alignment of `null`, items are placed by their own `x` or `y` within
+their cells.
 
-- `grid`: A `Group` that can be added to the `objects` of a slide to render the grid.
-- `objects`: A `(SlideObject | null)[][]` 2D-array of all objects in the grid.
+Presentations that used `Grid` before Presenter.js 0.15 can use `Grid.cells`
+instead, which works the same way.

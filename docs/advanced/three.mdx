@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 5
 ---
 
 import ThreeContent from "@site/src/demos/ThreeContent";
@@ -23,34 +23,13 @@ npm install three
   - Within the `ThreeModel`, you can specify identifiers for `ThreeModelNode`s and `ThreeModelMaterial`s that appear within the model, to give your presentation the ability to animate particular nodes or materials within the model.
 - `ThreePresenterGroup`: acts as a Presenter.js `Group` that exists in 3D space and can live in the same world as other 3D objects
 
-:::note
-
-Before 0.14.0, 3D scenes also need the Presenter.js 3D object renderers, added
-to your presentation's `BrowserCanvasRenderer`:
-
-```ts
-import { getThreeObjectRenderers } from "presenter/3d";
-
-const renderer = new BrowserCanvasRenderer({
-  presentation,
-  objectRenderers: {
-    ...(await getThreeObjectRenderers(presentation)),
-  },
-});
-```
-
-From 0.14.0, they're no longer needed, and `getThreeObjectRenderers` returns
-nothing.
-
-:::
-
 ## Example
 
 <ThreeContent />
 
 ## Lighting and shadows
 
-**(0.13.0+)** By default, a scene is lit by an ambient light and a directional
+By default, a scene is lit by an ambient light and a directional
 light. These options on `ThreeScene` allow models to be shown with more
 realistic lighting and shadows:
 
@@ -79,7 +58,7 @@ const scene = ThreeScene([model], {
 
 ## Model animations
 
-**(0.13.0+)** A model's own animations, like those made in Blender, can be
+A model's own animations, like those made in Blender, can be
 played by choosing one as the model's `clip` and animating `clipTime`, in
 milliseconds:
 

@@ -1,0 +1,117 @@
+---
+sidebar_position: 8
+---
+
+# Relay Server
+
+A relay connects a presentation to phones, so that you can control your slides
+from your phone and the audience can answer polls from theirs.
+
+You don't need to set up a relay to get started. While you run
+`npm run serve`, Presenter.js runs one on your computer.
+
+## Going live
+
+Set `live` in `main.ts`:
+
+```typescript
+new BrowserCanvasRenderer({ presentation, live: true }).present();
+```
+
+Presentations made with `npm create presenter` have the Vite plugin that runs the
+relay. In others, add it to `vite.config.ts`:
+
+```typescript
+import { presenter } from "presenter/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [presenter()],
+});
+```
+
+While presenting:
+
+- Press Q to show a QR code for the audience to join.
+- Open the [navigator](/docs/basics/presenting#navigation) and select the live
+  status at the top for a QR code that turns your phone into a remote.
+
+## Adding a poll
+
+```typescript
+import { Chart, Slide } from "presenter";
+import { Choice, Close, Open } from "presenter/live";
+
+const poll = Choice("season", {
+  prompt: "What's your favorite season?",
+  options: ["Spring", "Summer", "Fall", "Winter"],
+});
+
+const slide = Slide({
+  objects: [poll, Chart({ data: poll.counts, x: 720, y: 480 })],
+  animations: [Open(poll), Close(poll)],
+});
+```
+
+The chart updates as people answer. `presenter/live` also has `NumberInput`,
+`Scale`, `TextInput`, `Questions`, and `Reactions`.
+
+## Reaching other networks
+
+The relay on your computer only works for phones on the same network. For
+others, install
+[`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/),
+and then turn on **Open to internet** under the navigator's live status.
+
+For an address that stays the same, deploy a relay of your own.
+
+## Deploying a relay
+
+To deploy to [Cloudflare Workers](https://workers.cloudflare.com):
+
+```bash
+npm create presenter my-relay -- --relay cloudflare
+cd my-relay
+npx wrangler login
+npx presenter relay secret # Prints a new secret
+npm run secret             # Asks for the secret
+npm run deploy-relay
+```
+
+Or, to run a relay anywhere that supports Docker:
+
+```bash
+npm create presenter my-relay -- --relay docker
+cd my-relay
+docker build -t my-relay .
+docker run -p 8787:8787 --env-file .env -v my-relay-data:/data my-relay
+```
+
+The Docker relay's secret is in its `.env` file. Serve it over HTTPS.
+
+## Using a deployed relay
+
+Add the relay's address and secret to a `.env` file in your presentation:
+
+```bash
+PRESENTER_LIVE_URL=https://my-relay.example.workers.dev
+PRESENTER_RELAY_SECRET=your-secret
+```
+
+Anyone with the secret can use the relay, so don't commit it to Git. When you
+build the presentation, only the address is included, and the navigator asks for
+the secret.
+
+## Managing a relay
+
+Open `/admin` at the relay's address and sign in with its secret to see which
+presentations have used it and to delete their responses. You can also create an
+invite there, which lets someone else present with your relay without its secret. They set `PRESENTER_RELAY_INVITE`
+instead of `PRESENTER_RELAY_SECRET`.
+
+These settings go in `wrangler.jsonc` for Cloudflare, or `.env` for Docker:
+
+| Setting                        | Description                                                           | Default   |
+| ------------------------------ | --------------------------------------------------------------------- | --------- |
+| `PRESENTER_RELAY_EXPIRE_AFTER` | How long to keep responses after presenting, like `"7d"` or `"never"` | `"30d"`   |
+| `PRESENTER_RELAY_OPEN`         | Whether anyone can present with the relay, without a secret           | `"false"` |

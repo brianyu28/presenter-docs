@@ -18,10 +18,11 @@ npx skills update presenter
 
 Building the site publishes it to `/.well-known/agent-skills/`, using the plugin in `plugins/agentSkills.ts`. If `actions/upload-pages-artifact` is ever updated to v4 or later, set `include-hidden-files: true` so that this directory is still deployed.
 
-When releasing a new version of Presenter.js, update the skill along with the docs:
+When releasing a new version of Presenter.js, update the skill along with the
+docs. Agents read it as they work, so keep it short:
 
-- The newest version that the skill covers, in `SKILL.md`
-- New and changed features in `references`, marked with the version that they need, such as **(0.12.0+)**
-- The table in `references/versions.md`
+- Update the version that it covers, in `SKILL.md`.
+- Cover new features briefly in `references`, marked with the version that they
+  need, such as **(0.15.0+)**.
 
 To test the skill before deploying, build the site, run `npm run serve`, and install it in another directory with `npx skills add http://localhost:3000`.

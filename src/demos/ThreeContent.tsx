@@ -39,7 +39,6 @@ const slide = Slide({
 const code = `
 import { Anchor, Animate, Easing, Pause, Slide } from "presenter";
 import { ThreeModel, ThreeModelNode, ThreeScene } from "presenter/3d";
-import PresenterExample from "../components/PresenterExample";
 
 const door = ThreeModelNode({
   name: "Door",
@@ -74,7 +73,5 @@ const slide = Slide({
 `;
 
 export default function ThreeContent() {
-  return (
-    <PresenterExample code={code} slide={slide} showControls useThreeRenderer />
-  );
+  return <PresenterExample code={code} slide={slide} showControls />;
 }

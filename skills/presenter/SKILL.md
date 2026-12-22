@@ -5,40 +5,21 @@ description: Create, edit, animate, review, and export slide presentations built
 
 # Presenter.js
 
-Presenter.js presentations are TypeScript projects. A presentation is a list of slides, a slide is a list of objects plus a list of animations, and everything is drawn to a canvas at exact pixel coordinates. Nothing is laid out automatically, so always render slides and look at them before saying they're done.
+A presentation is a TypeScript project: a list of slides, each with objects and animations, drawn to a canvas at exact pixel coordinates. Little is laid out automatically, so always render slides and look at them before saying they're done.
 
-## Check the version first
-
-This skill covers Presenter.js up to **0.14.1**. In an existing project, check what's installed before writing any code:
-
-```bash
-npm ls presenter
-```
-
-If it's older than 0.14.1, read [references/versions.md](references/versions.md) and only use what that version supports. Features marked **(0.x.0+)** in this skill need at least that version. Don't upgrade a project without asking, since upgrading can change how existing slides look. If it's newer than 0.14.1, the types in `node_modules/presenter/dist` are more current than this skill.
-
-Those types are also the best source for exact property names and defaults in any version.
+This skill covers up to **0.15.1**, the latest version. In an existing project, run `npm ls presenter`. If it's older, features marked with a later version won't work, and the types in `node_modules/presenter/dist` show what does. Don't upgrade without asking, since it can change how slides look. Those types are also the best source for exact property names and defaults.
 
 ## Workflow
 
-1. **Set up.** For a new presentation, run `npm create presenter my-talk`. It creates `my-talk/` and installs its packages, without asking questions if a name is included. Install `skia-canvas` too, which is needed to check slides and to export. Commands here use npm, but if the project has another package manager's lockfile, such as `pnpm-lock.yaml`, install packages with that instead. Give the presentation a proper `title` in `src/presentation.ts` and `index.html`, since exported files are named after it, and replace the sample `TitleSlide.ts`. In an existing project, read the theme, `size.ts`, and two or three slides, and follow their conventions.
-2. **Plan.** List the slides with the one point each makes and what appears at each build. For a whole deck, share the outline with the user before building it if the content or direction is uncertain.
-3. **Write slides.** Use one file per slide in `src/slides/`, and add each to `src/presentation.ts`. Put shared colors, fonts, and text styles in one place, such as `src/theme.ts`.
-4. **Type check.** Run `npx tsc --noEmit`, and fix any errors before rendering. It catches misspelled and unsupported properties.
-5. **Render and look.** See [Checking slides](#checking-slides). Fix what's wrong, then render again.
-6. **Export, if they asked for a file.** A PDF or PowerPoint file only has the *final* build of each slide unless others are marked with `isKey`, so mark the important steps of animated slides first. See [references/exporting.md](references/exporting.md), then check the exported file.
-7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`. If they'd like to adjust slides by hand, they can run `npx presenter-editor` to open the visual editor, which saves its changes to the same source files. It works with 0.11.0 or later.
+1. **Set up.** For a new presentation, run `npm create presenter my-talk` (it asks nothing if given a name), then `npm install skia-canvas` in it, for checking slides and exporting. Set the `title` in `src/presentation.ts` and `index.html`, and replace the sample slide. In an existing project, read the theme, `size.ts`, and a few slides, and follow their conventions and package manager.
+2. **Plan.** List each slide's one point and its builds. For a whole deck, share the outline first if the direction is uncertain. Read [design.md](references/design.md) before designing.
+3. **Write.** One file per slide in `src/slides/`, each added to `src/presentation.ts`. Keep colors, fonts, and text styles in `src/theme.ts`.
+4. **Type check** with `npx tsc --noEmit`.
+5. **Render and look.** See [Checking slides](#checking-slides). Fix, then render again.
+6. **Export** if asked. See [exporting.md](references/exporting.md).
+7. **Hand off.** Tell the user to run `npm run serve` and open `http://localhost:8080`. `npm run editor` (or `npx presenter-editor`) opens a visual editor that saves to the same source files.
 
-## Project structure
-
-```
-src/main.ts             starts the presentation in the browser
-src/presentation.ts     exports `presentation`, with its title, size, and slides
-src/size.ts             slide size, and the position, scaleX, and scaleY helpers
-src/slides/*.ts         one slide per file
-public/                 images, referred to as "/photo.png" (create it if it's missing)
-presenter.config.ts     optional export settings (0.11.0+)
-```
+Images and other files go in `public/`, and are referred to as `/photo.png`.
 
 ## A complete slide
 
@@ -58,7 +39,6 @@ const bar = Rectangle({
   y: scaleY(0.5),
   width: scaleX(0.8),
   height: 240,
-  cornerRadius: 24,
   fillColor: Color("#2563eb"),
   description: "Response time, which shrinks from 800 ms to 400 ms.",
 });
@@ -73,7 +53,7 @@ const label = Text("400 ms", {
 
 export const ResponseTimeSlide = Slide({
   title: "Response time",
-  notes: "Ask how long people think a page should take to load.",
+  notes: "Ask how long a page should take to load.",
   objects: [title, bar, label],
   animations: [
     [
@@ -86,54 +66,44 @@ export const ResponseTimeSlide = Slide({
 
 ## Core rules
 
-- **Coordinates are pixels** on a 3840×2160 slide by default, so sizes are about twice what they'd be at 1080p. `(0, 0)` is the top left. `position(0.5, 0.5)` returns `{ x, y }` for a proportion of the slide, and `scaleX` and `scaleY` return one number.
-- **`anchor`** is the point of the object placed at `(x, y)`. It defaults to `Anchor.TOP_LEFT` for every object except `Circle`, whose `(x, y)` is its center.
-- **Order is layering.** Later objects are drawn over earlier ones.
-- **Each entry in `animations` is one build**, played by one press of the arrow key. A nested array is one build whose animations start together.
-- **Objects are never mutated.** Animations refer to the exact object in the slide's `objects`. A copy made with `{ ...title }` is a different object, and animating it does nothing.
-- **Every slide starts fresh** from its objects' original properties. What an animation did on one slide doesn't carry over to the next.
-- **To make something appear, start it hidden.** Set `opacity: 0` and use `FadeIn`, or `drawn: 0` and animate `drawn` to `1`.
-- **`Animate` is linear by default.** Pass `easing: Easing.CUBIC` for nearly all movement. `FadeIn` and `FadeOut` already use it.
-- **A `Group` needs an explicit `width` and `height`** to be anchored or rotated correctly, and its children are positioned relative to its top left. Only add the group to the slide, not its children as well.
-- **Text, shapes, and lines are black by default**, so set a color on everything if the background is dark.
-- **Text doesn't wrap** unless it has a `width` **(0.11.0+)**.
-- **Keep modules free of browser globals** like `document` and `window`, since exports also load slides in Node.js.
+- Slides are 3840×2160 by default, with `(0, 0)` at the top left. In `size.ts`, `position(0.5, 0.5)` returns `{ x, y }` for a proportion of the slide, and `scaleX` and `scaleY` return one number.
+- `anchor` is the point of the object at `(x, y)`: `Anchor.TOP_LEFT` by default, but a `Circle`'s center.
+- Later objects are drawn over earlier ones.
+- Each entry in `animations` is one build, played by one key press. A nested array is one build whose animations start together.
+- Animations refer to the exact object in `objects`. Animating a copy, like `{ ...title }`, does nothing.
+- Every slide starts from its objects' original properties. Nothing carries over between slides.
+- To make something appear, start it with `opacity: 0` and use `FadeIn`, or with `drawn: 0` and animate `drawn` to `1`.
+- `Animate` is linear by default. Pass `easing: Easing.CUBIC` for nearly all movement.
+- Text, shapes, and lines are black by default. Set colors on a dark background.
+- Text only wraps if it has a `width`.
+- Don't use browser globals like `document` in modules, since exports load slides in Node.js.
 
 ## Checking slides
 
-`scripts/render-slides.mjs`, next to this file, saves images of only the slides you choose. Run it from the presentation's directory, using this skill's actual path:
+Run `scripts/render-slides.mjs`, next to this file, from the presentation's directory:
 
 ```bash
 node <skill-directory>/scripts/render-slides.mjs --slides 3,5-7 --all-builds --sheet --output /tmp/slides
 ```
 
-Leave out `--slides` for the whole deck, and `--all-builds` for only the builds that would be exported. `--sheet` adds contact sheets with up to 12 images each: `sheet.png`, or `sheet-01.png` and so on if there are more. Use the sheets to find problems with layout and the order of builds, then open full images to check small text and contrast.
+- Leave out `--slides` for the whole deck, and `--all-builds` for only the builds that would be exported.
+- `--sheet` adds contact sheets (`sheet.png`, or `sheet-01.png` and so on). Check layout and the order of builds there, then open full images for small text and contrast.
+- `--frames 3` adds 3 moments during each build. Use it on slides where things move, and look for objects that cross or cover each other.
+- It lists text that's past or near an edge of the slide, but doesn't notice overlaps.
+- 3D scenes are left out. Use `npx presenter export images` for those.
 
-The script also lists text that's past an edge of the slide, or within 150 pixels of its left or right. Fix what it lists unless it's intentional, but still look at the images, since it doesn't notice text that overlaps something else. `--margin` changes the distance.
+If `skia-canvas` can't be installed, look at slides in a browser instead.
 
-It works with 0.7.0 and later, and needs `skia-canvas`. Installing that in an existing project adds a dependency, so mention it. If it can't be installed, look at the slides with a browser tool while `npm run serve` is running.
-
-Check every build for:
-
-- Text that overflows its container, runs off the slide, or overlaps something
-- Uneven margins, and objects that are almost but not quite aligned
-- Anything visible before its build, or still hidden after it, including a title that gives away the answer
-- Text that's too small or too low in contrast to read from the back of a room
-
-To check movement, add `--frames 3` for images at 3 evenly spaced moments during each build, named like `slide-03-build-02-at-00400ms.png`. Use it with `--slides` on slides where things move, count, or happen in sequence. Look for objects that cross or cover each other, old and new text showing at once, and steps in the wrong order. Images still can't show whether the pacing feels right, so ask the user to watch important animations.
-
-3D scenes are left out of these images. Use `npx presenter export images` for those.
+Check every build for text that overflows or overlaps, uneven margins, objects that are almost aligned, anything visible too early or hidden too late, and text that's too small or low in contrast. Ask the user to watch important animations, since images can't show pacing.
 
 ## References
 
-Read these as needed:
+- [design.md](references/design.md): sizes, layout, motion, and a starting theme
+- [text.md](references/text.md): styling, wrapping, boxes, lists, numbers, Markdown, code, and fonts
+- [objects.md](references/objects.md): shapes, lines, images, QR codes, equations, groups, grids, masks, and custom objects
+- [charts.md](references/charts.md): charts and tables
+- [animation.md](references/animation.md): builds, timing, notes, diagrams, transitions between slides, and narrated videos
+- [exporting.md](references/exporting.md): PDF, PowerPoint, images, and videos
+- [advanced.md](references/advanced.md): 3D, live polls and phone remotes, web content, templates, and shared themes
 
-- [references/design.md](references/design.md): layout, type sizes, pacing, and motion. **Read this before designing a new deck or slide.**
-- [references/text.md](references/text.md): rich text, wrapping, lists, Markdown, and fonts
-- [references/objects.md](references/objects.md): every shape, line, image, LaTeX equation, grid, group, mask, and spotlight
-- [references/animation.md](references/animation.md): builds, timing, speaker notes, step-by-step diagrams, morphing, counters, continuing between slides, and narrated videos
-- [references/exporting.md](references/exporting.md): PDF, PowerPoint, images, videos, frames, and notes, and choosing which builds to include
-- [references/advanced.md](references/advanced.md): 3D scenes and models, embedded web pages, slide templates, shared themes, keyboard controls, and accessibility
-- [references/versions.md](references/versions.md): which version added each feature, and what to use before it
-
-The full documentation is at https://presenter.js.org/docs/start.
+Full documentation: https://presenter.js.org/docs/start
