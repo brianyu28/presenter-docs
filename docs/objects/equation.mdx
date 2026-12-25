@@ -1,58 +1,68 @@
----
-sidebar_position: 4
----
-
-import SimpleEquation from "@site/src/demos/SimpleEquation";
-import AnimatedEquation from "@site/src/demos/AnimatedEquation";
-import KeyedEquation from "@site/src/demos/KeyedEquation";
+import equationBasicsCode from "!!raw-loader!@site/src/examples/beyond/EquationBasics.ts";
+import equationKeysCode from "!!raw-loader!@site/src/examples/beyond/EquationKeys.ts";
+import equationStepsCode from "!!raw-loader!@site/src/examples/beyond/EquationSteps.ts";
+import Example from "@site/src/components/Example";
+import * as equationBasics from "@site/src/examples/beyond/EquationBasics";
+import * as equationKeys from "@site/src/examples/beyond/EquationKeys";
+import * as equationSteps from "@site/src/examples/beyond/EquationSteps";
 
 # Equation
 
-`Equation` draws a math formula written in LaTeX.
+An `Equation` shows math that's written in LaTeX.
 
-<SimpleEquation />
+```typescript
+import { Equation } from "presenter/equation";
 
-Write LaTeX in a `String.raw` template so that its backslashes are kept.
+Equation(latex: string, props?): Equation
+```
+
+<Example module={equationBasics} code={equationBasicsCode} />
+
+Write LaTeX in a `String.raw` template, so that its backslashes are kept.
 
 ## Setup
 
-Equations are typeset with [MathJax](https://www.mathjax.org/), which isn't
-included with Presenter.js. Install it in your presentation:
+[MathJax](https://www.mathjax.org) lays out equations. Install it in your presentation:
 
 ```bash
 npm install @mathjax/src @mathjax/mathjax-newcm-font
 ```
 
-## Animating equations
+## Properties
 
-Animate `latex` to turn one equation into another. Parts that are in both
-equations move to their new places, and the rest fade in or out.
+`Equation` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-<AnimatedEquation />
+| Property   | Type      | Default           | Description                                                                                                                                                                |
+| ---------- | --------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `latex`    | `string`  | Required          | The equation, in LaTeX's math mode, which is the first argument.                                                                                                           |
+| `x`, `y`   | `number`  | `0`               | Where the equation's `anchor` goes.                                                                                                                                        |
+| `anchor`   | `Anchor`  | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the equation that sits at `x` and `y`.                                                                               |
+| `fontSize` | `number`  | `100`             | The size of the equation's font, as for text.                                                                                                                              |
+| `color`    | `Color`   | `Color.BLACK`     | The color of the equation.                                                                                                                                                 |
+| `display`  | `boolean` | `true`            | Whether the equation is on a line of its own, with full-size fractions, and limits above and below sums. With `false`, it's compact, as it would be within a line of text. |
 
-To choose which parts match, give them the same name with `\key{name}{...}`. A
-key can also split one part into several, or merge several into one:
+## Changing an equation
 
-<KeyedEquation />
+Animate `latex` to turn one equation into another. Parts that are in both move to their
+new places, and the rest fade:
 
-To fade between equations without moving any parts, use `fadeEquation`:
+<Example module={equationSteps} code={equationStepsCode} />
+
+### Matching parts
+
+To choose which parts match, give them the same name with `\key{name}{...}`. A key can
+also split one part into several, or join several into one:
+
+<Example module={equationKeys} code={equationKeysCode} />
+
+### fadeEquation
+
+To fade out the old equation and fade in the new one, without moving any parts, pass
+`fadeEquation` as one of the animation's
+[`interpolators`](/docs/animation/interpolators):
 
 ```typescript
-import { fadeEquation } from "presenter/equation";
+import { Equation, fadeEquation } from "presenter/equation";
 
 Animate(equation, { latex: "x = 4" }, { interpolators: [fadeEquation] });
 ```
-
-## Properties
-
-| Property      | Type             | Description                                            | Default           |
-| ------------- | ---------------- | ------------------------------------------------------ | ----------------- |
-| `anchor`      | `Anchor`         | Defines which point of the equation sits at `(x, y)`   | `Anchor.TOP_LEFT` |
-| `color`       | `Color`          | Color of the equation                                  | `Color.BLACK`     |
-| `description` | `string \| null` | Accessible description of the equation                 | `null`            |
-| `display`     | `boolean`        | Whether the equation is laid out as a block of its own | `true`            |
-| `fontSize`    | `number`         | Size of the equation's font, as for text               | `100`             |
-| `latex`       | `string`         | The equation, in LaTeX                                 | Required          |
-| `opacity`     | `number`         | Opacity of the equation                                | `1`               |
-| `x`           | `number`         | Horizontal position of the equation                    | `0`               |
-| `y`           | `number`         | Vertical position of the equation                      | `0`               |

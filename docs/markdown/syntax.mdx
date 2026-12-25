@@ -1,0 +1,145 @@
+import codeChange from "!!raw-loader!@site/src/examples/markdown/codeChange.md";
+import comments from "!!raw-loader!@site/src/examples/markdown/comments.md";
+import content from "!!raw-loader!@site/src/examples/markdown/content.md";
+import equation from "!!raw-loader!@site/src/examples/markdown/equation.md";
+import equationChange from "!!raw-loader!@site/src/examples/markdown/equationChange.md";
+import pause from "!!raw-loader!@site/src/examples/markdown/pause.md";
+import twoColumns from "!!raw-loader!@site/src/examples/markdown/twoColumns.md";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+import { pythonTheme } from "@site/src/examples/markdown/pythonTheme";
+
+# Syntax
+
+A Markdown file makes a list of slides when you import it:
+
+```typescript
+import { Presentation } from "presenter";
+import slides from "./slides.md";
+import { TitleSlide } from "./slides/TitleSlide";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  slides: [TitleSlide, ...slides],
+});
+```
+
+That works in presentations made with `npm create presenter`. In other projects, add the
+[Vite plugin](/docs/tools/vite-plugin) first.
+
+## Slides
+
+A line of `---` starts a new slide. The first `#` heading is the slide's title.
+
+<MarkdownExample code={content} />
+
+A slide can start with [options](/docs/markdown/slide-options), followed by another line
+of `---`.
+
+## Text
+
+| Markdown                              | What it makes                           |
+| ------------------------------------- | --------------------------------------- |
+| `# Title`                             | The slide's title                       |
+| `## Heading` through `###### Heading` | Smaller headings                        |
+| `**bold**`                            | Bold text                               |
+| `*italic*` or `_italic_`              | Italic text                             |
+| `` `code` ``                          | Monospace text                          |
+| `[text](https://example.com)`         | The link's text, which can't be clicked |
+| `- Item`                              | A bulleted list                         |
+| `1. Item`                             | A numbered list                         |
+| `- [x] Item` and `- [ ] Item`         | A list with checkmarks and empty boxes  |
+| `> Quote`                             | An indented quote                       |
+| `<br>`                                | A new line                              |
+
+Indent an item to put it in a list inside another. A single newline within a paragraph
+is the same as a space, so leave a blank line between paragraphs.
+
+Other HTML and strikethrough are shown as plain text.
+
+## Tables
+
+```markdown
+| Planet | Moons |
+| :----- | ----: |
+| Earth  |     1 |
+| Mars   |     2 |
+```
+
+A table becomes a [`Table`](/docs/objects/table). Colons in the second line set the side
+that each column's text is on.
+
+## Images
+
+Put an image in a paragraph of its own. The text in brackets is its
+[description](/docs/core/common-properties#descriptions) for screen readers.
+
+```markdown
+![A map of the solar system](./images/map.png)
+```
+
+A path is relative to the Markdown file, or to the `public` directory if it starts with
+`/`.
+
+## Code
+
+Start a code block with its language to highlight it:
+
+<MarkdownExample code={codeChange} theme={pythonTheme} />
+
+Highlighted code needs two packages:
+
+```bash
+npm install presenter-code shiki
+```
+
+A code block without a language is plain monospace text.
+
+## Equations
+
+Write an equation in LaTeX between `$$`, on lines of its own:
+
+<MarkdownExample code={equation} />
+
+Equations need the same packages as an [`Equation`](/docs/objects/equation#setup).
+
+## Builds
+
+A comment that says `pause` waits for you to advance before it shows the rest of the
+slide:
+
+<MarkdownExample code={pause} />
+
+To show each item of a list in turn, use the
+[`builds`](/docs/markdown/slide-options#builds) option.
+
+### Changing code and equations
+
+A comment that says `change`, between two equations or two blocks of code, turns the
+first into the second:
+
+<MarkdownExample code={equationChange} />
+
+There can be more than one change in a row. Each one is a build.
+
+## Notes
+
+Any other comment is a note, which you can see in the navigator as you present. A note
+after a `pause` or a `change` is for that build:
+
+<MarkdownExample code={comments} />
+
+## Regions
+
+A line like `::right::` puts what's after it in another part of the slide's
+[layout](/docs/markdown/layouts). Everything before the first one is in the `main`
+region.
+
+<MarkdownExample code={twoColumns} />
+
+## Mistakes
+
+A slide whose content is too wide or too tall to fit has a warning in the browser's
+console, with the file and line that it starts on. `presenter check`
+[finds them](/docs/tools/cli#check) too.
+
+Options and layouts that don't exist are errors, so that a typo doesn't go unnoticed.

@@ -1,0 +1,178 @@
+import MarkdownStarter from "@site/src/demos/MarkdownStarter";
+import WelcomeExample from "@site/src/demos/WelcomeExample";
+
+# Get Started
+
+Presentations can be written in Markdown, in JavaScript or TypeScript code, or in
+a mix of both.
+
+- [**Markdown slides**](#your-first-markdown-presentation) are the
+  quickest way to start, for slides with simple content and layouts.
+- [**Code slides**](#your-first-code-presentation) give you full
+  control over each slide and its animations.
+
+## Your First Markdown Presentation
+
+Create a presentation that's written in Markdown:
+
+```bash
+npm create presenter -- --markdown
+```
+
+Once you've named it, run the following command from the presentation's directory:
+
+```bash
+npm run serve
+```
+
+Visit the URL shown in your terminal (usually `http://localhost:8080/`) to see
+your presentation. Press the spacebar or the right arrow key to advance, and the
+left arrow key to go back.
+
+### Understanding `slides.md`
+
+Your slides are defined in `src/slides.md`:
+
+<MarkdownStarter />
+
+- A line of `---` starts a new slide.
+- The first `#` heading on a slide is its title. Below it, write your slide's
+  content in [Markdown](https://commonmark.org/help/).
+- A slide can start with options, followed by another line of `---`. Here,
+  `layout: title` uses the `title` layout, a built-in layout that centers the
+  text and makes its title larger.
+
+Try adding a slide to the end of the file:
+
+{/* prettier-ignore */}
+```markdown
+---
+
+# A new slide
+
+- This line always appears on the slide.
+
+<!-- pause -->
+
+- This line appears when you advance.
+
+<!-- This is a presenter note. -->
+```
+
+Your presentation reloads automatically whenever you save a change.
+
+### Changing how slides look
+
+`src/theme.ts` defines how Markdown slides looks. Try changing the text's color:
+
+```typescript
+import { Color } from "presenter";
+import { defineSlideTheme } from "presenter/markdown";
+
+export default defineSlideTheme({
+  text: {
+    color: Color.BLUE,
+  },
+});
+```
+
+### Next steps
+
+Continue to [Markdown Slides](/tutorial/markdown/slides) to learn more about
+creating slides in Markdown.
+
+## Your First Code Presentation
+
+Create a presentation that's written in TypeScript:
+
+```bash
+npm create presenter
+```
+
+Once you've named it, run the following command from the presentation's directory:
+
+```bash
+npm run serve
+```
+
+Visit the URL shown in your terminal (usually `http://localhost:8080/`), and you
+should see a slide with your presentation's title:
+
+<WelcomeExample />
+<br />
+
+Your presentation reloads automatically: any time you make a change to the code,
+the presentation will update to reflect the change.
+
+### Understanding `presentation.ts`
+
+Take a look at `src/presentation.ts`. This file defines your **presentation**.
+A presentation is just a JavaScript object that includes an array of slides
+to render in order.
+
+```typescript
+export const presentation = Presentation({
+  title: "My Presentation",
+  size,
+  slides: [TitleSlide],
+});
+```
+
+The initial presentation has just a single slide. Once you've added more, press the
+spacebar or the right arrow key to advance, and the left arrow key to go back.
+
+### Understanding slides
+
+Take a look at the slide in `src/slides/TitleSlide.ts`.
+
+```typescript
+import { Alignment, Anchor, FontWeight, Slide, Text } from "presenter";
+import { position, scaleX } from "../size";
+
+const title = Text("My Presentation", {
+  alignment: Alignment.CENTER,
+  anchor: Anchor.BOTTOM,
+  fontSize: 200,
+  fontWeight: FontWeight.BOLD,
+  maxWidth: scaleX(0.9),
+  ...position(0.5, 0.5),
+});
+
+const subtitle = Text("Open src/presentation.ts to add or edit slides", {
+  anchor: Anchor.TOP,
+  fontSize: 100,
+  ...position(0.5, 0.54),
+});
+
+export const TitleSlide = Slide({
+  title: "My Presentation",
+  objects: [title, subtitle],
+});
+```
+
+This file defines a **slide**: the objects that are on it, plus any animations for
+them. Keeping each slide in a file of its own makes a presentation easier to read
+and change.
+
+The slide has two **objects**, which are the things that appear on a slide. In this
+case, both are `Text` objects.
+
+Try changing the text of the subtitle. You should see your presentation update!
+
+Objects in Presenter.js have **properties** that define how they appear.
+These `Text` objects include properties like:
+
+- `x` and `y` are where the object goes. `0, 0` is the upper-left corner of the
+  slide, and `3840, 2160` is the lower-right corner. The `position` function is a
+  shorthand for them: `position(0.5, 0.5)` is the center of the slide.
+- `anchor` is the part of the object that goes at its `x` and `y`. Here,
+  `Anchor.BOTTOM` puts the bottom of the title at the center of the slide, and
+  `Anchor.TOP` puts the top of the subtitle just below it.
+- `fontSize` and `fontWeight` are how large and how bold the text is.
+- `maxWidth` is how wide the text can be before it wraps, and `alignment` centers
+  its lines if it does.
+
+### Next steps
+
+Continue to [Code Slides](/tutorial/code/slides) to learn how to create your own
+slides, fill them with objects, and animate them.

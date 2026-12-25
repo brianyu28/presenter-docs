@@ -1,0 +1,27 @@
+import gridBasicsCode from "!!raw-loader!@site/src/examples/beyond/GridBasics.ts";
+import rowsAndStacksCode from "!!raw-loader!@site/src/examples/beyond/RowsAndStacks.ts";
+import Example from "@site/src/components/Example";
+import * as gridBasics from "@site/src/examples/beyond/GridBasics";
+import * as rowsAndStacks from "@site/src/examples/beyond/RowsAndStacks";
+
+# Grids
+
+`Grid` arranges objects in rows and columns, so that you don't need to work out where each
+one goes. A `Grid` can be animated to change its layout.
+
+<Example module={gridBasics} code={gridBasicsCode} />
+
+Just like a `Group`, when using a `Grid` you should add the grid to the slide's
+objects rather than adding each item individually.
+
+## Rows and stacks
+
+`Row` arranges objects from left to right, and `Stack` arranges them from top to bottom.
+
+<Example module={rowsAndStacks} code={rowsAndStacksCode} />
+
+`gap` is the space between objects. To animate it, use `gapX` for a row or `gapY` for a stack.
+
+## Learn more
+
+- [Grid](/docs/objects/grid) in the reference covers alignment and other grid properties.

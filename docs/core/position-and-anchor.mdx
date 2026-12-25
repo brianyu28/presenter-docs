@@ -1,0 +1,90 @@
+import allAnchorsCode from "!!raw-loader!@site/src/examples/reference/AllAnchors.ts";
+import positionGridCode from "!!raw-loader!@site/src/examples/reference/PositionGrid.ts";
+import Example from "@site/src/components/Example";
+import * as allAnchors from "@site/src/examples/reference/AllAnchors";
+import * as positionGrid from "@site/src/examples/reference/PositionGrid";
+
+# Position and Anchor
+
+Positions are in pixels from the slide's top left corner: `x` goes right, and `y` goes
+down. A slide is 3840 by 2160 unless the
+[presentation's size](/docs/core/presentation#size) says otherwise.
+
+## Anchor
+
+An object's `anchor` is the point of it that sits at its `x` and `y`. The red dots below
+are at each label's `x` and `y`:
+
+<Example module={allAnchors} code={allAnchorsCode} />
+
+| Value                 | The point at `x` and `y`                                  |
+| --------------------- | --------------------------------------------------------- |
+| `Anchor.TOP_LEFT`     | Top left corner. The default for most objects.            |
+| `Anchor.TOP`          | Middle of the top side                                    |
+| `Anchor.TOP_RIGHT`    | Top right corner                                          |
+| `Anchor.LEFT`         | Middle of the left side                                   |
+| `Anchor.CENTER`       | Center. The default for [`Circle`](/docs/objects/circle). |
+| `Anchor.RIGHT`        | Middle of the right side                                  |
+| `Anchor.BOTTOM_LEFT`  | Bottom left corner                                        |
+| `Anchor.BOTTOM`       | Middle of the bottom side                                 |
+| `Anchor.BOTTOM_RIGHT` | Bottom right corner                                       |
+
+An anchor also decides which way an object grows. Text that's anchored at its center,
+for example, stays centered as it changes.
+
+## Position
+
+```typescript
+Position({ x: 100, y: 200 });
+```
+
+| Property | Type     | Default | Description           |
+| -------- | -------- | ------- | --------------------- |
+| `x`      | `number` | `0`     | Pixels from the left. |
+| `y`      | `number` | `0`     | Pixels from the top.  |
+
+Some properties take a list of positions, like the `points` of a
+[`Polygon`](/docs/objects/polygon). A plain `{ x, y }` works anywhere that a `Position`
+does.
+
+## getSizingFunctions
+
+```typescript
+getSizingFunctions(size: Size): { position, scaleX, scaleY }
+```
+
+This returns functions for positions and sizes that are a proportion of the slide's:
+
+<Example module={positionGrid} code={positionGridCode} />
+
+| Function          | Returns                                                   |
+| ----------------- | --------------------------------------------------------- |
+| `position(x, y)`  | A `Position` that's that far across and down, from 0 to 1 |
+| `scaleX(portion)` | A portion of the slide's width, in pixels                 |
+| `scaleY(portion)` | A portion of the slide's height, in pixels                |
+
+Presentations made with `npm create presenter` have these in `src/size.ts`, for the
+presentation's own size.
+
+## getBoundingBox
+
+```typescript
+getBoundingBox(position: Position, anchor: Anchor, size: Size): BoundingBox
+```
+
+Returns the box that something fills, from its position, anchor, and size. It's most
+useful in [objects of your own](/docs/extensions/define-object) that have an `anchor`.
+
+```typescript
+getBoundingBox(
+  { x: 1920, y: 1080 },
+  Anchor.CENTER,
+  Size({ width: 400, height: 200 }),
+);
+// { origin: { x: 1720, y: 980 }, size: { width: 400, height: 200 } }
+```
+
+| Property | Type       | Description                 |
+| -------- | ---------- | --------------------------- |
+| `origin` | `Position` | The box's top left corner.  |
+| `size`   | `Size`     | The box's width and height. |

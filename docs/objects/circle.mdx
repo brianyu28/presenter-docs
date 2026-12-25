@@ -1,0 +1,28 @@
+import outlinesCode from "!!raw-loader!@site/src/examples/code/Outlines.ts";
+import Example from "@site/src/components/Example";
+import * as outlines from "@site/src/examples/code/Outlines";
+
+# Circle
+
+```typescript
+Circle(props?): Circle
+```
+
+<Example module={outlines} code={outlinesCode} />
+
+## Properties
+
+`Circle` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property      | Type     | Default         | Description                                                                                |
+| ------------- | -------- | --------------- | ------------------------------------------------------------------------------------------ |
+| `x`, `y`      | `number` | `0`             | Where the circle's `anchor` goes, which is its center by default.                          |
+| `radius`      | `number` | `50`            | The distance from the center to the edge.                                                  |
+| `anchor`      | `Anchor` | `Anchor.CENTER` | The [point](/docs/core/position-and-anchor#anchor) of the circle that sits at `x` and `y`. |
+| `fillColor`   | `Color`  | `Color.BLACK`   | The color inside.                                                                          |
+| `strokeColor` | `Color`  | `Color.BLACK`   | The color of the outline.                                                                  |
+| `strokeWidth` | `number` | `0`             | The width of the outline, which is centered on the edge. `0` is no outline.                |
+| `drawn`       | `number` | `1`             | How much of the outline is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw). |
+
+For an oval, put a circle in a [`Group`](/docs/objects/group) with a different `scaleX`
+and `scaleY`.

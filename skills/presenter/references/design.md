@@ -50,7 +50,7 @@ Motion should show where something came from, what changed, or what to look at.
 
 ```typescript
 // src/theme.ts
-import { Color, Easing, FontWeight, Text, type TextContent } from "presenter";
+import { Color, FontWeight, Text, type TextContent } from "presenter";
 
 export const theme = {
   background: Color("#0f172a"), // Set as `backgroundColor` in `Presentation`
@@ -62,8 +62,6 @@ export const theme = {
   fontFamily: "Inter, Helvetica, Arial, sans-serif",
   margin: 240,
 };
-
-export const ease = (duration = 800) => ({ duration, easing: Easing.CUBIC });
 
 type TextProps = Parameters<typeof Text>[1];
 

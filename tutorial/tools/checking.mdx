@@ -1,0 +1,27 @@
+# Checking Slides
+
+Before you present, check your slides for mistakes that are easy to miss:
+
+```bash
+npx presenter check
+```
+
+The `check` script looks at every build of every slide, and lists potential
+problems including:
+
+- Text or objects that go past the edge of the slide
+- Objects that are never visible
+- Animations of an object that isn't on the slide
+- Images that are missing
+- Fonts that aren't installed
+
+`presenter check` requires the `skia-canvas` package to render slides, which you
+can install with:
+
+```bash
+npm install skia-canvas
+```
+
+Not all potential problems need to be fixed (sometimes an object is
+intentionally off the slide, for example), but the script can be a helpful way
+to identfiy places to double-check.

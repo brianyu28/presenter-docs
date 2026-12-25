@@ -1,67 +1,91 @@
----
-sidebar_position: 3
----
-
-import MarkdownSlideTheme from "@site/src/demos/MarkdownSlideTheme";
+import planets from "!!raw-loader!@site/src/examples/markdown/planets.md";
+import warmThemeCode from "!!raw-loader!@site/src/examples/markdown/warmTheme.ts";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+import PresenterDemo from "@site/src/components/PresenterDemo";
+import warmTheme from "@site/src/examples/markdown/warmTheme";
 
 # Themes
 
-A theme sets how Markdown slides look. Export one from a file, like
+A theme decides how Markdown slides look. It's the default export of a file, like
 `src/theme.ts`:
 
-```typescript
-import { Color } from "presenter";
-import { defineSlideTheme } from "presenter/markdown";
+<PresenterDemo code={warmThemeCode} />
 
-export default defineSlideTheme({
-  text: { color: Color("#1e293b"), fontFamily: "Georgia", fontSize: 150 },
-  title: { color: Color("#b45309") },
-  markdown: {
-    marker: { color: Color("#b45309") },
-    strong: { color: Color("#b45309") },
-  },
-});
-```
-
-<MarkdownSlideTheme />
-
-The background color comes from the
-[presentation](/docs/basics/presentation), rather than the theme.
+<MarkdownExample code={planets} theme={warmTheme} />
 
 ## Using a theme
 
-To use a theme for every Markdown file, set it in `vite.config.ts`. Presentations
-made with `npm create presenter -- --markdown` have this already.
+To use a theme for every Markdown file, name it in `vite.config.ts`:
 
 ```typescript
 plugins: [presenter({ markdown: { theme: "./src/theme.ts" } })],
 ```
 
-To use one for a single Markdown file, set the `theme` option of its first slide.
-The path is relative to the Markdown file:
+Presentations made with `npm create presenter -- --markdown` have one already.
 
-```markdown
----
-theme: ./theme.ts
----
+To use it for only one file, name it in the
+[first slide's options](/docs/markdown/slide-options#theme).
+
+A slide's background comes from the
+[presentation's `backgroundColor`](/docs/core/presentation#properties), rather than the
+theme.
+
+## defineSlideTheme
+
+```typescript
+defineSlideTheme(theme: SlideTheme): SlideTheme
 ```
 
-## Properties
+Returns the same theme, and has your editor check it and fill in its properties.
 
-| Property   | Description                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `text`     | Styles for text, tables, and equations, such as `color`, `fontFamily`, and `fontSize`                                    |
-| `title`    | Styles for titles, in addition to those in `text`. A `fontSize` is used for every built-in layout.                       |
-| `markdown` | Styles for each kind of element, like `h2`, `list`, `code`, and `link`. See [all of them](/docs/basics/markdown#themes). |
-| `table`    | Properties for [tables](/docs/objects/charts-and-tables), like `headerColor` and `gridColor`                             |
-| `Code`     | A function that creates code blocks                                                                                      |
-| `layouts`  | [Layouts](/docs/markdown/layout#your-own-layouts) of your own                                                            |
-| `size`     | The presentation's size, if it isn't 3840x2160                                                                           |
+| Property   | Type                                       | Default      | Description                                                                                                                             |
+| ---------- | ------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`     | `MarkdownTextOptions`                      |              | Styles for the slide's text, which tables and equations match. Any of the [styles, lines, and box](/docs/objects/text#style) of `Text`. |
+| `title`    | `MarkdownTextOptions`                      |              | Styles for titles in the built-in layouts, along with those in `text`. A `fontSize` here replaces the one that each layout uses.        |
+| `markdown` | `PartialMarkdownTheme`                     |              | Styles for [each kind of Markdown](#elements), like headings and links.                                                                 |
+| `table`    | `Partial<TableProps>`                      |              | Properties for [tables](/docs/objects/table#style), like `headerColor`.                                                                 |
+| `Code`     | `MarkdownCodeFactory`                      |              | A function that makes [blocks of code](#code).                                                                                          |
+| `layouts`  | `Readonly<Record<string, MarkdownLayout>>` |              | [Layouts of your own](/docs/markdown/layouts#your-own-layouts), by name.                                                                |
+| `size`     | `Size`                                     | 3840 by 2160 | The size of the presentation, if it's different.                                                                                        |
 
-### Code blocks
+## Elements
 
-`Code` is called with a code block's source and properties. Use it to change how
-[`Code`](/docs/advanced/code) from `presenter-code` looks:
+The `markdown` part of a theme has a style for each kind of element. The
+[`Markdown`](/docs/markdown/functions#markdown) function takes the same thing as its
+`theme`. Anything that you leave out keeps its default:
+
+| Element          | What it's for             | Default                                                           |
+| ---------------- | ------------------------- | ----------------------------------------------------------------- |
+| `h1`             | `#` headings              | `{ fontWeight: FontWeight.BOLD, scale: 2, spaceBefore: 0.75 }`    |
+| `h2`             | `##` headings             | `{ fontWeight: FontWeight.BOLD, scale: 1.5, spaceBefore: 0.75 }`  |
+| `h3`             | `###` headings            | `{ fontWeight: FontWeight.BOLD, scale: 1.25, spaceBefore: 0.75 }` |
+| `h4`, `h5`, `h6` | Smaller headings          | `{ fontWeight: FontWeight.BOLD, spaceBefore: 0.75 }`              |
+| `paragraph`      | Paragraphs                | `{ spaceBefore: 0.5 }`                                            |
+| `codeBlock`      | Code blocks that are text | `{ fontFamily: "monospace", scale: 0.85, spaceBefore: 0.5 }`      |
+| `quote`          | Quotes                    | `{ fontStyle: FontStyle.ITALIC, indent: 1 }`                      |
+| `list`           | Lists                     | `{ bullets: ["•", "◦", "▪"], indent: 1.25, spaceBefore: 0.25 }`   |
+| `marker`         | Bullets and numbers       | `{}`                                                              |
+| `strong`         | Bold text                 | `{ fontWeight: FontWeight.BOLD }`                                 |
+| `emphasis`       | Italic text               | `{ fontStyle: FontStyle.ITALIC }`                                 |
+| `code`           | Code within text          | `{ fontFamily: "monospace", scale: 0.9 }`                         |
+| `link`           | Links                     | `{}`                                                              |
+
+A style can have any of the [styles of text](/docs/objects/text#style), like `color` and
+`fontWeight`, along with these:
+
+| Property      | For                                   | Description                                                                                     |
+| ------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `scale`       | Everything                            | The size of the text, relative to the text around it. `2` is twice as large                     |
+| `spaceBefore` | Headings, paragraphs, code, and lists | Space above it, as a multiple of the text's `fontSize`. For lists, it's the space between items |
+| `indent`      | Quotes and lists                      | Space on its left, as a multiple of the text's `fontSize`                                       |
+| `bullets`     | Lists                                 | The bullet for each level of lists within lists. Deeper ones use the last                       |
+
+`DEFAULT_MARKDOWN_THEME`, from `presenter/markdown`, has all of the defaults.
+
+## Code
+
+To change how highlighted code looks, use [`Code`](/docs/code-and-terminal/code) from
+`presenter-code` with other properties:
 
 ```typescript
 import { Color } from "presenter";
@@ -77,3 +101,5 @@ export default defineSlideTheme({
     }),
 });
 ```
+
+Keep the `props` that it's called with, since they size the code to fit the slide.

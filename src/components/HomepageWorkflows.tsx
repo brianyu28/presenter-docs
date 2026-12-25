@@ -26,7 +26,7 @@ export default function HomepageWorkflows(): ReactNode {
             </p>
             <div className={styles.actions}>
               <CommandBlock command="npm create presenter" variant="surface" />
-              <Link to="/docs/start">Get started</Link>
+              <Link to="/tutorial/start">Get started</Link>
             </div>
           </div>
           <div className={styles.card}>
@@ -40,7 +40,7 @@ export default function HomepageWorkflows(): ReactNode {
                 command="npx skills add presenter.js.org"
                 variant="surface"
               />
-              <Link to="/docs/agents">Learn more</Link>
+              <Link to="/tutorial/tools/agents">Learn more</Link>
             </div>
           </div>
           <div className={`${styles.card} ${styles.editorCard}`}>
@@ -55,13 +55,13 @@ export default function HomepageWorkflows(): ReactNode {
                   command="npx presenter-editor"
                   variant="surface"
                 />
-                <Link to="/docs/editor">Explore the editor</Link>
+                <Link to="/tutorial/tools/editor">Explore the editor</Link>
               </div>
             </div>
             <Link
               aria-label="Explore the editor"
               className={styles.editorImage}
-              to="/docs/editor"
+              to="/tutorial/tools/editor"
             >
               <EditorScreenshot
                 name="overview"

@@ -1,0 +1,115 @@
+import orbitCode from "!!raw-loader!@site/src/examples/beyond/Orbit.ts";
+import badgeSizeCode from "!!raw-loader!@site/src/examples/reference/BadgeSize.ts";
+import phraseArrowCode from "!!raw-loader!@site/src/examples/reference/PhraseArrow.ts";
+import swapLabelCode from "!!raw-loader!@site/src/examples/reference/SwapLabel.ts";
+import Example from "@site/src/components/Example";
+import * as orbit from "@site/src/examples/beyond/Orbit";
+import * as badgeSize from "@site/src/examples/reference/BadgeSize";
+import * as phraseArrow from "@site/src/examples/reference/PhraseArrow";
+import * as swapLabel from "@site/src/examples/reference/SwapLabel";
+
+# Drawing Context
+
+The `draw` function of a [defined object](/docs/extensions/define-object) receives a
+context, `ctx`, as its second argument. It measures things, finds other objects, and
+follows changes.
+
+| Context                                            | Returns                                                |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| [`slideSize`](#slidesize)                          | The slide's `width` and `height`                       |
+| [`transition(key)`](#transition)                   | What a property is changing from and to, or `null`     |
+| [`layouts(keys, getLayout)`](#layouts)             | The layouts that the object is between                 |
+| [`measureText(text)`](#measuretext)                | The `width` and `height` of a `Text`                   |
+| [`boundsOf(object)`](#boundsof)                    | Where an object is, or `null` if it isn't known        |
+| [`boundsOfPhrase(text, target?)`](#boundsofphrase) | The boxes around a phrase in a `Text`                  |
+| [`stateOf(object)`](#stateof)                      | An object's current properties                         |
+| [`memo(key, deps, calculate)`](#memo)              | A slow calculation's result, remembered between frames |
+
+## slideSize
+
+The size of the slide, for placing things relative to it:
+
+<Example module={orbit} code={orbitCode} />
+
+## transition
+
+`ctx.transition(key)` returns how a property is changing, or `null` if it isn't. It
+works for every kind of property.
+
+<Example module={swapLabel} code={swapLabelCode} />
+
+| Property   | Type     | Description                                           |
+| ---------- | -------- | ----------------------------------------------------- |
+| `from`     | `T`      | The property's value before the change                |
+| `to`       | `T`      | The property's value after the change                 |
+| `progress` | `number` | How far along the change is from 0 to 1, after easing |
+
+## layouts
+
+`ctx.layouts(keys, getLayout)` calls `getLayout` with the object's properties before and
+after a change to any of `keys`. It returns each layout with its `weight`, like 0.7 for
+the old one and 0.3 for the new one. When nothing is changing, there's only one layout,
+with a weight of 1.
+
+It handles animations that overlap, so it's the best way to animate an object whose
+parts change. See [Transition Helpers](/docs/extensions/transition-helpers) for a full
+example. If any of the `keys` are numbers, list them in
+[`discrete`](/docs/extensions/define-object#discrete) too.
+
+## measureText
+
+`ctx.measureText(text)` returns the size that a `Text` object would be, to fit things
+around it:
+
+<Example module={badgeSize} code={badgeSizeCode} />
+
+## boundsOf
+
+`ctx.boundsOf(object)` returns where another object is now, partway through any
+animations. The result has an `origin`, with the `x` and `y` of its top-left corner, and
+a `size`, with its `width` and `height`.
+
+```ts
+const bounds = ctx.boundsOf(title);
+if (bounds === null) return [];
+const bottom = bounds.origin.y + bounds.size.height;
+```
+
+It's `null` for objects whose size isn't known yet, like an image that's still loading.
+Positions are in the coordinates of whatever the other object is in, such as its group.
+See the [underline example](/docs/extensions/define-object#references).
+
+## boundsOfPhrase
+
+`ctx.boundsOfPhrase(text, target)` finds part of a `Text`. It returns one box for each
+line that the phrase is on, each with an `origin` and `size`. The `target` works like
+that of a [`TextHighlight`](/docs/objects/text-highlight). Leave it out for boxes around
+all of the text.
+
+<Example module={phraseArrow} code={phraseArrowCode} />
+
+Unlike `boundsOf`, the boxes are always in the coordinates of the object that's being
+drawn, even when the text is in a group somewhere else.
+
+## stateOf
+
+`ctx.stateOf(object)` returns another object on the slide as it is now, partway through
+any animations. The object itself always has the properties that it was made with.
+
+```ts
+const { fillColor } = ctx.stateOf(planet);
+```
+
+## memo
+
+`draw` can run on every frame. `ctx.memo(key, deps, calculate)` remembers what a slow
+calculation returns until something in `deps` changes:
+
+```ts
+draw: ({ points }, ctx) => {
+  const triangles = ctx.memo("triangles", [points], () => triangulate(points));
+  // ...
+},
+```
+
+The `key` tells apart the calculations of one object.

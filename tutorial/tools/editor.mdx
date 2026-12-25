@@ -1,0 +1,128 @@
+import EditorScreenshot from "@site/src/components/EditorScreenshot";
+
+# Visual Editor
+
+Presenter.js has a visual editor for creating and animating slides. Your
+presentation is still defined in code: every change you make in the editor is
+saved to your presentation's source files, so you can switch between the two at
+any time.
+
+<p>
+  <EditorScreenshot
+    name="overview"
+    alt="The editor, with a list of slides on the left, the current slide in the middle above a timeline of its animations, and the selected object's properties on the right."
+  />
+</p>
+
+## Opening the editor
+
+In a presentation made with `npm create presenter`, run:
+
+```bash
+npm run editor
+```
+
+If your presentation doesn't have an `editor` script, run this instead:
+
+```bash
+npx presenter-editor
+```
+
+Presenter.js will load a version of the editor that matches your presentation's
+version. To get the most recent editor features, update your presentation to the
+latest version of Presenter.js.
+
+## Editing slides
+
+Use the toolbar to add slides, text, shapes, equations, images, and components.
+
+- **Move** an object by dragging it.
+- **Resize** an object by dragging its handles.
+- **Edit text** by double-clicking it.
+- **Reorder slides** by dragging them in the list.
+
+The **Properties** tab has each object's options, like its colors,
+fonts, and exact position.
+
+Code from a library is locked by default, since other presentations might use it
+too. To change a library that's in the same Git repository as your presentation,
+choose **Edit shared code**.
+
+## Animating
+
+The timeline below the slide shows the slide's
+[builds](/tutorial/code/animation#builds) and the animations in each one.
+
+- **Add a build** by selecting an object and choosing **+** next to the list of
+  builds.
+- **Change the timing** by dragging an animation's bar to delay it, or its right
+  edge to make it longer or shorter.
+- **Change where an object ends up** by selecting its animation, and then moving
+  the object on the slide.
+
+## Adding 3D
+
+Drop a `.glb` file onto a slide to add a [3D](/tutorial/beyond/3d) model. In a
+presentation that uses 3D, you can also choose a model that it already has from
+the **3D models** menu.
+
+## Adding audio
+
+Drop an audio file (like music or narration) onto a slide to copy it into the
+presentation and make it the [soundtrack](/tutorial/tools/videos) for the
+presentation.
+
+- **Change a slide's duration** by dragging its end.
+- **Add a change at the playhead** by selecting an object and pressing K.
+- **Mark a moment** in the audio by pressing M.
+- **Play part of a slide** by dragging across the audio and pressing space.
+
+## Editing code
+
+The **Code** tab shows the source code for whatever you've selected. Edit it there,
+and the slide updates automatically.
+
+<p>
+  <EditorScreenshot
+    name="code"
+    alt="A selected circle on a slide, with the lines of code that create it highlighted in the Code tab."
+  />
+</p>
+
+You can also keep using your own code editor. The visual editor updates when
+files change.
+
+## Prompting AI
+
+You can also describe a change, and have an AI agent make it for you.
+
+<p>
+  <EditorScreenshot
+    name="prompt"
+    alt="A slide with the prompt box below it, which says: Add a ring around the sun that pulses when the slide starts."
+  />
+</p>
+
+To get started, open **Settings** and choose an agent:
+
+- **Claude Code**, using the copy that's
+  [installed](https://code.claude.com) on your computer. Sign in with your Claude
+  account or an Anthropic API key.
+- **Codex**, using the copy that's
+  [installed](https://developers.openai.com/codex/cli) on your computer. Sign in
+  with your ChatGPT account or an OpenAI API key.
+
+API keys are saved in your system's keychain.
+
+Then, type in the prompt box. The agent knows which slide and build you're
+looking at. To point out part of the slide, use the frame button to draw a box
+around part of the slide.
+
+The editor gives agents the Presenter.js skill automatically. To use an agent
+outside of the editor, see [AI Agents](/tutorial/tools/agents).
+
+## Presenting and exporting
+
+Choose **Present** to open the presentation in a new tab, starting from the
+current slide. The export button saves it as a file, with a choice of different
+file formats.

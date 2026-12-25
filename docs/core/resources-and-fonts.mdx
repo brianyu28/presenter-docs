@@ -1,0 +1,98 @@
+# Resources and Fonts
+
+Presentations can use images and fonts. Those images and fonts are loaded before
+the presentation starts, so that nothing is missing when a slide appears.
+
+## Images
+
+Put images in the `public` directory, and refer to them by path. A URL works too:
+
+```typescript
+Image({ imagePath: "/images/mars.jpg", width: 1600 });
+Image({ imagePath: "https://example.com/mars.jpg", width: 1600 });
+```
+
+Or, import an image that's next to your code. This is useful for
+[library](/docs/tools/create-presenter#libraries), which can have images of
+their own shared by presentations that use the library.
+
+```typescript
+import mars from "./mars.jpg";
+
+Image({ imagePath: mars, width: 1600 });
+```
+
+### Image IDs
+
+To name images in one place, list them in the presentation's `resources`, and use
+`imageId`:
+
+```typescript
+Presentation({
+  resources: { images: { mars: "/images/mars.jpg" } },
+  slides: [MarsSlide],
+});
+
+Image({ imageId: "mars", width: 1600 });
+```
+
+| Property | Type                     | Description                          |
+| -------- | ------------------------ | ------------------------------------ |
+| `images` | `Record<string, string>` | Each image's path or URL, by its ID. |
+
+## Fonts
+
+An object's `fontFamily` is written like in CSS, with other fonts to use if the first
+isn't available:
+
+```typescript
+Text("Mars", { fontFamily: "Inter, Helvetica, sans-serif" });
+```
+
+To load a web font, use CSS, in `index.html` or in a file that `src/main.ts` imports:
+
+```css
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+}
+```
+
+Fonts from npm can be used as well:
+
+```bash
+npm install @fontsource-variable/inter
+```
+
+```typescript title="src/main.ts"
+import "@fontsource-variable/inter";
+```
+
+### Fonts in exports
+
+Exports to PDF, PowerPoint, images, and notes are made without a browser, so they use
+the fonts that are installed on your computer. To use a font file without installing it,
+load it in [`presenter.config.ts`](/docs/tools/export-config#fonts).
+
+[`presenter check`](/docs/tools/cli#check) lists the fonts that exports can't find.
+
+### FontWeight
+
+| Value                    | Weight |
+| ------------------------ | ------ |
+| `FontWeight.THIN`        | 100    |
+| `FontWeight.EXTRA_LIGHT` | 200    |
+| `FontWeight.LIGHT`       | 300    |
+| `FontWeight.NORMAL`      | 400    |
+| `FontWeight.MEDIUM`      | 500    |
+| `FontWeight.SEMI_BOLD`   | 600    |
+| `FontWeight.BOLD`        | 700    |
+| `FontWeight.EXTRA_BOLD`  | 800    |
+| `FontWeight.BLACK`       | 900    |
+
+Any number from 1 to 1000 works too, for fonts that support it.
+
+### FontStyle
+
+`FontStyle.NORMAL`, `FontStyle.ITALIC`, and `FontStyle.OBLIQUE` are the available font styles.

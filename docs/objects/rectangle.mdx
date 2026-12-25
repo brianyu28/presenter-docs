@@ -1,0 +1,26 @@
+import rectangleOptionsCode from "!!raw-loader!@site/src/examples/reference/RectangleOptions.ts";
+import Example from "@site/src/components/Example";
+import * as rectangleOptions from "@site/src/examples/reference/RectangleOptions";
+
+# Rectangle
+
+```typescript
+Rectangle(props?): Rectangle
+```
+
+<Example module={rectangleOptions} code={rectangleOptionsCode} />
+
+## Properties
+
+`Rectangle` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property          | Type     | Default           | Description                                                                                   |
+| ----------------- | -------- | ----------------- | --------------------------------------------------------------------------------------------- |
+| `x`, `y`          | `number` | `0`               | Where the rectangle's `anchor` goes.                                                          |
+| `width`, `height` | `number` | `100`             | The size of the rectangle.                                                                    |
+| `anchor`          | `Anchor` | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the rectangle that sits at `x` and `y`. |
+| `fillColor`       | `Color`  | `Color.BLACK`     | The color inside.                                                                             |
+| `cornerRadius`    | `number` | `0`               | How round the corners are, in pixels.                                                         |
+| `strokeColor`     | `Color`  | `Color.BLACK`     | The color of the outline.                                                                     |
+| `strokeWidth`     | `number` | `0`               | The width of the outline, which is centered on the edge. `0` is no outline.                   |
+| `drawn`           | `number` | `1`               | How much of the outline is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).    |

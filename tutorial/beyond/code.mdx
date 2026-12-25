@@ -1,0 +1,46 @@
+import codeChangesCode from "!!raw-loader!@site/src/examples/beyond/CodeChanges.ts";
+import terminalRunCode from "!!raw-loader!@site/src/examples/beyond/TerminalRun.ts";
+import Example from "@site/src/components/Example";
+import * as codeChanges from "@site/src/examples/beyond/CodeChanges";
+import * as terminalRun from "@site/src/examples/beyond/TerminalRun";
+
+# Code and Terminals
+
+To show code on a slide, install the `presenter-code` package, along with
+[Shiki](https://shiki.style) if you want code to be highlighted:
+
+```bash
+npm install presenter-code shiki
+```
+
+## Code
+
+Use and animate a `Code` object to type, edit, and point things out in a block of code:
+
+<Example module={codeChanges} code={codeChangesCode} />
+
+- `to` changes the code into another version.
+- `focus` highlights part of the code and dims the rest.
+
+## Keeping code in files
+
+Import an entire code file as text by adding `?raw`:
+
+```typescript
+import before from "../code/greet-1.py?raw";
+import after from "../code/greet-2.py?raw";
+```
+
+## Terminals
+
+`Terminal` runs commands and shows what they print:
+
+<Example module={terminalRun} code={terminalRunCode} />
+
+## Learn more
+
+- See [Code](/docs/code-and-terminal/code) and
+  [Terminal](/docs/code-and-terminal/terminal) for additional ways to change and
+  focus on code. See [Languages and
+  Themes](/docs/code-and-terminal/languages-and-themes) for theming code and
+  terminal objects.

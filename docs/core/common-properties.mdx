@@ -1,0 +1,69 @@
+# Common Object Properties
+
+Every [object](/docs/objects) has these properties, along with its own
+object-specific properties.
+
+| Property      | Type                         | Default | Description                                                                                                                                                                      |
+| ------------- | ---------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opacity`     | `number`                     | `1`     | How visible the object is, from 0 to 1.                                                                                                                                          |
+| `description` | `string \| null`             | `null`  | A [description](#descriptions) for screen readers, while the object is visible.                                                                                                  |
+| `key`         | `string \| null`             | —       | A name that matches the object to the same one on the next slide, for a [`MatchTransition`](/docs/animation/match-transition). Use each key once on a slide, or once in a group. |
+| `onClick`     | `ObjectEventHandler \| null` | —       | Called when the object is clicked or tapped. See [Event Handling](/docs/interactivity/event-handling).                                                                           |
+| `onDrag`      | `ObjectEventHandler \| null` | —       | Called as the object is dragged. See [Event Handling](/docs/interactivity/event-handling).                                                                                       |
+
+Most objects also have an `x`, a `y`, and an `anchor`. See
+[Position and Anchor](/docs/core/position-and-anchor).
+
+## Objects are plain data
+
+A function like `Circle()` returns an object with all of its properties, including
+defaults. Nothing changes an object after it's made. An animation defines what an object's
+properties change to and refers to the object by the same variable:
+
+```typescript
+const circle = Circle({ radius: 200 });
+
+circle.radius; // 200, even after an animation changes it
+
+Slide({
+  objects: [circle],
+  animations: [Animate(circle, { radius: 400 })],
+});
+```
+
+Use `...` to copy an object with some properties changed. The copy is a different
+object, so animations of one don't affect the other:
+
+```typescript
+const other = { ...circle, x: 2000 };
+```
+
+`objectType` says what kind of object it is, like `"Circle"`. Never change an
+object's `objectType` after it has been defined.
+
+## Descriptions
+
+Presenter.js describes each build of a slide in text, so that screen readers can
+interpret the content. The text is built from the descriptions of the slide and
+of each object that's visible, in order.
+
+- **Text** is read as it's written. Set `description` to say something else.
+- **Charts and tables** describe their data.
+- **Shapes, images, and other objects** are left out, unless they have a `description`.
+- **An empty description**, `""`, leaves out an object. An object with an `onClick` or
+  `onDrag` can then only be used with a pointer, and not from the keyboard.
+
+```typescript
+Slide({
+  description: "The planets, from the closest to the Sun to the farthest.",
+  objects: [
+    Image({
+      imagePath: "/mars.jpg",
+      description: "Mars, with a large canyon across its middle.",
+    }),
+  ],
+});
+```
+
+Objects with an `opacity` or `drawn` of 0 aren't described until they appear. For your
+own kinds of objects, see [`describe`](/docs/extensions/define-object#descriptions).

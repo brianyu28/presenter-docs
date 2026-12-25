@@ -1,0 +1,40 @@
+import equationBasicsCode from "!!raw-loader!@site/src/examples/beyond/EquationBasics.ts";
+import equationKeysCode from "!!raw-loader!@site/src/examples/beyond/EquationKeys.ts";
+import equationStepsCode from "!!raw-loader!@site/src/examples/beyond/EquationSteps.ts";
+import Example from "@site/src/components/Example";
+import * as equationBasics from "@site/src/examples/beyond/EquationBasics";
+import * as equationKeys from "@site/src/examples/beyond/EquationKeys";
+import * as equationSteps from "@site/src/examples/beyond/EquationSteps";
+
+# Equations
+
+An `Equation` draws math that's written in [LaTeX](https://en.wikibooks.org/wiki/LaTeX/Mathematics).
+LaTeX rendering requires two additional packages not included in `presenter`:
+
+```bash
+npm install @mathjax/src @mathjax/mathjax-newcm-font
+```
+
+Then, define an equation with `Equation`:
+
+<Example module={equationBasics} code={equationBasicsCode} />
+
+`String.raw` treats backslashes as actual LaTeX backslashes.
+
+## Animating equations
+
+Animate the `latex` property to smoothly morph one equation into another.
+
+<Example module={equationSteps} code={equationStepsCode} />
+
+## Customizing equation animation
+
+To choose which parts of an equation match during an animation, give them the
+same name with `\key{name}{...}`.
+
+<Example module={equationKeys} code={equationKeysCode} />
+
+## Learn more
+
+- See [Equation](/docs/objects/equation) in the reference for additional
+  equation properties.

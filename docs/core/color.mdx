@@ -1,0 +1,74 @@
+import colorsAndAlphaCode from "!!raw-loader!@site/src/examples/reference/ColorsAndAlpha.ts";
+import Example from "@site/src/components/Example";
+import * as colorsAndAlpha from "@site/src/examples/reference/ColorsAndAlpha";
+
+# Color
+
+Define a color with a hex string, RGB values, or an object with RGB values.
+
+```typescript
+Color(hex: string): Color
+Color(red: number, green: number, blue: number, alpha?: number): Color
+Color(channels: Partial<Color>): Color
+```
+
+<Example module={colorsAndAlpha} code={colorsAndAlphaCode} />
+
+Hex colors can have 3, 4, 6, or 8 digits, with or without the `#`. With 4 or 8, the last
+values are the alpha channel:
+
+```typescript
+Color("#2563eb");
+Color("#2563eb80"); // Semi-transparent
+Color("#fff");
+Color(37, 99, 235);
+Color(37, 99, 235, 0.5);
+Color({ ...blue, alpha: 0.5 });
+```
+
+## Properties
+
+| Property       | Type     | Default | Description                           |
+| -------------- | -------- | ------- | ------------------------------------- |
+| `red`, `green` | `number` | `0`     | Red and green, from 0 to 255.         |
+| `blue`         | `number` | `0`     | Blue, from 0 to 255.                  |
+| `alpha`        | `number` | `1`     | How opaque the color is, from 0 to 1. |
+
+## Named colors
+
+`Color.BLACK`, `Color.WHITE`, `Color.RED`, `Color.GREEN`, `Color.BLUE`, and
+`Color.TRANSPARENT`.
+
+## Transparent and Opaque
+
+```typescript
+Transparent(color?: Color): Color
+Opaque(color?: Color): Color
+```
+
+Return the same color with an alpha of 0 or 1. Without a color, they use black.
+
+To fade a fill in or out, use `Transparent` with the color that it changes to or from.
+`Color.TRANSPARENT` is transparent black, so fading from it to blue goes through a
+darker blue along the way.
+
+```typescript
+const circle = Circle({ fillColor: Transparent(blue) });
+
+Animate(circle, { fillColor: blue });
+```
+
+## interpolateColor
+
+```typescript
+interpolateColor.interpolate(from: Color, to: Color, proportion: number): Color
+```
+
+Returns a color that's partway between two other colors, which is how
+[animations](/docs/animation/animate) blend colors:
+
+```typescript
+interpolateColor.interpolate(Color.WHITE, Color.BLACK, 0.5); // Color(128, 128, 128)
+```
+
+It's an [`Interpolator`](/docs/animation/interpolators), like `interpolateNumber`.

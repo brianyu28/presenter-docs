@@ -14,6 +14,7 @@ interface MarkdownDemoProps {
   readonly code: string;
   /** The images that the Markdown uses, by their paths there. */
   readonly images?: Readonly<Record<string, MarkdownImage>>;
+  /** By default, there are buttons if there's anything to move to. */
   readonly showControls?: boolean;
   readonly theme?: SlideTheme;
 }
@@ -41,7 +42,11 @@ export default function MarkdownDemo({
         backgroundColor={backgroundColor}
         code={code}
         codeLanguage="markdown"
-        showControls={showControls}
+        showControls={
+          showControls ??
+          (slides.length > 1 ||
+            slides.some(({ animations }) => animations.length > 0))
+        }
         slide={slides}
       />
     </div>

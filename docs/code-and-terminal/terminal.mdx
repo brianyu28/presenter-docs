@@ -1,0 +1,178 @@
+import terminalRunCode from "!!raw-loader!@site/src/examples/beyond/TerminalRun.ts";
+import terminalGuessCode from "!!raw-loader!@site/src/examples/reference/TerminalGuess.ts";
+import terminalRerunCode from "!!raw-loader!@site/src/examples/reference/TerminalRerun.ts";
+import Example from "@site/src/components/Example";
+import * as terminalRun from "@site/src/examples/beyond/TerminalRun";
+import * as terminalGuess from "@site/src/examples/reference/TerminalGuess";
+import * as terminalRerun from "@site/src/examples/reference/TerminalRerun";
+
+# Terminal
+
+`Terminal(props)` shows a terminal that types commands and prints their output.
+
+<Example module={terminalRun} code={terminalRunCode} />
+
+It comes from the `presenter-code` package, which doesn't need Shiki for terminals:
+
+```bash
+npm install presenter-code
+```
+
+Like [`Code`](/docs/code-and-terminal/code), it returns a `group` to add to the slide's
+`objects`, and methods that each return the animations for one build. The same
+[rules](/docs/code-and-terminal/code#rules) apply: call the methods in order, and make a
+new `Terminal` for each slide.
+
+## Commands
+
+| Method                              | What it does                                                          |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| `run(command, output?, options?)`   | Types a command, presses Enter, prints its output, and shows a prompt |
+| `type(text, options?)`              | Types without pressing Enter                                          |
+| `edit(command, options?)`           | Changes the command that's been typed but not run                     |
+| `enter(output?, options?)`          | Presses Enter, prints output, and shows a prompt                      |
+| `print(output, options?)`           | Prints output, without a prompt after it                              |
+| `rerun(command, output?, options?)` | Changes the last command and runs it again                            |
+| `clear(options?)`                   | Clears everything but the line that the caret is on                   |
+
+<Example module={terminalRerun} code={terminalRerunCode} />
+
+Use `type` and `enter` to pause on a command before running it, instead of using `run`.
+
+## Output
+
+Output is a line, or a list of steps:
+
+| Step                | What it does                                              |
+| ------------------- | --------------------------------------------------------- |
+| A line              | Prints a line                                             |
+| `{ write: line }`   | Prints a line, and lets the next step continue it         |
+| `{ wait: 500 }`     | Waits, in milliseconds                                    |
+| `{ input: "text" }` | Types text and presses Enter, like for a program's prompt |
+
+A line is a string, text with a color, or a list of either:
+
+```ts
+"Hello, world!";
+{ text: "Too high!", color: "yellow" };
+[{ text: "PASS", color: "green" }, " math.test.ts"];
+```
+
+A list of output is always a list of steps. To print one line with several colors, put
+its list inside another:
+
+```ts
+terminal.run("ls", [[{ text: "src", color: "blue" }, "  package.json"]]);
+```
+
+### Colors
+
+A color is a Presenter.js [`Color`](/docs/core/color), or one of the terminal's own:
+`black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `gray`, or a
+bright color, like `brightRed`.
+
+Output saved from a real command keeps its colors. Save it to a file, and import it as
+text:
+
+```bash
+FORCE_COLOR=1 npm test > test.txt
+```
+
+```ts
+import results from "./test.txt?raw";
+
+terminal.run("npm test", results);
+```
+
+## Programs without a prompt
+
+With `prompt: null`, a terminal shows only a program's output and what's typed into it:
+
+<Example module={terminalGuess} code={terminalGuessCode} />
+
+The caret starts hidden without a prompt. `showCaret()` shows it.
+
+## Properties
+
+### Text and size
+
+| Property   | Type                       | Default       | Description                                                            |
+| ---------- | -------------------------- | ------------- | ---------------------------------------------------------------------- |
+| `prompt`   | `TerminalLine \| null`     | `"$ "`        | Line before each command, or `null` for none                           |
+| `text`     | `Output`                   | `[]`          | Output that's there from the start, above the first prompt             |
+| `lines`    | `number \| null`           | Fits the text | How many lines to show at first                                        |
+| `cols`     | `number`                   | `60`          | How many columns to show at first                                      |
+| `grow`     | `boolean`                  | `true`        | Whether it grows to fit its output                                     |
+| `maxLines` | `number \| null`           | `12`          | How many lines it can grow to before it scrolls instead                |
+| `maxCols`  | `number \| null`           | `null`        | How many columns it can grow to. Longer lines are cut off.             |
+| `edits`    | `Partial<TerminalOptions>` | `{}`          | Defaults for every [animation](#animation-options)                     |
+| `focus`    | `Partial<FocusOptions>`    | `{}`          | Defaults for every [focus](/docs/code-and-terminal/code#focus-options) |
+
+Lines don't wrap, so make `cols` or `maxCols` big enough for the longest one.
+
+### Colors {/* #color-properties */}
+
+| Property          | Type                                        | Default     | Description                                                                                  |
+| ----------------- | ------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `theme`           | `TerminalTheme`                             | GitHub Dark | All of the terminal's [colors](/docs/code-and-terminal/languages-and-themes#terminal-themes) |
+| `color`           | `TerminalColor`                             | The theme's | Color of output                                                                              |
+| `promptColor`     | `TerminalColor`                             | `"green"`   | Color of the prompt                                                                          |
+| `inputColor`      | `TerminalColor`                             | `color`     | Color of commands and other typed text                                                       |
+| `colors`          | `Partial<Record<TerminalColorName, Color>>` | The theme's | Changes to the named colors, like `{ green: Color("#00ff88") }`                              |
+| `backgroundColor` | `Color`                                     | The theme's | Color of the background                                                                      |
+| `caretColor`      | `TerminalColor`                             | The theme's | Color of the caret                                                                           |
+
+### Position and style
+
+| Property              | Type                                | Default                 | Description                                                                 |
+| --------------------- | ----------------------------------- | ----------------------- | --------------------------------------------------------------------------- |
+| `x`, `y`              | `number`                            | `0`                     | Position on the slide                                                       |
+| `anchor`              | `Anchor`                            | `Anchor.TOP_LEFT`       | Which part of the terminal is at `x` and `y`                                |
+| `opacity`             | `number`                            | `1`                     | How see-through the terminal is                                             |
+| `fontFamily`          | `string`                            | A monospace system font | Any monospace font                                                          |
+| `fontSize`            | `number`                            | `100`                   | Size of the text                                                            |
+| `lineSpacing`         | `number`                            | `1.15`                  | Distance from one line to the next, as a multiple of the font size          |
+| `padding`             | `number`                            | `0.5 × fontSize`        | Space around the text                                                       |
+| `isBackgroundVisible` | `boolean`                           | `true`                  | Whether to draw the background                                              |
+| `backgroundRounding`  | `number`                            | `0.3 × fontSize`        | Radius of the background's corners                                          |
+| `window`              | `boolean \| Partial<WindowOptions>` | `false`                 | Whether to add a [window's title bar](/docs/code-and-terminal/code#windows) |
+| `titleFontFamily`     | `string`                            | `"sans-serif"`          | Font of the window's title                                                  |
+| `caret`               | `CaretMode`                         | `"always"`              | When to show the caret: `"always"`, `"typing"`, or `"never"`                |
+| `caretStyle`          | `CaretStyle`                        | `"block"`               | Whether the caret is a `"block"` or a `"bar"`                               |
+| `caretWidth`          | `number`                            | `0.08 × fontSize`       | Width of a `"bar"` caret                                                    |
+
+## Animation options
+
+Every command takes these options, along with
+[`Code`'s edit options](/docs/code-and-terminal/code#edit-options), like `duration`:
+
+| Option          | Type                   | Default   | Description                                                                                    |
+| --------------- | ---------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| `msPerChar`     | `number`               | `45`      | Milliseconds to type each character                                                            |
+| `msPerDelete`   | `number`               | `25`      | Milliseconds to delete each character                                                          |
+| `msPerLine`     | `number`               | `0`       | Milliseconds between lines of output. With `0`, each step's lines appear at once.              |
+| `delay`         | `number`               | `250`     | Milliseconds between pressing Enter and the output, and between the output and the next prompt |
+| `clearDuration` | `number`               | `400`     | Milliseconds for output to fade, for `clear` and `rerun`                                       |
+| `prompt`        | `TerminalLine \| null` | Unchanged | A new prompt from now on, like after `cd`                                                      |
+| `showPrompt`    | `boolean`              | `true`    | Whether a prompt follows the output                                                            |
+
+```ts
+terminal.run("cd src", undefined, {
+  prompt: [{ text: "~/app/src", color: "cyan" }, " $ "],
+});
+```
+
+## Focus, scrolling, and size
+
+`focus`, `addFocus`, `unfocus`, `scroll`, `resize`, and `hideCaret` work as they do for
+[`Code`](/docs/code-and-terminal/code#focus). `showCaret` always shows the caret at the
+end of the text, so it only takes options.
+
+```ts
+// Point at output as it's printed
+[...terminal.run("pytest", results), ...terminal.focus("3 passed")];
+```
+
+`terminal.text` is everything on the screen after the animations so far,
+`terminal.input` is what's typed after the prompt, and `terminal.find(target)` finds
+text.

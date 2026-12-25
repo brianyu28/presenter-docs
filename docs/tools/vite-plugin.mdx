@@ -1,0 +1,68 @@
+# Vite Plugin
+
+`presenter(options?)` from `presenter/vite` is a plugin for [Vite](https://vite.dev),
+which presentations use to run and build. It does two things:
+
+- Turns [Markdown files](/docs/markdown/syntax) that you import into slides
+- Runs a [relay](/docs/audience/relay) for
+  [live presentations](/docs/audience/live-options) while you're developing
+
+Presentations made with `npm create presenter` already have it. To add it to another
+project:
+
+```ts title="vite.config.ts"
+import { presenter } from "presenter/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [presenter()],
+  resolve: { dedupe: ["presenter"] },
+});
+```
+
+## Options
+
+| Option     | Type                                | Default | Description                                                             |
+| ---------- | ----------------------------------- | ------- | ----------------------------------------------------------------------- |
+| `markdown` | `PresenterMarkdownOptions \| false` | `{}`    | Options for [Markdown files](#markdown), or `false` to leave them alone |
+| `live`     | `PresenterLiveOptions`              | `{}`    | Options for [live presentations](#live)                                 |
+
+### markdown {/* #markdown */}
+
+| Option  | Type     | Default        | Description                                                                                           |
+| ------- | -------- | -------------- | ----------------------------------------------------------------------------------------------------- |
+| `theme` | `string` | Built-in theme | Path to a file whose default export is a [theme](/docs/markdown/themes), from the project's directory |
+
+```ts
+presenter({ markdown: { theme: "./src/theme.ts" } });
+```
+
+### live {/* #live */}
+
+| Option        | Type      | Default               | Description                                                                                                |
+| ------------- | --------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `url`         | `string`  | `$PRESENTER_LIVE_URL` | Address of a hosted relay to use, instead of running one on your computer. Built presentations use it too. |
+| `port`        | `number`  | `8787`                | Port for the relay on your computer. If it's taken, the next free one is used.                             |
+| `tunnel`      | `boolean` | `$PRESENTER_TUNNEL`   | Whether to open a tunnel when the relay starts, so that devices on other networks can join                 |
+| `expireAfter` | `string`  | `"30d"`               | How long to keep answers after you last left the presentation, like `"12h"` or `"never"`                   |
+
+```ts
+presenter({ live: { url: "https://live.example.com" } });
+```
+
+The relay only starts when a presentation with `live` set is opened. Its data is kept in
+a `.presenter` directory, which Git ignores. See [Relay](/docs/audience/relay) for the
+environment variables that it uses.
+
+## Types for Markdown files {/* #types */}
+
+For TypeScript to know that a `.md` file exports slides, add `presenter/client` to the
+`types` in `tsconfig.json`:
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "types": ["vite/client", "presenter/client"]
+  }
+}
+```

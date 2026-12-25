@@ -1,0 +1,35 @@
+import cardsCode from "!!raw-loader!@site/src/examples/code/Cards.ts";
+import orbitGroupCode from "!!raw-loader!@site/src/examples/code/OrbitGroup.ts";
+import Example from "@site/src/components/Example";
+import * as cards from "@site/src/examples/code/Cards";
+import * as orbitGroup from "@site/src/examples/code/OrbitGroup";
+
+# Groups
+
+A `Group` combines several objects into one, so that you can move, rotate,
+scale, and fade them together. Objects in a group are positioned relative to the
+position of the group.
+
+When defining a slide, add the group to the slide, rather than adding each of
+the objects inside of it.
+
+<Example module={orbitGroup} code={orbitGroupCode} />
+
+## Reusing a group
+
+For groups of elements that are used more than once, it can be helpful to write
+a function that returns a group. Changing the function once will then change all
+of the groups that are created from it.
+
+<Example module={cards} code={cardsCode} />
+
+A group's `anchor` is a point of its box, so it needs a `width` and a `height`
+to be anchored appropriately. Set both `width` and `height` to `null` to make
+the box fit what's inside automatically.
+
+To place groups in rows and columns without working out each position, use a
+[grid](/tutorial/beyond/grids).
+
+## Learn more
+
+- See [Group](/docs/objects/group) in the reference.

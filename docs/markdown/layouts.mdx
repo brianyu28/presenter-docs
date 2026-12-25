@@ -1,0 +1,111 @@
+import blankLayout from "!!raw-loader!@site/src/examples/markdown/blankLayout.md";
+import footer from "!!raw-loader!@site/src/examples/markdown/footer.md";
+import footerThemeCode from "!!raw-loader!@site/src/examples/markdown/footerTheme.ts";
+import imageLayout from "!!raw-loader!@site/src/examples/markdown/imageLayout.md";
+import planets from "!!raw-loader!@site/src/examples/markdown/planets.md";
+import quote from "!!raw-loader!@site/src/examples/markdown/quote.md";
+import quoteThemeCode from "!!raw-loader!@site/src/examples/markdown/quoteTheme.ts";
+import sectionLayout from "!!raw-loader!@site/src/examples/markdown/sectionLayout.md";
+import titleLayout from "!!raw-loader!@site/src/examples/markdown/titleLayout.md";
+import twoColumns from "!!raw-loader!@site/src/examples/markdown/twoColumns.md";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+import PresenterDemo from "@site/src/components/PresenterDemo";
+import footerTheme from "@site/src/examples/markdown/footerTheme";
+import { IMAGES } from "@site/src/examples/markdown/images";
+import quoteTheme from "@site/src/examples/markdown/quoteTheme";
+
+# Layouts
+
+A layout decides where a slide's title and content go. Set one with the `layout`
+[option](/docs/markdown/slide-options).
+
+## Built-in layouts
+
+### default
+
+The title is at the top, with the content below it:
+
+<MarkdownExample code={planets} />
+
+### title
+
+The title is large and in the middle, with the content under it:
+
+<MarkdownExample code={titleLayout} />
+
+### section
+
+The title is large and on the left, to start a new part of the presentation:
+
+<MarkdownExample code={sectionLayout} />
+
+### two-columns
+
+There are two columns of the same width. A line of `::right::` starts the second:
+
+<MarkdownExample code={twoColumns} />
+
+You can also write `::left::` before the first column. What's in `main` isn't shown if
+there's a `left`.
+
+### image
+
+The content is centered, with more room for an image:
+
+<MarkdownExample code={imageLayout} images={IMAGES} />
+
+### blank
+
+There's only content. A `#` heading is part of the text, rather than the title.
+
+<MarkdownExample code={blankLayout} />
+
+## Your own layouts
+
+A layout is a function in a [theme](/docs/markdown/themes). It returns the slide's
+`objects`:
+
+<PresenterDemo code={quoteThemeCode} />
+
+Use it by its name. Options that Presenter.js doesn't know, like `author`, go to the
+layout:
+
+<MarkdownExample code={quote} theme={quoteTheme} />
+
+A layout with the same name as a built-in one, like `default`, replaces it.
+
+A layout can return any other properties of a [`Slide`](/docs/core/slide) too, like
+`transition`. The slide's `title` and `notes` always come from the Markdown, and the
+layout's `animations` play before the Markdown's builds.
+
+A layout is called with an object that has these:
+
+| Property  | Type                               | Description                                                                      |
+| --------- | ---------------------------------- | -------------------------------------------------------------------------------- |
+| `title`   | `TextParagraph[] \| null`          | The slide's title, to show with `Text(title)`, or `null` if it doesn't have one. |
+| `regions` | `MarkdownRegions`                  | A function for each [region](#regions) that the slide has.                       |
+| `options` | `Readonly<Record<string, string>>` | The slide's options, including any of your own. Their values are all text.       |
+| `theme`   | `SlideTheme`                       | The slide's theme.                                                               |
+| `size`    | `Size`                             | The size of the presentation.                                                    |
+
+### Regions
+
+Each region's function returns an object with what's written in it, to put in the
+slide's `objects`. There's always a `main`, but other regions are only there if the
+slide has them, so use `?.` to call them:
+
+<PresenterDemo code={footerThemeCode} />
+
+<MarkdownExample code={footer} theme={footerTheme} />
+
+Regions are called with these:
+
+| Property      | Type     | Default            | Description                                                                                |
+| ------------- | -------- | ------------------ | ------------------------------------------------------------------------------------------ |
+| `width`       | `number` | Required           | How wide the region is, which its text wraps to fit.                                       |
+| `x`, `y`      | `number` | `0`                | Where the region's `anchor` goes.                                                          |
+| `anchor`      | `Anchor` | `Anchor.TOP_LEFT`  | The [point](/docs/core/position-and-anchor#anchor) of the region that sits at `x` and `y`. |
+| `imageHeight` | `number` | 55% of the slide's | The tallest that images can be. They're otherwise as wide as the region.                   |
+
+They can also have any of the [styles](/docs/objects/text#style) of text, like
+`fontSize`, `color`, and `alignment`, to use instead of the theme's.

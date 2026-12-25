@@ -1,0 +1,40 @@
+import reactionTotalsCode from "!!raw-loader!@site/src/examples/reference/ReactionTotals.ts";
+import Example from "@site/src/components/Example";
+import * as reactionTotals from "@site/src/examples/reference/ReactionTotals";
+
+# Reactions
+
+`Reactions` gives your audience some emoji to tap, which float up over your slides.
+
+```typescript
+Reactions(id: string, options?): Reactions
+```
+
+<Example module={reactionTotals} code={reactionTotalsCode} />
+
+To let people react at any time, put it in the
+[`live` option's `inputs`](/docs/audience/live-options):
+
+```typescript title="src/main.ts"
+live: { inputs: [Reactions("reactions")] },
+```
+
+## Options
+
+`Reactions` supports these options in addition to the [common options](/docs/audience/live-options#common-options),
+other than `allowMultiple`:
+
+| Option    | Type                               | Default           | Description                                                                                               |
+| --------- | ---------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
+| `emoji`   | `string[]`                         | 👏 ❤️ 😂 😮 🤔 👍 | The emoji that people can tap. `DEFAULT_REACTIONS` has the default ones.                                  |
+| `public`  | `boolean`                          | `false`           | Whether people see each other's reactions on their devices.                                               |
+| `overlay` | `boolean`                          | `true`            | Whether reactions float up over your slides.                                                              |
+| `sample`  | `Readonly<Record<string, number>>` | `{}`              | How many of each reaction there are, in the [sample answers](/docs/audience/live-options#sample-answers). |
+
+## Results
+
+| Value    | Type                                                                   | Description                                                                                         |
+| -------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `totals` | `LiveValue<Readonly<Record<string, number>>>`                          | How many of each reaction there have been.                                                          |
+| `recent` | `LiveValue<Readonly<Record<string, number>>>`                          | How many of each reaction there were in the last 10 seconds.                                        |
+| `feed`   | `LiveValue< { emoji: string; name: string \| null; time: number }[] >` | The reactions from the last 10 seconds, oldest first, each with an `emoji`, a `name`, and a `time`. |

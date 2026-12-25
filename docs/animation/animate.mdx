@@ -1,0 +1,70 @@
+import animateOptionsCode from "!!raw-loader!@site/src/examples/reference/AnimateOptions.ts";
+import Example from "@site/src/components/Example";
+import * as animateOptions from "@site/src/examples/reference/AnimateOptions";
+
+# Animate
+
+`Animate` changes an object's properties over time.
+
+```typescript
+Animate(object, props, options?): Animate
+Animate(objects[], props, options?): Animate[]
+```
+
+<Example module={animateOptions} code={animateOptionsCode} />
+
+- `object` is an object on the slide, or a list of them to change all together. It can
+  also be a [`Variable`](/docs/interactivity/variable#animating), or a list of
+  variables.
+- `props` are the properties to change, and what they change to. Anything that isn't
+  included stays as it is.
+- `options` are below. A number on its own is a `duration`.
+
+Animations go in a slide's `animations`, where each one is a
+[build](/docs/core/slide#builds) that plays when you advance. Each animation starts from
+wherever the ones before it left the object.
+
+## Options
+
+| Option          | Type                          | Default        | Description                                                                                                                                |
+| --------------- | ----------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `duration`      | `number`                      | `1000`         | How long the change takes, in milliseconds.                                                                                                |
+| `delay`         | `number`                      | `0`            | Milliseconds to wait before the change starts.                                                                                             |
+| `easing`        | `EasingFunction`              | `Easing.CUBIC` | How the change speeds up and slows down. See [Easing](/docs/animation/easing).                                                             |
+| `block`         | `boolean`                     | `false`        | Whether later animations in the same build wait for this one to end. See [Timing and Stagger](/docs/animation/timing-and-stagger#waiting). |
+| `interpolators` | `Interpolator<any>[] \| null` | `null`         | Functions for how values change, to use before the built-in ones. See [Interpolators](/docs/animation/interpolators).                      |
+| `isKey`         | `boolean`                     | `false`        | Whether exports include the slide as it is after this build. See [Key builds](/docs/core/slide#key-builds).                                |
+| `notes`         | `string \| null`              | `null`         | What to say during this build, which the navigator shows.                                                                                  |
+| `shortcut`      | `string \| string[] \| null`  | `null`         | One or more words that jump to this build: press G, type one, and press Enter.                                                             |
+
+For a list of objects, there's one more:
+
+| Option    | Type     | Default | Description                                                                                 |
+| --------- | -------- | ------- | ------------------------------------------------------------------------------------------- |
+| `stagger` | `number` | `0`     | Milliseconds between when each object starts. A negative number starts with the last object |
+
+## What can be animated
+
+Any property can be animated. How it changes depends on its value:
+
+| Value                                   | How it changes                                                    |
+| --------------------------------------- | ----------------------------------------------------------------- |
+| Numbers                                 | Smoothly                                                          |
+| [Colors](/docs/core/color)              | Smoothly, including how transparent they are                      |
+| A text's `text`                         | [Fades](/docs/objects/text#changing-text) from the old to the new |
+| A chart, table, or grid's data or items | What's in both [moves](/docs/objects/chart) to its new place      |
+| An equation's `latex`                   | Parts in both [move](/docs/objects/equation#changing-an-equation) |
+| Anything else, like an `anchor`         | Right away, when the animation starts                             |
+
+An [interpolator](/docs/animation/interpolators) can change the last kind smoothly too.
+Your [own kinds of objects](/docs/extensions/define-object#animating) choose what they do
+with their properties.
+
+## Live values
+
+A property can change to a [live value](/docs/interactivity/live-value), like a
+variable. The object moves to its value, and then follows it:
+
+```typescript
+Animate(circle, { radius: size });
+```

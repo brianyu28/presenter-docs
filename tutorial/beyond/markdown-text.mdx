@@ -1,0 +1,30 @@
+import markdownNotesCode from "!!raw-loader!@site/src/examples/beyond/MarkdownNotes.ts";
+import markdownThemedCode from "!!raw-loader!@site/src/examples/beyond/MarkdownThemed.ts";
+import Example from "@site/src/components/Example";
+import * as markdownNotes from "@site/src/examples/beyond/MarkdownNotes";
+import * as markdownThemed from "@site/src/examples/beyond/MarkdownThemed";
+
+# Markdown Text
+
+For easier formatting for longer text, use `Markdown` to create a `Text` object
+from Markdown.
+
+<Example module={markdownNotes} code={markdownNotesCode} />
+
+`Markdown` accepts the same properties as any other [text](/tutorial/code/text),
+so you can move, fade, and animate it. Specify a `width` to wrap long lines in
+the Markdown content.
+
+The `Markdown` object is for text on a slide that's written in code. To write an
+entire slide in Markdown, see [Markdown Slides](/tutorial/markdown/slides).
+
+## Markdown style
+
+Use `theme` to change how each part looks:
+
+<Example module={markdownThemed} code={markdownThemedCode} />
+
+## Learn more
+
+- [Markdown Functions](/docs/markdown/functions#markdown) in the reference covers
+  `Markdown` and its options.

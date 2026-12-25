@@ -1,0 +1,105 @@
+# BrowserCanvasRenderer
+
+`BrowserCanvasRenderer` shows a presentation in a web page.
+
+```typescript title="src/main.ts"
+import { BrowserCanvasRenderer } from "presenter";
+import { presentation } from "./presentation";
+
+document.addEventListener("DOMContentLoaded", () => {
+  new BrowserCanvasRenderer({ presentation }).present();
+});
+```
+
+## Properties
+
+| Property               | Type                             | Default             | Description                                                                                                                  |
+| ---------------------- | -------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `presentation`         | `Presentation`                   | An empty one        | The [presentation](/docs/core/presentation) to show.                                                                         |
+| `element`              | `HTMLElement`                    | `document.body`     | Where to put the presentation. In the page's body, it fills the window. In any other element, it's as big as the element is. |
+| `live`                 | `LiveOptions \| boolean`         | `false`             | Makes the presentation [live](/docs/audience/live-options), to enable remote control and audience participation.             |
+| `controls`             | `boolean`                        | `true`              | Whether buttons for changing slides, the navigator, and full screen appear when the pointer moves.                           |
+| `interactive`          | `boolean`                        | `true`              | Whether objects with an `onClick` or `onDrag` can be clicked and dragged.                                                    |
+| `textSelection`        | `boolean`                        | `true`              | Whether people can select and copy the text on slides, while nothing is animating.                                           |
+| `renderResolution`     | `number`                         | As the screen needs | How many pixels to draw for each of the presentation's. For example, `2` draws a 3840 × 2160 presentation at 7680 × 4320.    |
+| `scale`                | `number`                         | `1`                 | How much of the canvas slides fill, up to 1. For example, `0.9` leaves space around them.                                    |
+| `cacheDurationMinutes` | `number`                         | `15`                | After a page is reloaded, how long it goes back to the slide that it was on.                                                 |
+| `objectRenderers`      | `Record<string, ObjectRenderer>` | `{}`                | Functions that draw your own types of objects. See [Object renderers](#object-renderers).                                    |
+
+## Methods
+
+| Method                                             | What it does                                                                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `present()`                                        | Loads the presentation's images and fonts, and shows it. Returns a promise.                                         |
+| `next(skipBuilds?)`                                | Plays the next build, like → does. With `true`, goes to the next slide.                                             |
+| `previous(skipBuilds?)`                            | Goes to the previous build, like ← does. With `true`, goes to the previous slide.                                   |
+| `hasNext()`, `hasPrevious()`                       | Whether there's anything after or before what's showing.                                                            |
+| `renderSlide(slideIndex, buildIndex?, buildTime?)` | Shows a build of a slide right away. `buildTime` is how far into the build, in milliseconds, or `null` for its end. |
+| `destroy()`                                        | Stops the presentation, and removes it from the page.                                                               |
+
+## Inside another page
+
+Set `element` to show a presentation as part of a page. Keyboard shortcuts work once
+it's been clicked, so they don't get in the way of the rest of the page.
+
+```typescript
+const renderer = new BrowserCanvasRenderer({
+  presentation,
+  element: document.querySelector("#slides"),
+});
+await renderer.present();
+
+nextButton.onclick = () => renderer.next();
+```
+
+Call `destroy` when the presentation goes away, like when a component is removed:
+
+```tsx
+useEffect(() => {
+  const renderer = new BrowserCanvasRenderer({ presentation, element });
+  renderer.present();
+  return () => renderer.destroy();
+}, []);
+```
+
+## Object renderers
+
+To make your own kinds of objects, use
+[`defineObject`](/docs/extensions/define-object), which draws them from other
+objects and works everywhere, including in exports. If you need to draw on the
+canvas yourself, use an object renderer instead. Object renderers are functions
+that are called with each object of a type. In TypeScript, their type is
+`BrowserCanvasObjectRenderer`:
+
+```typescript
+new BrowserCanvasRenderer({
+  presentation,
+  objectRenderers: {
+    Star: ({ ctx, object, opacity }) => {
+      const { x, y } = object as Star;
+      ctx.context.save();
+      ctx.context.globalAlpha = opacity * object.opacity;
+      ctx.context.fillRect(x, y, 10, 10);
+      ctx.context.restore();
+    },
+  },
+});
+```
+
+Make the object with `SlideObject({ objectType: "Star", x: 100, y: 100 })`. For exports,
+list the same renderers in [`presenter.config.ts`](/docs/tools/export-config).
+
+| Argument           | Type                                                                                 | Description                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `ctx`              | `UnifiedCanvasContext`                                                               | What to draw on. `ctx.context` is a browser's `CanvasRenderingContext2D`, or one like it in exports. |
+| `object`           | `T`                                                                                  | The object as it is now, partway through any animations.                                             |
+| `opacity`          | `number`                                                                             | The opacity of what the object is in, to multiply its own by.                                        |
+| `originalObject`   | `SlideObject`                                                                        | The object as it was made, before any animations.                                                    |
+| `slideSize`        | `Size`                                                                               | The size of the slide.                                                                               |
+| `slide`            | `Slide`                                                                              | The slide that's being drawn.                                                                        |
+| `buildIndex`       | `number`                                                                             | Which of the slide's builds is being drawn.                                                          |
+| `renderScale`      | `number`                                                                             | The renderer's `scale`.                                                                              |
+| `imageById`        | `Record<string, UnifiedImage>`                                                       | The images that have loaded, by path.                                                                |
+| `createPath2D`     | `(path?: string) => UnifiedPath2D`                                                   | Makes a path to draw, from an SVG path. It works in exports too.                                     |
+| `getCurrentObject` | `<TObject extends SlideObject>(object: TObject) => TObject \| undefined`             | Returns how another object on the slide is now, or `undefined` if it isn't there.                    |
+| `renderObject`     | `( object: SlideObject, overallOpacity: number, ctx?: UnifiedCanvasContext) => void` | Draws another object, with an opacity to draw it at.                                                 |

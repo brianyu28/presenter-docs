@@ -1,0 +1,50 @@
+import easingsCode from "!!raw-loader!@site/src/examples/beyond/Easings.ts";
+import morphPathCode from "!!raw-loader!@site/src/examples/beyond/MorphPath.ts";
+import sequencePausesCode from "!!raw-loader!@site/src/examples/beyond/SequencePauses.ts";
+import snappingCode from "!!raw-loader!@site/src/examples/beyond/Snapping.ts";
+import Example from "@site/src/components/Example";
+import * as easings from "@site/src/examples/beyond/Easings";
+import * as morphPath from "@site/src/examples/beyond/MorphPath";
+import * as sequencePauses from "@site/src/examples/beyond/SequencePauses";
+import * as snapping from "@site/src/examples/beyond/Snapping";
+
+# Advanced Animation
+
+## Pausing in a sequence
+
+Use `Pause` in a [`Sequence`](/tutorial/code/animation#animating-in-sequence) to wait before
+the next step. A step can also be a list of animations that play together:
+
+<Example module={sequencePauses} code={sequencePausesCode} />
+
+A negative pause starts the next step early, so that the two overlap.
+
+## Easing
+
+An animation's `easing` is how it speeds up and slows down. The default is `Easing.CUBIC`, and
+`Easing.LINEAR` is a constant speed. You can also write your own, as a function from how much
+time has passed to how much has changed, both from 0 to 1:
+
+<Example module={easings} code={easingsCode} />
+
+## Morphing shapes
+
+Use `getSmoothPathInterpolator` to turn one [path](/tutorial/code/shapes#paths) into another:
+
+<Example module={morphPath} code={morphPathCode} />
+
+## Your own interpolators
+
+Presenter.js already knows how to animate numbers, colors, and more. Write an interpolator to
+animate something in a different way. This one moves in steps:
+
+<Example module={snapping} code={snappingCode} />
+
+`check` decides which properties to use it for, and `interpolate` returns the value at each
+point.
+
+## Learn more
+
+- [Easing](/docs/animation/easing), [Interpolators](/docs/animation/interpolators), and
+  [Timing and Stagger](/docs/animation/timing-and-stagger) in the reference cover
+  additional ways to control an animation.

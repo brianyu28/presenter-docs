@@ -1,0 +1,130 @@
+import threeShapesCode from "!!raw-loader!@site/src/examples/beyond/ThreeShapes.ts";
+import Example from "@site/src/components/Example";
+import * as threeShapes from "@site/src/examples/beyond/ThreeShapes";
+
+# ThreeScene
+
+`ThreeScene(meshes, props)` is a view of a 3D world, drawn in a rectangle on a slide.
+It's made of [boxes and spheres](/docs/3d/shapes), [models](/docs/3d/models), and
+[flat panels of slide objects](/docs/3d/shapes#threepresentergroup).
+
+<Example module={threeShapes} code={threeShapesCode} />
+
+3D scenes are drawn by [Three.js](https://threejs.org), which isn't included with
+Presenter.js:
+
+```bash
+npm install three
+```
+
+Everything on these pages is imported from `presenter/3d`. Three.js itself is only
+loaded once a presentation has a scene to draw.
+
+## Coordinates
+
+Inside a scene, positions are in the scene's own units rather than the slide's. `x` goes
+right, `y` goes **up**, and `z` comes toward you. The camera starts at `(0, 0, 5)`,
+looking at `(0, 0, 0)`.
+
+The scene itself is placed on the slide like any other object, by its `x`, `y`, `width`,
+`height`, and `anchor`. Its default size is only 100 by 100, so give it a `width` and
+`height`.
+
+## Properties
+
+Every number and color here can be animated, like the camera's position.
+
+### Size and position
+
+| Property          | Type            | Default           | Description                                                                 |
+| ----------------- | --------------- | ----------------- | --------------------------------------------------------------------------- |
+| `x`, `y`          | `number`        | `0`               | Where the scene is on the slide                                             |
+| `anchor`          | `Anchor`        | `Anchor.TOP_LEFT` | Which part of the scene is at `x` and `y`                                   |
+| `width`, `height` | `number`        | `100`             | Size on the slide                                                           |
+| `meshes`          | `ThreeMesh[]`   | Required          | What's in the scene, which is the function's first argument                 |
+| `backgroundColor` | `Color \| null` | `null`            | Color behind everything in the scene, or `null` to see the slide through it |
+
+### Camera
+
+| Property                        | Type              | Default                       | Description                                                                                                                    |
+| ------------------------------- | ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `cameraX`, `cameraY`            | `number`          | `0`                           | Where the camera is, across and up                                                                                             |
+| `cameraZ`                       | `number`          | `5`                           | Where the camera is, toward you                                                                                                |
+| `targetX`, `targetY`, `targetZ` | `number`          | `0`                           | The point that the camera looks at                                                                                             |
+| `cameraType`                    | `ThreeCameraType` | `ThreeCameraType.PERSPECTIVE` | `ThreeCameraType.PERSPECTIVE` makes farther things look smaller. `ThreeCameraType.ORTHOGRAPHIC` doesn't.                       |
+| `cameraFov`                     | `number`          | `50`                          | How much a perspective camera sees from top to bottom, in degrees. Smaller zooms in.                                           |
+| `cameraOrthographicHeight`      | `number \| null`  | `null`                        | How many units tall an orthographic camera's view is. With `null`, it's what a perspective camera would see around its target. |
+| `cameraNear`                    | `number`          | `0.1`                         | Anything closer to the camera than this isn't drawn                                                                            |
+| `cameraFar`                     | `number`          | `2000`                        | Anything farther from the camera than this isn't drawn                                                                         |
+
+```ts
+// Move the camera above the scene
+Animate(scene, { cameraY: 5, cameraZ: 3 });
+```
+
+### Lighting
+
+[Lighting](/docs/3d/lighting) lists the scene's options for lights, shadows, and tone.
+
+### Fallback image
+
+An image can stand in for the scene anywhere that 3D can't be drawn. See
+[below](#exporting).
+
+| Property               | Type             | Default | Description                                                                                         |
+| ---------------------- | ---------------- | ------- | --------------------------------------------------------------------------------------------------- |
+| `fallbackImagePath`    | `string \| null` | `null`  | Path to the image                                                                                   |
+| `fallbackImageId`      | `string \| null` | `null`  | ID of an image in the presentation's [resources](/docs/core/resources-and-fonts), instead of a path |
+| `fallbackCornerRadius` | `number`         | `0`     | Radius of the image's rounded corners                                                               |
+| `fallbackSmooth`       | `boolean`        | `true`  | Whether to smooth the image when it's scaled                                                        |
+
+## Exporting
+
+3D is drawn with WebGL, which only browsers have.
+[`presenter export`](/docs/tools/cli#export) draws each scene in Chrome or a similar
+browser in the background, so one has to be installed. If it isn't found, set the
+`CHROME_PATH` environment variable to its location.
+
+Scripts of your own that use the [export renderers](/docs/tools/export-renderers) in
+Node.js draw each scene's fallback image instead, or nothing if it has none.
+
+### Saving a fallback image
+
+`installThreeSceneCaptureApi` adds a function to the browser's console that downloads a
+scene as an image, just as it looks on the slide:
+
+```ts
+import { installThreeSceneCaptureApi } from "presenter/3d";
+
+installThreeSceneCaptureApi({ scenes: { planets: scene } });
+```
+
+```js
+// In the browser's console, with the scene on screen
+presenterCaptureThreeScene("planets");
+```
+
+A second argument can set `filename`, `imageType` (like `"image/webp"`), and `quality`,
+from 0 to 1.
+
+### PowerPoint
+
+When you make a PowerPoint file with `PowerPointRenderer` yourself, each fallback image
+is drawn at the size of the scene. To add the image files themselves instead, pass the
+renderers for them:
+
+```ts
+import { PowerPointRenderer } from "presenter/export";
+import { THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS } from "presenter/3d";
+
+const renderer = new PowerPointRenderer({
+  presentation,
+  objectRenderers: THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS,
+});
+```
+
+## Deprecated
+
+Older presentations might pass `getThreeObjectRenderers()` or
+`THREE_FALLBACK_OBJECT_RENDERERS` to a renderer. Neither is needed now, so leave them
+out.

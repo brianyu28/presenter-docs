@@ -1,0 +1,103 @@
+import planets from "!!raw-loader!@site/src/examples/markdown/planets.md";
+import quote from "!!raw-loader!@site/src/examples/markdown/quote.md";
+import quoteTheme from "@site/src/examples/markdown/quoteTheme";
+import warmTheme from "@site/src/examples/markdown/warmTheme";
+import { Color } from "presenter";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+
+# Themes
+
+A theme defines how your Markdown slides look.
+
+If you created a presentation with `npm create presenter -- --markdown`, a theme
+file is provided in `src/theme.ts`.
+
+## Fonts and colors
+
+`text` sets the style for all text, `title` changes titles, and
+`markdown` changes particular kinds of text, like bold text or a list's bullets:
+
+```typescript title="src/theme.ts"
+import { Color } from "presenter";
+import { defineSlideTheme } from "presenter/markdown";
+
+export default defineSlideTheme({
+  text: { color: Color("#1e293b"), fontFamily: "Georgia", fontSize: 150 },
+  title: { color: Color("#b45309") },
+  markdown: {
+    marker: { color: Color("#b45309") },
+    strong: { color: Color("#b45309") },
+  },
+});
+```
+
+<MarkdownExample
+  backgroundColor={Color("#fef3c7")}
+  code={planets}
+  theme={warmTheme}
+/>
+
+Font sizes are in pixels, on a slide that's 3840 pixels wide by default.
+
+## Background color
+
+The background color is part of the presentation, rather than the Markdown
+theme. Edit it by setting your presentation's `backgroundColor`.
+
+```typescript title="src/presentation.ts"
+import { Color, Presentation } from "presenter";
+import slides from "./slides.md";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  backgroundColor: Color("#fef3c7"),
+  slides,
+});
+```
+
+## Custom layouts
+
+A theme can override existing layouts or define new ones. A layout is a function
+that returns the objects to put on the slide, which work in the same way as
+[objects in code](/tutorial/code/objects). `regions.main` places the slide's
+content:
+
+```typescript title="src/theme.ts"
+import { Color, Rectangle, Text } from "presenter";
+import { defineSlideTheme } from "presenter/markdown";
+
+export default defineSlideTheme({
+  layouts: {
+    quote: ({ options, regions }) => ({
+      objects: [
+        Rectangle({
+          x: 400,
+          y: 700,
+          width: 16,
+          height: 640,
+          fillColor: Color("#f59e0b"),
+        }),
+        regions.main({ x: 520, y: 700, width: 2900, fontSize: 180 }),
+        Text(options["author"] ?? "", {
+          x: 520,
+          y: 1200,
+          color: Color("#6b7280"),
+          fontSize: 130,
+        }),
+      ],
+    }),
+  },
+});
+```
+
+Once a layout is defined, slides can use it. Custom layoust can also define
+options that affect a slide's appearance:
+
+<MarkdownExample code={quote} theme={quoteTheme} />
+
+## Learn more
+
+- [Themes](/docs/markdown/themes) in the reference lists everything that a
+  theme can change.
+- [Layouts](/docs/markdown/layouts#your-own-layouts) covers how to make your own
+  layouts.

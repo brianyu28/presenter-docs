@@ -1,26 +1,33 @@
----
-sidebar_position: 8
----
+import qRCodeBasicsCode from "!!raw-loader!@site/src/examples/beyond/QRCodeBasics.ts";
+import Example from "@site/src/components/Example";
+import * as qRCodeBasics from "@site/src/examples/beyond/QRCodeBasics";
 
-import QRCodeDemo from "@site/src/demos/QRCodeDemo";
+# QRCode
 
-# QR Code
+A `QRCode` is a code that opens a link when it's scanned with a phone.
 
-`QRCode` draws a code that phones can scan to open a link.
+```typescript
+QRCode(props?): QRCode
+```
 
-<QRCodeDemo />
+<Example module={qRCodeBasics} code={qRCodeBasicsCode} />
 
-The full list of available `QRCode` properties is below:
+It's drawn as squares, so it stays sharp at any size and in exports. For a code that the
+audience can scan to join a live presentation, use
+[`LiveQRCode`](/docs/audience/join-codes#liveqrcode).
 
-| Property          | Type                       | Description                                                            | Default           |
-| ----------------- | -------------------------- | ---------------------------------------------------------------------- | ----------------- |
-| `anchor`          | `Anchor`                   | Defines which point of the code sits at `(x, y)`                       | `Anchor.TOP_LEFT` |
-| `backgroundColor` | `Color`                    | Color behind the code, which should be lighter than `color`            | `Color.WHITE`     |
-| `color`           | `Color`                    | Color of the squares                                                   | `Color.BLACK`     |
-| `cornerRadius`    | `number`                   | Amount of corner rounding on the background, in pixels                 | `0`               |
-| `errorCorrection` | `"L" \| "M" \| "Q" \| "H"` | How much of the code can be covered and still scan, from least to most | `"M"`             |
-| `margin`          | `number`                   | Space around the code, measured in squares                             | `2`               |
-| `size`            | `number`                   | Width and height of the code with its margin, in pixels                | `600`             |
-| `text`            | `string`                   | What the code holds, usually a link                                    | `""`              |
-| `x`               | `number`                   | Horizontal position of the code                                        | `0`               |
-| `y`               | `number`                   | Vertical position of the code                                          | `0`               |
+## Properties
+
+`QRCode` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property          | Type                | Default           | Description                                                                                                                                     |
+| ----------------- | ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`            | `string`            | `""`              | What the code holds, which is usually a link.                                                                                                   |
+| `x`, `y`          | `number`            | `0`               | Where the code's `anchor` goes.                                                                                                                 |
+| `size`            | `number`            | `600`             | The width and height of the code, including its margin.                                                                                         |
+| `anchor`          | `Anchor`            | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the code that sits at `x` and `y`.                                                        |
+| `color`           | `Color`             | `Color.BLACK`     | The color of the dark squares.                                                                                                                  |
+| `backgroundColor` | `Color`             | `Color.WHITE`     | The color behind the code, which has to be lighter than `color` to scan.                                                                        |
+| `errorCorrection` | `QRErrorCorrection` | `"M"`             | How much of the code can be covered and still scan: `"L"` is 7%, `"M"` is 15%, `"Q"` is 25%, and `"H"` is 30%. Higher levels have more squares. |
+| `margin`          | `number`            | `2`               | Space around the code, in squares. Codes are easier to scan with 2 or more.                                                                     |
+| `cornerRadius`    | `number`            | `0`               | How round the background's corners are, in pixels.                                                                                              |

@@ -1,0 +1,42 @@
+import planetSizeCode from "!!raw-loader!@site/src/examples/interactivity/PlanetSize.ts";
+import speedSliderCode from "!!raw-loader!@site/src/examples/interactivity/SpeedSlider.ts";
+import twoVariablesCode from "!!raw-loader!@site/src/examples/interactivity/TwoVariables.ts";
+import Example from "@site/src/components/Example";
+import * as planetSize from "@site/src/examples/interactivity/PlanetSize";
+import * as speedSlider from "@site/src/examples/interactivity/SpeedSlider";
+import * as twoVariables from "@site/src/examples/interactivity/TwoVariables";
+
+# Variables and Sliders
+
+A `Variable` is a value that you can change during a presentation. Use it to
+create interactive content on slides.
+
+<Example module={speedSlider} code={speedSliderCode} />
+
+Try dragging the slider. `VariableSlider` makes one for any variable that has a `min` and a
+`max`.
+
+## Computing from a variable
+
+Use `map` to compute one value from another. Variables can also be animated with `Animate`.
+
+<Example module={planetSize} code={planetSizeCode} />
+
+## Combining variables
+
+Use `LiveValue.combine` to compute something from more than one variable:
+
+<Example module={twoVariables} code={twoVariablesCode} />
+
+## Variables in navigator
+
+Any named `Variable` is also available in the
+[navigator](/tutorial/code/presenting#the-navigator), under **Variables**, where
+the presenter can see and change it.
+
+Press R to reset each variable to its default value.
+
+## Learn more
+
+- See [Variable](/docs/interactivity/variable) and
+  [VariableSlider](/docs/interactivity/variable-slider) for additional options.

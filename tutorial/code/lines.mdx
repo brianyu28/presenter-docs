@@ -1,0 +1,39 @@
+import connectedCode from "!!raw-loader!@site/src/examples/code/Connected.ts";
+import dashedLineCode from "!!raw-loader!@site/src/examples/code/DashedLine.ts";
+import lineBasicsCode from "!!raw-loader!@site/src/examples/code/LineBasics.ts";
+import Example from "@site/src/components/Example";
+import * as connected from "@site/src/examples/code/Connected";
+import * as dashedLine from "@site/src/examples/code/DashedLine";
+import * as lineBasics from "@site/src/examples/code/LineBasics";
+
+# Lines and Arrows
+
+`Line` and `Arrow` go from one point to another. Use `Draw` to draw them:
+
+<Example module={lineBasics} code={lineBasicsCode} />
+
+A line's `width` is how thick it is.
+
+## Connecting objects
+
+Instead of specifying start and end coordinates, use `from` and `to` to connect
+two objects. The resulting line or arrow will follow the objects when they move:
+
+<Example module={connected} code={connectedCode} />
+
+The `gap` property leaves some space between the line and each object.
+
+By default, lines connect to the sides of the objects that face each other. To
+connect to a particular point instead, set `fromAnchor` or `toAnchor`, like
+`fromAnchor: Anchor.RIGHT`.
+
+## Dashed lines
+
+Set `dashLength` for a dashed line, and `dashGap` for the space between the dashes:
+
+<Example module={dashedLine} code={dashedLineCode} />
+
+## Learn more
+
+- See [Line](/docs/objects/line) and [Arrow](/docs/objects/arrow) in the
+  reference for additional properties.

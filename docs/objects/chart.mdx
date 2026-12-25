@@ -1,0 +1,244 @@
+import chartAnnotationsCode from "!!raw-loader!@site/src/examples/beyond/ChartAnnotations.ts";
+import chartSeriesCode from "!!raw-loader!@site/src/examples/beyond/ChartSeries.ts";
+import pieChartCode from "!!raw-loader!@site/src/examples/beyond/PieChart.ts";
+import chartAnimationsCode from "!!raw-loader!@site/src/examples/reference/ChartAnimations.ts";
+import chartKindsCode from "!!raw-loader!@site/src/examples/reference/ChartKinds.ts";
+import chartOverlayCode from "!!raw-loader!@site/src/examples/reference/ChartOverlay.ts";
+import chartScatterCode from "!!raw-loader!@site/src/examples/reference/ChartScatter.ts";
+import Example from "@site/src/components/Example";
+import * as chartAnnotations from "@site/src/examples/beyond/ChartAnnotations";
+import * as chartSeries from "@site/src/examples/beyond/ChartSeries";
+import * as pieChart from "@site/src/examples/beyond/PieChart";
+import * as chartAnimations from "@site/src/examples/reference/ChartAnimations";
+import * as chartKinds from "@site/src/examples/reference/ChartKinds";
+import * as chartOverlay from "@site/src/examples/reference/ChartOverlay";
+import * as chartScatter from "@site/src/examples/reference/ChartScatter";
+
+# Chart
+
+A `Chart` draws data as bars, lines, areas, points, or a pie.
+
+```typescript
+Chart(props?): Chart
+```
+
+<Example module={chartAnimations} code={chartAnimationsCode} />
+
+Every property can be animated, including the data. Bars, lines, and axes move to fit
+what they're changing to.
+
+## Kinds
+
+<Example module={chartKinds} code={chartKindsCode} />
+
+| Property     | Type                   | Default | Description                                                                                           |
+| ------------ | ---------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `kind`       | `ChartKind`            | `"bar"` | What to draw the data as: `"bar"`, `"line"`, `"area"`, `"scatter"`, `"pie"`, or `"donut"`.            |
+| `stacked`    | `boolean \| "percent"` | `false` | Whether series are stacked, instead of side by side. `"percent"` shows each one's share of the total. |
+| `horizontal` | `boolean`              | `false` | Whether bars go across, with their names down the side.                                               |
+| `curve`      | `number`               | `0`     | How much lines bend between points, from 0 for straight lines to 1 for smooth curves.                 |
+
+## Data
+
+| Property     | Type                    | Default | Description                                                                                                                 |
+| ------------ | ----------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `data`       | `ChartData \| null`     | `null`  | The data, for a chart with one set. See the forms below.                                                                    |
+| `series`     | `ChartSeries[] \| null` | `null`  | The [sets of data](#series), for a chart with several.                                                                      |
+| `categories` | `string[] \| null`      | `null`  | The names of the values, in order, for data that's a list of numbers. For data with names, these are the ones to put first. |
+
+`data` can have any of these forms:
+
+| Form                             | What it is                                     |
+| -------------------------------- | ---------------------------------------------- |
+| `{ Mars: 2, Jupiter: 101 }`      | A value for each name                          |
+| `[2, 101]`                       | Values, with their names in `categories`       |
+| `[[1.5, 2], [5.2, 101]]`         | An x and a y for each point                    |
+| `[{ x: 1.5, y: 2, error: 0.5 }]` | Points with an [error bar or a color](#points) |
+
+Text for x makes categories, numbers make a number axis, and `Date`s make a time axis. A
+value of `null` leaves a gap.
+
+JavaScript puts names that are whole numbers, like years, in order at the start of an
+object. If that's not what you want, use a list instead.
+
+### Points
+
+| Property | Type             | Default  | Description                                                                                      |
+| -------- | ---------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `x`      | `ChartX`         | Required | Where the point goes on the x axis: a category's name, a number, or a `Date`.                    |
+| `y`      | `number \| null` | Required | The point's value, or `null` for a gap.                                                          |
+| `error`  | `ChartError`     |          | How far off the value might be, for an error bar. It's the same either way, or `[below, above]`. |
+| `color`  | `Color`          |          | A color for only this bar, slice, or point.                                                      |
+
+### Series
+
+<Example module={chartSeries} code={chartSeriesCode} />
+
+| Property      | Type              | Default              | Description                                                                                                     |
+| ------------- | ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `name`        | `string`          | Required             | The series' name in the legend, which also matches it up with itself when the chart changes.                    |
+| `data`        | `ChartData`       | Required             | The series' data, in any of the forms above.                                                                    |
+| `color`       | `Color`           | The next of `colors` | The color of the series.                                                                                        |
+| `kind`        | `ChartSeriesKind` | The chart's          | `"bar"`, `"line"`, `"area"`, or `"scatter"`, to draw it as something else than the rest, like a line over bars. |
+| `lineWidth`   | `number`          | The chart's          | The width of its line.                                                                                          |
+| `pointRadius` | `number`          | The chart's          | The radius of its points.                                                                                       |
+
+## Emphasis
+
+| Property      | Type                                           | Default | Description                                                                                                                                                                   |
+| ------------- | ---------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `highlight`   | `ChartX \| ChartX[] \| null`                   | `null`  | What to draw attention to, which dims everything else: a series, a category, or a list of them. A list with both highlights where they meet. Highlighted slices move outward. |
+| `annotations` | `ChartAnnotation[]`                            | `[]`    | [Lines, bands, and notes](#annotations) to mark on the chart.                                                                                                                 |
+| `overlay`     | `((plot: ChartPlot) => SlideObject[]) \| null` | `null`  | A function that returns [objects to draw](#overlay) over the chart.                                                                                                           |
+| `drawn`       | `number`                                       | `1`     | How much of the chart is drawn, from 0 to 1. Bars grow, and lines go from left to right. See [`Draw`](/docs/animation/presets#draw).                                          |
+| `stagger`     | `number`                                       | `0.5`   | As the chart is drawn, how far apart bars and points start to grow. `0` is all together, and `1` is one at a time.                                                            |
+| `dimOpacity`  | `number`                                       | `0.25`  | How opaque everything else is when something is highlighted.                                                                                                                  |
+| `explode`     | `number`                                       | `60`    | How far highlighted slices move outward, in pixels.                                                                                                                           |
+
+### Annotations
+
+<Example module={chartAnnotations} code={chartAnnotationsCode} />
+
+What an annotation marks depends on what you give it:
+
+| Annotation                               | What it is                                                                 |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| `{ y: 200 }`                             | A line across the chart                                                    |
+| `{ x: 1.5 }`                             | A line at a place on a number or time axis                                 |
+| `{ y: [120, 180] }`, `{ x: [from, to] }` | A band                                                                     |
+| `{ x: "Apr" }`                           | A note that points at a category's value, in `series` if there are several |
+| `{ x: 1.5, y: 40 }`                      | A note that points at any spot                                             |
+
+| Property          | Type                          | Default      | Description                                                           |
+| ----------------- | ----------------------------- | ------------ | --------------------------------------------------------------------- |
+| `x`, `y`          | `number \| string \| Date \|` | from, to     | What to mark, as above.                                               |
+| `label`           | `string`                      |              | What the annotation says.                                             |
+| `series`          | `string`                      |              | The series whose value a note points at.                              |
+| `color`           | `Color`                       | The chart's  | The color that the others are made from.                              |
+| `backgroundColor` | `Color`                       | From `color` | The color inside a band, or behind a note's label.                    |
+| `labelColor`      | `Color`                       | From `color` | The color of the label.                                               |
+| `fontSize`        | `number`                      | The chart's  | The size of the label.                                                |
+| `labelAlignment`  | `Alignment`                   |              | Where the label goes along a band or line.                            |
+| `lineWidth`       | `number`                      |              | The width of a line, or of the line from a note to what it points at. |
+| `dashed`          | `boolean`                     | `true`       | Whether a line is dashed.                                             |
+| `borderColor`     | `Color`                       |              | The color of the edges of a band or note.                             |
+| `borderWidth`     | `number`                      | `0`          | The width of those edges.                                             |
+| `cornerRadius`    | `number`                      |              | How round the corners of a band or note are.                          |
+
+### Overlay
+
+`overlay` can draw anything over a chart. It's called with functions that say where
+values are, so what it draws moves with the axes:
+
+<Example module={chartOverlay} code={chartOverlayCode} />
+
+| Member                           | Type                                 | Description                                                      |
+| -------------------------------- | ------------------------------------ | ---------------------------------------------------------------- |
+| `x`                              | `(value: ChartX) => number`          | Returns where a category, number, or date is on the x axis.      |
+| `y`                              | `(value: number) => number`          | Returns where a value is on the y axis.                          |
+| `at`                             | `(x: ChartX, y: number) => Position` | Returns the point at an x and a y, whichever way the chart goes. |
+| `left`, `top`, `right`, `bottom` | `number`                             | The sides of the area that the data is drawn in.                 |
+
+In a horizontal chart, `x` goes from top to bottom, and `y` goes from left to right.
+
+## Values and legend
+
+| Property      | Type                                                                        | Default  | Description                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `showValues`  | `boolean`                                                                   | `false`  | Whether to write the value of each bar, point, or slice. Stacks show their totals.                                                                                            |
+| `valueFormat` | `NumberFormat \| ((value: number, info: ChartValueInfo) => string) \| null` | `null`   | How to write those values. With `null`, it's the same as `yFormat`, or percentages for pies. A function also gets the value's [`series`, `x`, and `share`](#value-functions). |
+| `legend`      | `"auto" \| "top" \| "bottom" \| "right" \| "inline" \| "none"`              | `"auto"` | Where the legend goes: `"top"`, `"bottom"`, `"right"`, `"inline"` to name lines at their ends, or `"none"`. `"auto"` shows one at the top if there are several series.        |
+
+### Value functions
+
+A `valueFormat` function gets the value, and an object that says what it's for:
+
+| Property | Type     | Description                                                                            |
+| -------- | -------- | -------------------------------------------------------------------------------------- |
+| `series` | `string` | The name of the value's series, or `""` for a total.                                   |
+| `x`      | `ChartX` | The value's place on the x axis.                                                       |
+| `share`  | `number` | The value's share of its category's total or, in a pie, of the whole pie, from 0 to 1. |
+
+```typescript
+valueFormat: (value, { share }) => `${value} (${Math.round(share * 100)}%)`;
+```
+
+## Axes
+
+The x axis is always the one with the categories, and the y axis the one with the
+values, even in a horizontal chart.
+
+| Property                     | Type                                                | Default    | Description                                                                                                                                                   |
+| ---------------------------- | --------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xTitle`, `yTitle`           | `string`                                            | `""`       | The title of each axis.                                                                                                                                       |
+| `xMin`, `xMax`               | `number \| Date \| null`                            | `null`     | Where a number or time axis starts and ends. `null` fits the data.                                                                                            |
+| `yMin`, `yMax`               | `number \| null`                                    | `null`     | Where the values' axis starts and ends. `null` fits the data.                                                                                                 |
+| `yZero`                      | `boolean \| null`                                   | `null`     | Whether an axis that fits the data starts from zero. Bars and areas always do. With `null`, lines and points do too, unless their x axis is numbers or dates. |
+| `xScale`, `yScale`           | `"linear" \| "log"`                                 | `"linear"` | How values are spaced. `"log"` goes up by powers of ten.                                                                                                      |
+| `xStep`, `yStep`             | `number \| null`                                    | `null`     | The step between labels. With `null`, it's chosen to fit. On a time axis, it's in milliseconds.                                                               |
+| `xFormat`                    | `ChartFormat \| Intl.DateTimeFormatOptions \| null` | `null`     | How to write the x axis's labels: a [number format](/docs/objects/number-formats), a date format for a time axis, or a function.                              |
+| `yFormat`                    | `ChartFormat \| null`                               | `null`     | How to write the y axis's labels.                                                                                                                             |
+| `showXGrid`                  | `boolean \| null`                                   | `null`     | Whether to draw a line at each step of the x axis. With `null`, only scatter charts do.                                                                       |
+| `showYGrid`                  | `boolean`                                           | `true`     | Whether to draw a line at each step of the y axis.                                                                                                            |
+| `showXLabels`, `showYLabels` | `boolean`                                           | `true`     | Whether to write each axis's labels.                                                                                                                          |
+
+<Example module={chartScatter} code={chartScatterCode} />
+
+## Style
+
+| Property          | Type             | Default           | Description                                                                                    |
+| ----------------- | ---------------- | ----------------- | ---------------------------------------------------------------------------------------------- |
+| `x`, `y`          | `number`         | `0`               | Where the chart's `anchor` goes.                                                               |
+| `width`           | `number`         | `2400`            | The width of the chart, including its labels and legend.                                       |
+| `height`          | `number`         | `1200`            | The height of the chart, including its labels and legend.                                      |
+| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the chart that sits at `x` and `y`.      |
+| `fontFamily`      | `string`         | `"sans-serif"`    | The font of all of the chart's text.                                                           |
+| `fontSize`        | `number`         | `80`              | The size of the chart's text.                                                                  |
+| `colors`          | `ChartColors`    | Eight colors      | The colors of the series, or of a pie's slices, in order or by name.                           |
+| `color`           | `Color`          | `Color.BLACK`     | The color of titles and values, which the next three are made from if they're `null`.          |
+| `mutedColor`      | `Color \| null`  | `null`            | The color of axis labels and the legend.                                                       |
+| `gridColor`       | `Color \| null`  | `null`            | The color of the grid.                                                                         |
+| `axisColor`       | `Color \| null`  | `null`            | The color of the line at zero.                                                                 |
+| `backgroundColor` | `Color \| null`  | `null`            | The color behind the chart. Points get an edge in this color, to stand out from lines.         |
+| `cornerRadius`    | `number`         | `0`               | How round the corners of the background are.                                                   |
+| `padding`         | `number \| null` | `null`            | Space inside the chart's edges. With `null`, there's only some if there's a `backgroundColor`. |
+
+### Bars, lines, and points
+
+| Property         | Type             | Default | Description                                                                                  |
+| ---------------- | ---------------- | ------- | -------------------------------------------------------------------------------------------- |
+| `barRadius`      | `number`         | `12`    | How round the ends of bars are.                                                              |
+| `barGap`         | `number`         | `0.3`   | Space between groups of bars, as a share of the space for each group.                        |
+| `barSpacing`     | `number`         | `8`     | Pixels between bars that are side by side or stacked.                                        |
+| `lineWidth`      | `number`         | `12`    | The width of lines.                                                                          |
+| `pointRadius`    | `number`         | `18`    | The radius of points. Lines with too many points to tell apart leave them out.               |
+| `areaOpacity`    | `number`         | `0.3`   | How opaque areas are.                                                                        |
+| `errorColor`     | `Color \| null`  | `null`  | The color of error bars. With `null`, it's `color` on bars, and the series' color on others. |
+| `errorLineWidth` | `number \| null` | `null`  | How thick error bars are. With `null`, it depends on the font size.                          |
+| `errorCapWidth`  | `number \| null` | `null`  | How wide the ends of error bars are. With `null`, they fit the bars and font size.           |
+
+### Pies
+
+<Example module={pieChart} code={pieChartCode} />
+
+| Property   | Type     | Default | Description                                           |
+| ---------- | -------- | ------- | ----------------------------------------------------- |
+| `holeSize` | `number` | `0.55`  | The size of a donut's hole, as a share of its radius. |
+| `sliceGap` | `number` | `10`    | Pixels between slices.                                |
+
+## histogram
+
+```typescript
+histogram(values: number[], options?: { bins?: number | number[] }): ChartPoint[]
+```
+
+Counts how many values are in each of some ranges, to use as a chart's `data`:
+
+```typescript
+Chart({ data: histogram(ages, { bins: 10 }), barGap: 0 });
+```
+
+`bins` is the most ranges that there can be, which is 10 by default. They start and end
+at round numbers. To choose them, give a list of where each one starts, along with where
+the last one ends, like `[0, 18, 65, 100]`. A range includes values where it starts, but
+not where it ends, except for the last.

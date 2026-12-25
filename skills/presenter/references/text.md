@@ -91,6 +91,14 @@ const notes = Markdown("- Requests are **batched**\n- Results are cached for `60
 
 Returns a `Text`. It supports headings, lists, quotes, links, inline styles, and code blocks without highlighting, but not tables, images, or HTML. Theme keys are `h1`–`h6`, `paragraph`, `codeBlock`, `list`, `marker`, `quote`, `strong`, `emphasis`, `code`, and `link`.
 
+## Highlighting a phrase (0.18.0+)
+
+```typescript
+const highlight = TextHighlight({ text: quote, match: "great" });
+```
+
+Put it before the text in `objects`, to be behind it. Animate `match` to move it to another phrase. If a phrase appears more than once, use `{ text: "great", nth: 2 }`. It also has `color`, `cornerRadius`, `paddingX`, and `paddingY`.
+
 ## Markdown slides (0.16.0+)
 
 `import slides from "./slides.md"` gives an array of slides, to use alone or among TypeScript ones: `slides: [TitleSlide, ...slides]`. Use TypeScript for diagrams and custom animation.
@@ -122,7 +130,7 @@ layout: two-columns
 
 ## Code
 
-For code or a terminal, use `presenter-code`, a separate package that needs Presenter.js 0.15.1+. It highlights syntax, types and edits code, moves what moved between two versions, focuses on parts of the code, and runs commands in a terminal. Run `npm install presenter-code shiki` (`shiki` is only for highlighting).
+For code or a terminal, use `presenter-code`, a separate package. Version 0.3 needs Presenter.js 0.18.0+. It highlights syntax, types and edits code, moves what moved between two versions, focuses on parts of the code, and runs commands in a terminal. Run `npm install presenter-code shiki` (`shiki` is only for highlighting).
 
 ```typescript
 import { Code, Terminal } from "presenter-code";
@@ -149,7 +157,7 @@ Slide({
 - `Code` also has `write`, `erase`, `replace`, `insert`, `remove`, `move`, `addFocus`, and `scroll`. `Terminal` has `type`, `enter`, `print`, `rerun`, `clear`, and the same focus methods.
 - The default theme is GitHub Dark. `codeTheme` uses any other Shiki theme.
 
-More: https://presenter.js.org/docs/advanced/code. For every option, read the types in `node_modules/presenter-code/dist`.
+More: https://presenter.js.org/docs/code-and-terminal/code. For every option, read the types in `node_modules/presenter-code/dist`.
 
 ## Fonts
 

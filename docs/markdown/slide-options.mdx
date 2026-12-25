@@ -1,0 +1,68 @@
+import items from "!!raw-loader!@site/src/examples/markdown/items.md";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+
+# Slide Options
+
+Options at the start of a slide change how it looks and works. Write each one on its own
+line, followed by a line of `---`:
+
+## All options
+
+| Option                      | Value                    | Description                                                                                       |
+| --------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `layout`                    | A layout's name          | How the slide is laid out. See [Layouts](/docs/markdown/layouts). It's `default` if it's left out |
+| [`builds`](#builds)         | `items`                  | Shows each item of the slide's lists as you advance                                               |
+| [`transition`](#transition) | `match` or `none`        | How the slide before leads to this one                                                            |
+| `title`                     | Text                     | The slide's name in the navigator, instead of its heading                                         |
+| `shortcut`                  | A word                   | Jumps to the slide: press G, type it, and press Enter                                             |
+| `description`               | Text                     | A [description](/docs/core/common-properties#descriptions) of the slide for screen readers        |
+| `duration`                  | A number                 | How long the slide lasts in a video, in milliseconds                                              |
+| [`export`](#export)         | `end`, `start`, or `all` | Which of the slide's builds are exported                                                          |
+| [`theme`](#theme)           | A path                   | The theme for the whole file. Only for the first slide                                            |
+
+An option that isn't in this list is an error, unless the slide has a layout of
+[your own](/docs/markdown/layouts#your-own-layouts).
+
+A line that starts with `#` is a comment, and values can be in quotes:
+
+```markdown
+---
+# The third planet
+title: "Earth: Our Home"
+---
+```
+
+## builds
+
+With `builds: items`, each item of the slide's lists is a build. Items of a list that's
+inside another appear along with the item that they're in.
+
+<MarkdownExample code={items} />
+
+## transition
+
+With `match`, the slide starts with a
+[`MatchTransition`](/docs/animation/match-transition), which moves a title that's on
+both slides. `none` shows the slide right away.
+
+Without this option, a slide uses the presentation's
+[`transition`](/docs/core/presentation#properties).
+
+## export
+
+Exports to PDF, PowerPoint, images, and notes have a page for each of these:
+
+- `end` is the slide after its last build. This is the default.
+- `start` is only the slide before its first build.
+- `all` is every build.
+
+## theme
+
+The first slide can name a file with a [theme](/docs/markdown/themes) for every slide in
+the file. The theme path is relative to the Markdown file:
+
+```markdown
+---
+theme: ./theme.ts
+---
+```

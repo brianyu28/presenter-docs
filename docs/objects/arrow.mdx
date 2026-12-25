@@ -1,0 +1,45 @@
+import connectedCode from "!!raw-loader!@site/src/examples/code/Connected.ts";
+import arrowOptionsCode from "!!raw-loader!@site/src/examples/reference/ArrowOptions.ts";
+import Example from "@site/src/components/Example";
+import * as connected from "@site/src/examples/code/Connected";
+import * as arrowOptions from "@site/src/examples/reference/ArrowOptions";
+
+# Arrow
+
+An `Arrow` is a [`Line`](/docs/objects/line) with an arrowhead.
+
+```typescript
+Arrow(props?): Arrow
+```
+
+<Example module={arrowOptions} code={arrowOptionsCode} />
+
+## Properties
+
+`Arrow` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property             | Type                  | Default                   | Description                                                                                                              |
+| -------------------- | --------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `startX`, `startY`   | `number`              | `0`                       | Where the arrow starts. If there's a `from`, it's how far from where the arrow would attach.                             |
+| `endX`, `endY`       | `number`              | `100`, or `0` with a `to` | Where the arrow points to. If there's a `to`, it's how far from where the arrow would attach.                            |
+| `from`               | `SlideObject \| null` | `null`                    | An object for the arrow to start at, which it follows as it moves.                                                       |
+| `to`                 | `SlideObject \| null` | `null`                    | An object for the arrow to point to.                                                                                     |
+| `fromAnchor`         | `Anchor \| null`      | `null`                    | The [point](/docs/core/position-and-anchor#anchor) of `from` to start at. With `null`, it's the side that faces the end. |
+| `toAnchor`           | `Anchor \| null`      | `null`                    | The point of `to` to end at. With `null`, it's the side that faces the start.                                            |
+| `gap`                | `number`              | `0`                       | Space between the arrow and each object that it's attached to.                                                           |
+| `width`              | `number`              | `10`                      | How thick the arrow is.                                                                                                  |
+| `color`              | `Color`               | `Color.BLACK`             | The color of the arrow.                                                                                                  |
+| `arrowheadSize`      | `number`              | `4 × width`               | How long each side of the arrowhead is.                                                                                  |
+| `isArrowheadFilled`  | `boolean`             | `false`                   | Whether the arrowhead is a filled triangle, rather than two lines.                                                       |
+| `isArrowheadDoubled` | `boolean`             | `false`                   | Whether there's an arrowhead at both ends.                                                                               |
+| `dashLength`         | `number`              | `0`                       | The length of each dash. `0` is a solid line. The arrowhead isn't dashed.                                                |
+| `dashGap`            | `number \| null`      | `null`                    | Space between dashes. With `null`, it's the same as `dashLength`.                                                        |
+| `drawn`              | `number`              | `1`                       | How much of the arrow is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).                                 |
+| `isDrawnFromCenter`  | `boolean`             | `false`                   | Whether the arrow is drawn from its center out, rather than from its start.                                              |
+
+## Connecting objects
+
+An arrow connects objects in the
+[same way as a line](/docs/objects/line#connecting-objects):
+
+<Example module={connected} code={connectedCode} />

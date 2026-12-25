@@ -1,0 +1,36 @@
+import codeChange from "!!raw-loader!@site/src/examples/markdown/codeChange.md";
+import equationChange from "!!raw-loader!@site/src/examples/markdown/equationChange.md";
+import items from "!!raw-loader!@site/src/examples/markdown/items.md";
+import pause from "!!raw-loader!@site/src/examples/markdown/pause.md";
+import { pythonTheme } from "@site/src/examples/markdown/pythonTheme";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+
+# Builds
+
+A slide doesn't need to show all its content at once. In Presenter.js, each step
+that you advance through is called a **build**.
+
+## Separating builds
+
+Use `<!-- pause -->` to wait until you advance to show the next part of the slide:
+
+<MarkdownExample code={pause} />
+
+On this website, use the arrow buttons to move between builds. When you're
+presenting, press space or the right arrow key.
+
+## Animating lists
+
+Set `builds: items` to show each item in a list as you advance:
+
+<MarkdownExample code={items} />
+
+## Changing equations and code
+
+Use `<!-- change -->` to smoothly animate between two different equations:
+
+<MarkdownExample code={equationChange} />
+
+You can also animate changes between two different code blocks:
+
+<MarkdownExample code={codeChange} theme={pythonTheme} />

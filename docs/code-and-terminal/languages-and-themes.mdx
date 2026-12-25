@@ -1,0 +1,124 @@
+import codeThemesCode from "!!raw-loader!@site/src/examples/reference/CodeThemes.ts";
+import Example from "@site/src/components/Example";
+import * as codeThemes from "@site/src/examples/reference/CodeThemes";
+
+# Languages and Themes
+
+[`Code`](/docs/code-and-terminal/code) is highlighted with [Shiki](https://shiki.style),
+which has the same languages and themes as VS Code.
+
+<Example module={codeThemes} code={codeThemesCode} />
+
+These functions come from `presenter-code/shiki`, which needs `shiki` to be installed:
+
+```bash
+npm install shiki
+```
+
+## Languages
+
+`codeLanguage(grammar)` makes a language from one of Shiki's grammars. Make each
+language once, in a file of its own:
+
+```ts title="src/languages.ts"
+import { codeLanguage } from "presenter-code/shiki";
+import pythonGrammar from "shiki/langs/python.mjs";
+import rustGrammar from "shiki/langs/rust.mjs";
+
+export const python = codeLanguage(pythonGrammar);
+export const rust = codeLanguage(rustGrammar);
+```
+
+```ts
+const code = Code(source, { language: python });
+```
+
+Shiki has a [list of its languages](https://shiki.style/languages). Only those you
+import are added to your presentation. A TextMate grammar of your own works too.
+
+A language can also be any object with a `name` and a `highlight(code, theme)` function
+that returns lines of `{ char, color }`, which doesn't need Shiki.
+
+## Themes
+
+`codeTheme(theme, options?)` makes a theme from one of Shiki's
+[themes](https://shiki.style/themes), or from a VS Code theme's JSON:
+
+```ts
+import { codeTheme } from "presenter-code/shiki";
+import oneDarkProTheme from "shiki/themes/one-dark-pro.mjs";
+
+export const oneDarkPro = codeTheme(oneDarkProTheme);
+```
+
+```ts
+const code = Code(source, { language: python, theme: oneDarkPro });
+```
+
+With only options, `codeTheme(options)` changes the default theme, which is GitHub Dark.
+
+| Option    | Type                    | Description                                             |
+| --------- | ----------------------- | ------------------------------------------------------- |
+| `editor`  | `Partial<EditorColors>` | Changes to the [colors around the code](#editor-colors) |
+| `recolor` | `Recolor[]`             | Changes to the [colors of some of the code](#recolor)   |
+
+### Editor colors {/* #editor-colors */}
+
+| Color        | Type    | Description                               |
+| ------------ | ------- | ----------------------------------------- |
+| `background` | `Color` | Background of the block                   |
+| `foreground` | `Color` | Code that has no other color              |
+| `lineNumber` | `Color` | Line numbers                              |
+| `caret`      | `Color` | The caret                                 |
+| `selection`  | `Color` | The highlight behind code that's in focus |
+| `titleBar`   | `Color` | A window's title bar                      |
+| `title`      | `Color` | A window's title                          |
+
+### Recoloring words {/* #recolor */}
+
+Each `recolor` rule matches a whole `word`, a `scope`, or a word where it has a certain
+scope. Later rules win over earlier ones.
+
+```ts
+const theme = codeTheme({
+  recolor: [
+    { word: "gravity", color: Color("#f59e0b") },
+    { scope: "constant.numeric", color: Color("#ffab70") },
+    { word: "def", scope: "storage.type", color: Color("#56d364") },
+  ],
+});
+```
+
+A scope is what a grammar calls a kind of code. It matches every scope that starts with
+it, so `string` matches `string.quoted`. To see the scopes in some code, list its tokens
+with `codeTokens(code, language, theme?)`:
+
+```ts
+import { codeTokens } from "presenter-code/shiki";
+
+console.table(codeTokens(source, python));
+```
+
+## Terminal themes
+
+A terminal's theme is an object of colors. Change the default to make your own:
+
+```ts
+import { DEFAULT_TERMINAL_THEME, Terminal } from "presenter-code";
+
+const theme = { ...DEFAULT_TERMINAL_THEME, background: Color("#000000") };
+const terminal = Terminal({ theme });
+```
+
+| Color        | Type                               | Description                                                                               |
+| ------------ | ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| `background` | `Color`                            | Background of the terminal                                                                |
+| `foreground` | `Color`                            | Output that has no other color                                                            |
+| `caret`      | `Color`                            | The caret                                                                                 |
+| `selection`  | `Color`                            | The highlight behind text that's in focus                                                 |
+| `titleBar`   | `Color`                            | A window's title bar                                                                      |
+| `title`      | `Color`                            | A window's title                                                                          |
+| `colors`     | `Record<TerminalColorName, Color>` | The [named colors](/docs/code-and-terminal/terminal#colors), like `green` and `brightRed` |
+
+`DEFAULT_CODE_THEME` is the default for code. Without Shiki, changing a copy of it works
+for its `editor` colors and for `recolor` rules that only have a `word`.

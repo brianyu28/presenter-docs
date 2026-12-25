@@ -1,0 +1,21 @@
+import eclipseCode from "!!raw-loader!@site/src/examples/beyond/Eclipse.ts";
+import Example from "@site/src/components/Example";
+import * as eclipse from "@site/src/examples/beyond/Eclipse";
+
+# Masks
+
+A `Mask` shows the part of its objects that's inside of it, and hides the rest:
+
+<Example module={eclipse} code={eclipseCode} />
+
+Add the mask as an object to the slide. Unlike in a
+[`Group`](/tutorial/code/groups), positions of objects that are masked are still
+relative to the slide.
+
+The `preview` property on a `Mask` draws the mask's edges, which can be helpful
+during development for deciding the dimensions of a mask. Remove it once you're
+done.
+
+## Learn more
+
+- See [Mask](/docs/objects/mask) in the reference for additional properties.

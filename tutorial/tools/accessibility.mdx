@@ -1,0 +1,51 @@
+# Accessibility
+
+Presenter.js describes each slide for people using screen readers, and updates the description as
+you advance. Text is included automatically, so what's left is to describe everything else.
+
+## Describing objects
+
+Set a `description` on an image, chart, or anything else that has information in it:
+
+```typescript
+const photo = Image({
+  imagePath: "/earth.jpg",
+  width: 2000,
+  description: "The Earth, seen from the Moon",
+});
+```
+
+Say what matters about it, rather than how it looks. Leave out decorations, like a line under a
+title.
+
+## Describing slides
+
+If a slide makes more sense as a whole than one object at a time, like a diagram, describe the slide:
+
+```typescript
+export const OrbitSlide = Slide({
+  title: "Orbits",
+  description:
+    "The Earth goes around the Sun, and the Moon goes around the Earth.",
+  objects: [sun, earth, moon],
+});
+```
+
+## Clicks and drags
+
+If an object has an [`onClick` or
+`onDrag`](/tutorial/interactivity/event-handling), provide a description to
+describe what the actions do.
+
+## Designing for everyone
+
+- Use large text. At 3840 pixels wide, usually a size of 100 or greater is
+  reasonable.
+- Choose colors with a lot of contrast between text and what's behind it. You
+  can use a [contrast checker](https://littleuseful.com/contrast) to verify that
+  your foreground color and background color are sufficiently distinct.
+
+## Learn more
+
+- [Common Object Properties](/docs/core/common-properties) in the reference covers how
+  descriptions work.

@@ -1,0 +1,42 @@
+import barChartCode from "!!raw-loader!@site/src/examples/beyond/BarChart.ts";
+import chartAnnotationsCode from "!!raw-loader!@site/src/examples/beyond/ChartAnnotations.ts";
+import chartSeriesCode from "!!raw-loader!@site/src/examples/beyond/ChartSeries.ts";
+import pieChartCode from "!!raw-loader!@site/src/examples/beyond/PieChart.ts";
+import Example from "@site/src/components/Example";
+import * as barChart from "@site/src/examples/beyond/BarChart";
+import * as chartAnnotations from "@site/src/examples/beyond/ChartAnnotations";
+import * as chartSeries from "@site/src/examples/beyond/ChartSeries";
+import * as pieChart from "@site/src/examples/beyond/PieChart";
+
+# Charts
+
+`Chart` draws data on a slide. Provide a chart with `data` to visualize the
+data, then animate the chart's `data` to update the chart.
+
+<Example module={barChart} code={barChartCode} />
+
+## Kinds of charts
+
+`kind` can be `"bar"`, `"line"`, `"area"`, `"scatter"`, `"pie"`, or `"donut"`.
+
+<Example module={pieChart} code={pieChartCode} />
+
+## Comparing data
+
+To show more than one set of data in a chart, use `series` instead of `data`,
+with names in `categories`.
+
+<Example module={chartSeries} code={chartSeriesCode} />
+
+## Annotating charts
+
+Use `annotations` to add a line at a value, with a label:
+
+<Example module={chartAnnotations} code={chartAnnotationsCode} />
+
+## Learn more
+
+- See [Chart](/docs/objects/chart) in the reference for every kind of chart
+  and option.
+- See [Audience Polls](/tutorial/interactivity/polls) for how to make a chart
+  based your audience's answers in real time.

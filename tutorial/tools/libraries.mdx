@@ -1,0 +1,56 @@
+# Libraries and Themes
+
+If you make more than one presentation, a library lets them share the same colors, objects, and
+slides.
+
+## Creating a library
+
+```bash
+npm create presenter my-library -- --lib --source
+```
+
+Whatever you export from its `src/index.ts` can be used in your presentations:
+
+```typescript title="my-library/src/index.ts"
+import { Color, FontWeight, Text } from "presenter";
+
+export const BLUE = Color("#2563eb");
+
+export const Title = (text: string) =>
+  Text(text, { fontSize: 200, fontWeight: FontWeight.BOLD });
+```
+
+`--source` means that your presentations use the library's TypeScript directly, so there's nothing to
+build.
+
+## Using a library
+
+Install the library from its directory, and then import from it by name:
+
+```bash
+cd my-presentation
+npm install ../my-library
+```
+
+```typescript
+import { BLUE, Title } from "my-library";
+```
+
+When you change the library, every presentation that uses it changes, too.
+
+## New presentations with a library
+
+To create a presentation that already uses your library, pass it as the `--theme`:
+
+```bash
+npm create presenter my-presentation -- --theme ./my-library
+```
+
+If your library has a `starter` directory, its files are copied into the new
+presentation. Use this to create a default set of slides and other material that
+gets included in every new presentation of yours.
+
+## Learn more
+
+- [create-presenter](/docs/tools/create-presenter#libraries) in the reference covers
+  libraries, workspaces, and starting a presentation from a library.

@@ -1,0 +1,38 @@
+import rowsAndStacksCode from "!!raw-loader!@site/src/examples/beyond/RowsAndStacks.ts";
+import Example from "@site/src/components/Example";
+import * as rowsAndStacks from "@site/src/examples/beyond/RowsAndStacks";
+
+# Row and Stack
+
+A `Row` lays out objects from left to right, and a `Stack` from top to bottom.
+
+```typescript
+Row(items: (SlideObject | null)[], props?): Grid
+Stack(items: (SlideObject | null)[], props?): Grid
+```
+
+<Example module={rowsAndStacks} code={rowsAndStacksCode} />
+
+## Properties
+
+Both return a [`Grid`](/docs/objects/grid) with one row or one column, and take its
+other properties, like `alignX`, `alignY`, `cellWidth`, `x`, `y`, and `anchor`.
+
+| Property | Type     | Default | Description         |
+| -------- | -------- | ------- | ------------------- |
+| `gap`    | `number` | `0`     | Space between items |
+
+To animate the space between items, animate the `gapX` of a row, or the `gapY` of a
+stack:
+
+```typescript
+Animate(row, { gapX: 400 });
+Animate(stack, { gapY: 200 });
+```
+
+By default, items are centered across from each other. Use `alignY` to line up a row's
+items by their tops or bottoms, or `alignX` to line up a stack's items on one side:
+
+```typescript
+Stack([title, subtitle], { gap: 40, alignX: Alignment.LEFT });
+```

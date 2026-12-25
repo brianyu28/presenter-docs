@@ -1,0 +1,74 @@
+# presenter.config.ts
+
+A `presenter.config.ts` file in your presentation's directory changes the defaults of
+the [`presenter export`](/docs/tools/cli#export) command:
+
+```ts title="presenter.config.ts"
+import type { ExportConfig } from "presenter/export";
+
+export default {
+  author: "Your Name",
+  outputDirectory: "~/Downloads",
+} satisfies ExportConfig;
+```
+
+Options in the command are used instead of these.
+
+| Property                    | Type                                               | Default               | Description                                                                                   |
+| --------------------------- | -------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------- |
+| `author`                    | `string`                                           |                       | Author to include in PDFs and notes                                                           |
+| `outputDirectory`           | `string`                                           | `"exports"`           | Where to save exports. It can start with `~`.                                                 |
+| `imageFormat`               | `"png" \| "jpeg" \| "webp" \| "svg"`               | `"png"`               | Format of images, frames, and the images in notes                                             |
+| `width`                     | `number`                                           | The presentation's    | Width of images, frames, and video, in pixels                                                 |
+| `framesPerSecond`           | `number`                                           | `30`                  | Frame rate of frames and video                                                                |
+| `animationHoldFrames`       | `number`                                           | `1`                   | Frames to stay on each build in frames and video. Unused when slides play at their own times. |
+| `notesSlideWidth`           | `number`                                           | `0.5`                 | Width of each slide's image in notes, as a proportion of the page                             |
+| `presentation`              | `Presentation \| Promise<Presentation>`            | `src/presentation.ts` | The presentation to export, if it isn't the `presentation` that this file exports             |
+| `objectRenderers`           | `Record<string, BrowserCanvasObjectRenderer<any>>` |                       | [Object renderers](#object-renderers) for drawing on a canvas                                 |
+| `powerPointObjectRenderers` | `Record<string, PowerPointObjectRenderer<any>>`    |                       | [Object renderers](#object-renderers) for PowerPoint                                          |
+
+## Fonts
+
+Exports use the fonts that are installed on your computer. To use a font from a file,
+load it here with skia-canvas's `FontLibrary`:
+
+```ts title="presenter.config.ts"
+import { FontLibrary } from "skia-canvas";
+
+FontLibrary.use("Inter", ["public/fonts/Inter.ttf"]);
+
+export default {};
+```
+
+See [Resources and Fonts](/docs/core/resources-and-fonts) for loading the same font in a
+browser.
+
+## Object renderers
+
+If your presentation passes
+[`objectRenderers`](/docs/core/browser-canvas-renderer#object-renderers) to its
+`BrowserCanvasRenderer`, add them here too so that exports can draw the same objects.
+Objects made with [`defineObject`](/docs/extensions/define-object) don't need this.
+
+```ts
+export default {
+  objectRenderers: { Glow: renderGlow },
+} satisfies ExportConfig;
+```
+
+In a PowerPoint file, those objects are added as images. To add something that can be
+edited in PowerPoint instead, write a renderer in `powerPointObjectRenderers`. It adds
+to a [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) slide:
+
+```ts
+export default {
+  powerPointObjectRenderers: {
+    Glow: ({ object, slide, pixelsPerInch }) => {
+      slide.addText(object.text, {
+        x: object.x / pixelsPerInch,
+        y: object.y / pixelsPerInch,
+      });
+    },
+  },
+} satisfies ExportConfig;
+```

@@ -13,14 +13,13 @@ const chart = Chart({
   width: 3360, // 2400 by default
   height: 1360, // 1200 by default
   color: theme.text,
-  drawn: 0, // Animate to 1 to draw it
   description: "Visitors peaked on Tuesday.",
 });
 
 animations: [
-  Animate(chart, { drawn: 1 }, ease()),
-  Animate(chart, { highlight: "Tue" }, ease(400)),
-  Animate(chart, { annotations: [{ y: 100, label: "Goal" }] }, ease(400)),
+  Draw(chart), // Before 0.18.0, set drawn: 0 and animate it to 1
+  Animate(chart, { highlight: "Tue" }, 400),
+  Animate(chart, { annotations: [{ y: 100, label: "Goal" }] }, 400),
 ];
 ```
 
@@ -51,8 +50,8 @@ const table = Table({
 });
 
 animations: [
-  Animate(table, { rowsShown: null }, ease()), // Reveals every row
-  Animate(table, { highlight: ["Mars", "Moons"] }, ease(400)), // Where a row and column meet
+  Animate(table, { rowsShown: null }), // Reveals every row
+  Animate(table, { highlight: ["Mars", "Moons"] }, 400), // Where a row and column meet
 ];
 ```
 

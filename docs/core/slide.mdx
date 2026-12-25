@@ -1,0 +1,99 @@
+# Slide
+
+A `Slide` has objects and animations that change them.
+
+```typescript
+import { Circle, FadeIn, Slide, Text } from "presenter";
+
+const title = Text("Mars", { x: 240, y: 200, fontSize: 200 });
+const mars = Circle({ x: 1920, y: 1200, radius: 500 });
+
+export const MarsSlide = Slide({
+  title: "Mars",
+  objects: [title, mars],
+  animations: [FadeIn(mars)],
+});
+```
+
+Objects are drawn in order, so later ones are in front of earlier ones.
+
+## Properties
+
+| Property             | Type                         | Default            | Description                                                                                                                                                                                                                |
+| -------------------- | ---------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `objects`            | `SlideObject[]`              | `[]`               | The [objects](/docs/objects) on the slide, from back to front.                                                                                                                                                             |
+| `animations`         | `SlideAnimation[]`           | `[]`               | The slide's [builds](#builds), in order.                                                                                                                                                                                   |
+| `title`              | `string`                     | `""`               | The slide's name, shown in the navigator. Not drawn on the slide.                                                                                                                                                          |
+| `notes`              | `string \| null`             | `null`             | Presenter notes for when the slide opens, shown in the navigator. Animations can have `notes` too.                                                                                                                         |
+| `shortcut`           | `string \| string[] \| null` | `null`             | One or more strings that jump to the slide: press G, type one, and press Enter.                                                                                                                                            |
+| `description`        | `string \| null`             | `null`             | A description of the slide for screen readers.                                                                                                                                                                             |
+| `transition`         | `SlideTransition \| null`    | The presentation's | How the slide before leads to this one, like a [`MatchTransition()`](/docs/animation/match-transition). It plays when advancing to the slide, but not when going back or jumping to it. `null` shows the slide right away. |
+| `autoPlayFirstBuild` | `boolean`                    | `false`            | Whether advancing to this slide also plays its first build, for a slide that starts out looking like the end of the one before.                                                                                            |
+| `duration`           | `number \| null`             | `null`             | How long the slide lasts in a [video](/docs/core/presentation#soundtrack), in milliseconds, including its transition. With `null`, it lasts as long as its transition and builds do.                                       |
+| `isStartKey`         | `boolean`                    | `false`            | Whether [exports](#key-builds) include how the slide looks before any builds.                                                                                                                                              |
+| `isEndKey`           | `boolean`                    | `true`             | Whether exports include how the slide looks after its last build.                                                                                                                                                          |
+| `isAllKey`           | `boolean`                    | `false`            | Whether exports include every build.                                                                                                                                                                                       |
+
+## Builds
+
+Each item of `animations` is a **build**, which plays when you advance. A build is one
+animation, or a list of animations that play together:
+
+```typescript
+Slide({
+  objects: [sun, earth, moon],
+  animations: [
+    FadeIn(earth), // The first build
+    [FadeIn(moon), Animate(sun, { opacity: 0.5 })], // The second, which has two animations
+  ],
+});
+```
+
+A list of animations within a single build can also contain nested lists, which
+is the same as writing all of the animations in the build in a single list. See
+[Timing and Stagger](/docs/animation/timing-and-stagger) for how to order
+animations within a build.
+
+When code refers to a build by its index, 0 is how the slide starts, before any builds,
+and 1 is after the first build.
+
+## Key builds
+
+Exports to PDF, PowerPoint, images, and notes have a page for each **key** build. By
+default, only the end of each slide is a key build, but you can change that on a per-slide basis:
+
+```typescript
+Slide({
+  isStartKey: true, // Include how the slide starts
+  isEndKey: false, // Leave out how it ends
+  objects: [chart],
+  animations: [
+    FadeIn(chart),
+    Animate(chart, { highlight: "Mars" }, { isKey: true }), // Include this build
+    FadeOut(chart),
+  ],
+});
+```
+
+## extendSlide
+
+```typescript
+extendSlide(slide: Slide, extension?: Partial<Slide> | null): Slide
+```
+
+Returns a slide with more added to it, for functions that make slides from a template.
+The extension's `objects` go in front of the slide's own, and its `animations` play
+after the slide's own. Anything else in it, like `title` and `notes`, replaces the
+slide's.
+
+```typescript
+import { extendSlide, Slide, Text } from "presenter";
+
+const TitledSlide = (title: string, props: Partial<Slide>) =>
+  extendSlide(
+    Slide({ title, objects: [Text(title, { x: 240, y: 200, fontSize: 200 })] }),
+    props,
+  );
+
+export const MarsSlide = TitledSlide("Mars", { objects: [mars] });
+```

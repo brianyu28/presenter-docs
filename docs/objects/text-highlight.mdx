@@ -1,0 +1,61 @@
+import highlightTextCode from "!!raw-loader!@site/src/examples/beyond/HighlightText.ts";
+import Example from "@site/src/components/Example";
+import * as highlightText from "@site/src/examples/beyond/HighlightText";
+
+# TextHighlight
+
+A `TextHighlight` is a box behind a phrase in some text, which follows the text as it
+moves and changes size.
+
+```typescript
+TextHighlight(props): TextHighlight
+```
+
+<Example module={highlightText} code={highlightTextCode} />
+
+Put the highlight before the text in the slide's `objects`, so that the
+highlight appears behind the text. Animating `match` moves it to another phrase.
+
+## Properties
+
+`TextHighlight` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property       | Type                 | Default               | Description                                                                                     |
+| -------------- | -------------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
+| `text`         | `Text`               | Required              | The [text](/docs/objects/text) that the phrase is in.                                           |
+| `match`        | `TextTarget \| null` | `null`                | The [phrase](#phrases) to highlight. With `null`, highlights all of the text.                   |
+| `color`        | `Color`              | `Color(255, 226, 89)` | The color of the box.                                                                           |
+| `cornerRadius` | `number`             | `0`                   | How round the box's corners are, in pixels.                                                     |
+| `paddingX`     | `number \| null`     | `null`                | Pixels between the phrase and the sides of the box. With `null`, it's a tenth of the font size. |
+| `paddingY`     | `number`             | `0`                   | Pixels between the phrase and the top and bottom of the box.                                    |
+
+## Phrases
+
+A `TextTarget` finds a phrase by what it says:
+
+| Target                              | What it finds                                             |
+| ----------------------------------- | --------------------------------------------------------- |
+| `"key"`                             | The one place that this appears, as a whole word or words |
+| `/golden \w+/`                      | The one match of a regular expression                     |
+| `{ text: "key", nth: 2 }`           | The second time that it appears, counting from 1          |
+| `{ text: "key", in: "golden key" }` | Where it appears within another phrase                    |
+
+If the phrase isn't there, or appears more than once without an `nth` or `in`, there's
+an error that says so.
+
+### findText
+
+```typescript
+findText(text: string, target: TextTarget, within?: TextRange): TextRange
+```
+
+Returns where a phrase is, as `{ start, end }` offsets. It throws an error if the phrase
+isn't there, or if it isn't clear which one is meant.
+
+### findTextMatches
+
+```typescript
+findTextMatches(text: string, pattern: string | RegExp, within?: TextRange): TextRange[]
+```
+
+Returns every place that a phrase appears.

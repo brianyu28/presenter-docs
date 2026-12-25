@@ -1,0 +1,132 @@
+import staggerCode from "!!raw-loader!@site/src/examples/code/Stagger.ts";
+import timingCode from "!!raw-loader!@site/src/examples/code/Timing.ts";
+import blockingCode from "!!raw-loader!@site/src/examples/reference/Blocking.ts";
+import staggerBackwardCode from "!!raw-loader!@site/src/examples/reference/StaggerBackward.ts";
+import Example from "@site/src/components/Example";
+import * as stagger from "@site/src/examples/code/Stagger";
+import * as timing from "@site/src/examples/code/Timing";
+import * as blocking from "@site/src/examples/reference/Blocking";
+import * as staggerBackward from "@site/src/examples/reference/StaggerBackward";
+
+# Timing and Stagger
+
+Animations in the same build all start together, unless you specify otherwise. There are a
+few ways to do that:
+
+| To                                         | Use                                                       |
+| ------------------------------------------ | --------------------------------------------------------- |
+| Start one animation later                  | [`delay`](#delay)                                         |
+| Start each object in a list after the last | [`stagger`](#stagger)                                     |
+| Play animations one after another          | [`Sequence`](/docs/animation/sequence-and-pause#sequence) |
+| Make everything after one animation wait   | [`block`](#waiting)                                       |
+| Add time between animations                | [`Pause`](/docs/animation/sequence-and-pause#pause)       |
+| Wait for you to advance                    | A separate [build](/docs/core/slide#builds)               |
+
+## Delay
+
+A `delay` is how many milliseconds an animation waits before it starts:
+
+<Example module={timing} code={timingCode} />
+
+## Stagger
+
+`stagger` works on a list of objects. It defines how many milliseconds there are between when
+each one starts:
+
+<Example module={stagger} code={staggerCode} />
+
+A negative `stagger` starts with the last object:
+
+<Example module={staggerBackward} code={staggerBackwardCode} />
+
+`delay` applies to the whole list, before the first object starts. With `block`, what
+comes next waits for all of them.
+
+## Waiting
+
+With `block`, every animation that's later in the same build waits for this one to end:
+
+<Example module={blocking} code={blockingCode} />
+
+A [`Sequence`](/docs/animation/sequence-and-pause) is usually simpler. Within one,
+`block` isn't needed.
+
+## Measuring time
+
+These functions work out when animations play, for tools that need to know.
+
+### getSlideAnimationDuration
+
+```typescript
+getSlideAnimationDuration(build: SlideAnimation): number
+```
+
+Returns how long a build takes to play, in milliseconds.
+
+### getAnimationTimings
+
+```typescript
+getAnimationTimings(build: SlideAnimation): AnimationTiming[]
+```
+
+Returns when each part of a build plays, including its pauses, in the order they're
+written. All of its times are in milliseconds since the build started:
+
+| Property     | Type     | Description                                          |
+| ------------ | -------- | ---------------------------------------------------- |
+| `animation`  | `T`      | The animation.                                       |
+| `startTime`  | `number` | When it starts, before its own `delay`.              |
+| `changeTime` | `number` | When its object starts to change, after its `delay`. |
+| `endTime`    | `number` | When it ends.                                        |
+
+### getAnimationParts
+
+```typescript
+getAnimationParts(build: SlideAnimation): UnitSlideAnimation[]
+```
+
+Returns a build's animations as one list, without any lists inside of it.
+
+### getPresentationTimeline
+
+```typescript
+getPresentationTimeline(presentation): PresentationTimeline
+```
+
+Returns `slides`, with a `slideIndex`, `start`, and `end` for each slide in a video of
+the presentation, and the video's whole `duration`.
+
+### getSlideStateAtTime
+
+```typescript
+getSlideStateAtTime(slide: Slide, time: number, transitionDuration: number): SlideBuildState
+```
+
+Returns which build a video of a slide is in at some time since the slide started, as a
+`buildIndex`, and how far into it as a `buildTime`. A `buildTime` of `null` is after the
+last build ends. During the transition to the slide, the `buildIndex` is 0.
+
+### getSlideTransitionDuration
+
+```typescript
+getSlideTransitionDuration(presentation, slideIndex: number): number
+```
+
+Returns how long the transition to a slide takes, which is 0 if it doesn't have one.
+
+### isTimedPresentation
+
+```typescript
+isTimedPresentation(presentation: Presentation): boolean
+```
+
+Returns whether a presentation has a `soundtrack`, or a slide with a `duration`.
+
+### getKeySlideBuildIndices
+
+```typescript
+getKeySlideBuildIndices(slide: Slide): number[]
+```
+
+Returns which of a slide's builds are [key builds](/docs/core/slide#key-builds), which
+are the ones that exports include. 0 is how the slide starts.

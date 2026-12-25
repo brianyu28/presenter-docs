@@ -1,0 +1,64 @@
+import clockCode from "!!raw-loader!@site/src/examples/beyond/Clock.ts";
+import Example from "@site/src/components/Example";
+import * as clock from "@site/src/examples/beyond/Clock";
+
+# Web Views
+
+A `WebView` puts part of a web page on a slide. You can use it for a website, a video, or
+anything else that runs in a browser.
+
+## Showing a website
+
+Set `url` to the page's address:
+
+```typescript
+const site = WebView({
+  url: "https://example.com",
+  x: 420,
+  y: 330,
+  width: 3000,
+  height: 1500,
+  scale: 2,
+});
+```
+
+`scale` controls how large content on the page appears. Note that not all websites
+allow being embedded in a web view.
+
+## Custom web content
+
+Create custom web content by setting `mount` to a function that populates the view with HTML.
+Optionally, return another function for cleanup when the slide disappears.
+
+<Example module={clock} code={clockCode} />
+
+## Playing video
+
+Put the video in your presentation's `public` directory, and then create a `<video>` element:
+
+```typescript
+const video = WebView({
+  x: 420,
+  y: 240,
+  width: 3000,
+  height: 1687,
+  mount: (root) => {
+    const element = document.createElement("video");
+    element.src = "/launch.mp4";
+    element.controls = true;
+    element.style.width = "100%";
+    root.append(element);
+  },
+});
+```
+
+## Exporting web views
+
+Web views only work in a browser. Optionally set the `poster` property to an
+image to show in its place in a PDF or some other kind of export.
+
+## Learn more
+
+- See [Web View](/docs/objects/web-view) in the reference for more
+  information about web views, sharing your screen on a slide, and other web
+  capabilities.

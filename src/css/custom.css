@@ -28,3 +28,29 @@
   --ifm-color-primary-lightest: #82ceeb;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Labels for groups of pages within a section of the sidebar */
+.sidebar-group > .menu__list-item-collapsible > .menu__link {
+  padding-bottom: 0;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.75rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sidebar-group > .menu__list-item-collapsible:hover {
+  background: none;
+}
+
+.sidebar-group > .menu__list {
+  margin-top: 0;
+  padding-left: 0;
+}
+
+/* In small windows, tables scroll sideways, so leave descriptions wide enough to read. */
+@media (max-width: 1300px) {
+  .markdown table td:last-child {
+    min-width: 16rem;
+  }
+}

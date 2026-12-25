@@ -1,0 +1,55 @@
+# Join Codes
+
+Your audience joins a live presentation by scanning a QR code, or by visiting its
+address.
+
+## The join screen
+
+Press Q while presenting to show a QR code over your slides, and again to hide it.
+Change how it looks with the `live` option's `joinScreen`:
+
+```typescript title="src/main.ts"
+live: { joinScreen: { title: "Ask a question!" } },
+```
+
+| Property          | Type     | Default           | Description                                                                                         |
+| ----------------- | -------- | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `title`           | `string` | `"Join audience"` | The heading.                                                                                        |
+| `backgroundColor` | `Color`  | White             | The color behind everything.                                                                        |
+| `titleColor`      | `Color`  | Nearly black      | The color of the heading.                                                                           |
+| `urlColor`        | `Color`  | Dark gray         | The color of the address.                                                                           |
+| `fontFamily`      | `string` | The system's      | The font, like in CSS.                                                                              |
+| `slide`           | `Slide`  | None              | One of the presentation's own slides to show instead. Pressing Q again goes back to where you were. |
+
+## LiveQRCode
+
+```typescript
+LiveQRCode(props?): QRCode
+```
+
+A code for joining, to put on a slide. It takes the
+[properties of a `QRCode`](/docs/objects/qr-code#properties), other than `text`:
+
+```typescript
+import { Anchor, Slide, Text } from "presenter";
+import { liveAudienceUrl, LiveQRCode, liveViewerCount } from "presenter/live";
+
+const JoinSlide = Slide({
+  objects: [
+    LiveQRCode({ x: 1920, y: 900, size: 1200, anchor: Anchor.CENTER }),
+    Text(liveAudienceUrl, { x: 1920, y: 1700, anchor: Anchor.CENTER }),
+    Text(liveViewerCount, { x: 200, y: 200, format: { suffix: " here" } }),
+  ],
+});
+```
+
+It's empty until the presentation connects to its relay.
+
+## liveAudienceUrl
+
+A [live value](/docs/interactivity/live-value) with the address that your audience
+visits. It's `""` when the presentation isn't live.
+
+## liveViewerCount
+
+A live value with how many people have joined.

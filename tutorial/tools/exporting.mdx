@@ -1,0 +1,57 @@
+# Exporting
+
+You can save your presentation as a file to send to someone, or to have your
+presentation in a different format.
+
+## Saving as a PDF
+
+Exporting requires the `skia-canvas` package:
+
+```bash
+npm install skia-canvas
+```
+
+Then, run this command from your presentation's directory:
+
+```bash
+npx presenter export pdf
+```
+
+The PDF is saved in the `exports` directory.
+
+## Other formats
+
+| Command                           | Save format                         |
+| --------------------------------- | ----------------------------------- |
+| `npx presenter export pdf`        | PDF                                 |
+| `npx presenter export powerpoint` | PowerPoint file                     |
+| `npx presenter export images`     | Images of each slide                |
+| `npx presenter export video`      | [Video](/tutorial/tools/videos)     |
+| `npx presenter export notes`      | Notes, with a picture of each slide |
+
+PowerPoint exports require `npm install pptxgenjs`, and videos require [ffmpeg](https://ffmpeg.org).
+
+## Choosing builds to include
+
+Exported PDFs won't include animations, so by default they show the final state
+of each slide. If you want to include slide changes along the way as part of the
+PDF or image export, add `isKey` to an animation to include the result of that
+animation's build in the export:
+
+```typescript
+export const slide = Slide({
+  objects: [question, answer],
+  animations: [
+    FadeIn(question, { isKey: true }),
+    [FadeOut(question), FadeIn(answer)],
+  ],
+});
+```
+
+To include every build in the slide, set `isAllKey: true` on the slide.
+
+## Learn more
+
+- [presenter](/docs/tools/cli#export) in the reference covers export
+  options, and [Export Renderers](/docs/tools/export-renderers) covers exporting
+  from a custom script.

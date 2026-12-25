@@ -1,0 +1,67 @@
+import planetSlidesCode from "!!raw-loader!@site/src/examples/code/PlanetSlides.ts";
+import Example from "@site/src/components/Example";
+import * as planetSlides from "@site/src/examples/code/PlanetSlides";
+
+# Slides
+
+When you write slides in code, you choose exactly what's on each one, where it
+goes, and how it moves. If you haven't made a code presentation yet, start with
+[Your First Code Presentation](/tutorial/start#your-first-code-presentation).
+
+## Creating a slide
+
+Create a slide with `Slide`, and give it a list of `objects` to show. You can
+define slides anywhere, but it's often helpful for organization to keep each
+slide in a file of its own:
+
+```typescript title="src/slides/MarsSlide.ts"
+import { Circle, Color, Slide, Text } from "presenter";
+
+export const MarsSlide = Slide({
+  title: "Mars",
+  objects: [
+    Circle({ x: 1920, y: 900, radius: 270, fillColor: Color("#dc2626") }),
+    Text("Mars", { x: 1700, y: 1500, fontSize: 200 }),
+  ],
+});
+```
+
+The `title` is optional and isn't shown on the slide, but it's helpful for
+finding a slide in the navigator while presenting.
+
+## Adding a slide to a presentation
+
+Import the slide in `src/presentation.ts`, and add it to `slides`:
+
+```typescript title="src/presentation.ts"
+import { Presentation } from "presenter";
+import { EarthSlide } from "./slides/EarthSlide";
+import { MarsSlide } from "./slides/MarsSlide";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  slides: [EarthSlide, MarsSlide],
+});
+```
+
+Slides are shown in the order that they're listed. To rearrange a presentation,
+reorder the list.
+
+## Slides as objects
+
+Each slide is just a JavaScript object in code. As a result, you can use
+programming constructs like functions and loops to generate the slides that you
+want:
+
+<Example module={planetSlides} code={planetSlidesCode} />
+
+## Adding Markdown slides
+
+Slides written in code can go next to slides written in Markdown, so you can
+write simple slides quickly in Markdown and save code for more complex needs.
+See [Combining Markdown with
+code](/tutorial/markdown/slides#combining-markdown-with-code).
+
+## Next steps
+
+Continue to [Objects](/tutorial/code/objects) to learn what you can put on a slide.

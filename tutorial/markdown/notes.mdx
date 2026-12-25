@@ -1,0 +1,52 @@
+# Presenter Notes
+
+Presenter notes is text that shows up only to the presenter. Add a Markdown
+comment on a slide to include it in presenter notes:
+
+```markdown
+# Mars
+
+- The fourth planet from the Sun
+
+<!-- Ask who has seen Mars in the night sky. -->
+```
+
+## Reading notes
+
+While you're presenting (`npm run serve`), press the backtick key (`` ` ``) to
+open the **navigator**. The navigator includes your presenter notes plus a
+preview of the current and next slides.
+
+[Presenting](/tutorial/code/presenting) covers everything that the navigator can
+do.
+
+## Notes for each build
+
+A comment after a `<!-- pause -->` becomes a presenter note associated with that
+particular build. The note won't appear in the navigator until the build is
+visible to the audience.
+
+```markdown
+# Mars
+
+- The fourth planet from the Sun
+
+<!-- Ask who has seen Mars in the night sky. -->
+
+<!-- pause -->
+
+- Home to the tallest volcano in the solar system
+
+<!-- Olympus Mons is more than twice as tall as Mount Everest. -->
+```
+
+## Printing notes
+
+To save your notes alongside a picture of each slide, run:
+
+```bash
+npx presenter export notes
+```
+
+See [Exporting](/tutorial/tools/exporting) for more details on exports,
+including required packages.

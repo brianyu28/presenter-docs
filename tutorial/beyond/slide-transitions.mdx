@@ -1,0 +1,35 @@
+import matchPlanetsCode from "!!raw-loader!@site/src/examples/beyond/MatchPlanets.ts";
+import Example from "@site/src/components/Example";
+import * as matchPlanets from "@site/src/examples/beyond/MatchPlanets";
+
+# Slide Transitions
+
+Normally, a new slide appears right away. With a `MatchTransition`, the objects that two slides
+share move from one to the other, and the rest fade in or out:
+
+<Example module={matchPlanets} code={matchPlanetsCode} />
+
+- Set `transition` on the slide that you're going to.
+- Give an object the same `key` on both slides to match them. Use each `key` only once on a
+  slide.
+
+Objects that are exactly the same on both slides stay where they are, even without a `key`.
+
+## Default transitions
+
+Set `transition` on the presentation to use it between all of your slides:
+
+```typescript title="src/presentation.ts"
+export const presentation = Presentation({
+  title: "The Solar System",
+  transition: MatchTransition(),
+  slides: [SolarSystemSlide, EarthSlide],
+});
+```
+
+To turn it off for one slide, set that slide's `transition` to `null`.
+
+## Learn more
+
+- [MatchTransition](/docs/animation/match-transition) in the reference covers timing
+  and how objects are matched.

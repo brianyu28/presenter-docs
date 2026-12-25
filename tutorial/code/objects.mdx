@@ -1,0 +1,70 @@
+import anchorsCode from "!!raw-loader!@site/src/examples/code/Anchors.ts";
+import firstObjectsCode from "!!raw-loader!@site/src/examples/code/FirstObjects.ts";
+import layersCode from "!!raw-loader!@site/src/examples/code/Layers.ts";
+import objectLoopCode from "!!raw-loader!@site/src/examples/code/ObjectLoop.ts";
+import Example from "@site/src/components/Example";
+import * as anchors from "@site/src/examples/code/Anchors";
+import * as firstObjects from "@site/src/examples/code/FirstObjects";
+import * as layers from "@site/src/examples/code/Layers";
+import * as objectLoop from "@site/src/examples/code/ObjectLoop";
+
+# Objects
+
+Everything on a slide is a Presenter.js **object**: text, shapes, images,
+charts, and more.
+
+## Creating objects
+
+To create an object, call a function like `Circle` or `Text` with its
+**properties**, and then add it to the slide's `objects`:
+
+<Example module={firstObjects} code={firstObjectsCode} />
+
+Different objects have different properties. A circle has a `radius`, for example,
+and text has a `fontSize`.
+
+## Position
+
+By default, a slide is 3840 pixels wide and 2160 pixels tall. An object's `x` is
+how far it is from the left of the slide, and its `y` is how far it is from the
+top. The center of the slide is at an `x` of 1920 and a `y` of 1080.
+
+:::tip
+
+Presentations made with `npm create presenter` have a `position` function in
+`src/size.ts`. `position(0.5, 0.5)` is the center of the slide, so you can write
+`...position(0.5, 0.5)` instead of `x: 1920, y: 1080`.
+
+:::
+
+## Anchor
+
+An object's `anchor` is the part of it that goes at its `x` and `y`.
+Most objects use `Anchor.TOP_LEFT` by default unless you set an `anchor`.
+
+<Example module={anchors} code={anchorsCode} />
+
+## Color
+
+Define a color with a hex code, like `Color("#2563eb")`, or from amounts of red,
+green, and blue between 0 and 255, like `Color(37, 99, 235)`. There are also
+some built-in named colors like `Color.WHITE` and `Color.BLACK`.
+
+## Layers
+
+Later objects in the list are drawn on top of earlier ones. `opacity` makes an object
+partly see-through, from `0` for invisible to `1` for solid:
+
+<Example module={layers} code={layersCode} />
+
+## Creating many objects
+
+Use a loop to create several objects at once:
+
+<Example module={objectLoop} code={objectLoopCode} />
+
+## Learn more
+
+- [Common Object Properties](/docs/core/common-properties) and [Position and
+  Anchor](/docs/core/position-and-anchor) in the reference cover objects and
+  their properties.

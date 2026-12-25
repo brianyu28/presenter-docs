@@ -1,0 +1,115 @@
+import allPresetsCode from "!!raw-loader!@site/src/examples/reference/AllPresets.ts";
+import Example from "@site/src/components/Example";
+import * as allPresets from "@site/src/examples/reference/AllPresets";
+
+# Presets
+
+These are shorter ways to write common animations. Each one takes an object, or a list
+of objects.
+
+<Example module={allPresets} code={allPresetsCode} />
+
+| Preset                             | What it does                         | The same as                       | Duration |
+| ---------------------------------- | ------------------------------------ | --------------------------------- | -------- |
+| [`FadeIn(object)`](#fadein)        | Makes an object appear gradually     | `Animate(object, { opacity: 1 })` | 500 ms   |
+| [`FadeOut(object)`](#fadeout)      | Makes an object disappear gradually  | `Animate(object, { opacity: 0 })` | 500 ms   |
+| [`Draw(object)`](#draw)            | Draws a line, outline, or chart      | `Animate(object, { drawn: 1 })`   | 1000 ms  |
+| [`Show(object)`](#show-and-hide)   | Makes an object appear right away    | `Update(object, { opacity: 1 })`  | None     |
+| [`Hide(object)`](#show-and-hide)   | Makes an object disappear right away | `Update(object, { opacity: 0 })`  | None     |
+| [`Update(object, props)`](#update) | Changes any properties right away    | —                                 | None     |
+
+[`Text.writeOn`](/docs/objects/text#typing) and
+[`Text.retype`](/docs/objects/text#textretype) type text.
+
+## Starting out hidden
+
+If the first animation to change how visible an object is happens to be a `FadeIn` or a
+`Show`, the object starts out hidden. There's no need to set its `opacity` to 0. In the
+same way, an object whose first change of `drawn` is a `Draw` starts out not drawn.
+
+`Animate` and `Update` don't do that, so set an `opacity` of 0 to use them:
+
+```typescript
+const answer = Text("Jupiter", { opacity: 0 });
+
+Slide({ objects: [answer], animations: [Animate(answer, { opacity: 1 })] });
+```
+
+An object that has an `opacity` other than 1, or a `drawn` other than 1, starts out the
+way that it's written.
+
+## FadeIn
+
+```typescript
+FadeIn(object | objects[], options?): Animate | Animate[]
+```
+
+Animates `opacity` to 1. It takes
+[`Animate`'s options](/docs/animation/animate#options), and its `duration` is 500.
+
+## FadeOut
+
+```typescript
+FadeOut(object | objects[], options?): Animate | Animate[]
+```
+
+Animates `opacity` to 0. It takes
+[`Animate`'s options](/docs/animation/animate#options), and its `duration` is 500.
+
+## Draw
+
+```typescript
+Draw(object | objects[], options?): Animate | Animate[]
+```
+
+Animates `drawn` to 1, for the objects that have it: [`Line`](/docs/objects/line),
+[`Arrow`](/docs/objects/arrow), [`Rectangle`](/docs/objects/rectangle),
+[`Circle`](/docs/objects/circle), [`Polygon`](/docs/objects/polygon),
+[`Path`](/docs/objects/path), and [`Chart`](/docs/objects/chart). It takes
+[`Animate`'s options](/docs/animation/animate#options), and its `duration` is 1000.
+
+For shapes, only the outline is drawn, so give the shape a `strokeWidth`. Its fill is
+there from the start.
+
+## Show and Hide
+
+```typescript
+Show(object | objects[], options?): Update | Update[]
+Hide(object | objects[], options?): Update | Update[]
+```
+
+Change `opacity` to 1 or 0 right away. They take [`Update`'s options](#update).
+
+## Update
+
+```typescript
+Update(object | objects[], props, options?): Update | Update[]
+```
+
+Changes properties, or a [`Variable`](/docs/interactivity/variable)'s `value`, right
+away.
+
+| Option     | Type                         | Default | Description                                                                                                 |
+| ---------- | ---------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| `delay`    | `number`                     | `0`     | Milliseconds to wait before the change.                                                                     |
+| `isKey`    | `boolean`                    | `false` | Whether exports include the slide as it is after this build. See [Key builds](/docs/core/slide#key-builds). |
+| `notes`    | `string \| null`             | `null`  | What to say during this build, which the navigator shows.                                                   |
+| `shortcut` | `string \| string[] \| null` | `null`  | One or more words that jump to this build.                                                                  |
+
+A list of objects can have a `stagger` too, which is how many milliseconds there are
+between each one's change.
+
+## Your own presets
+
+A preset is only a function that returns an animation, or a list of them:
+
+```typescript
+/** Makes an object grow, and then return to its size */
+const Pulse = (group: Group) =>
+  Sequence([
+    Animate(group, { scale: 1.2 }, 200),
+    Animate(group, { scale: 1 }, 200),
+  ]);
+
+Slide({ objects: [planet], animations: [Pulse(planet)] });
+```

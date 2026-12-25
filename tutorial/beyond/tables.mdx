@@ -1,0 +1,20 @@
+import tableBasicsCode from "!!raw-loader!@site/src/examples/beyond/TableBasics.ts";
+import Example from "@site/src/components/Example";
+import * as tableBasics from "@site/src/examples/beyond/TableBasics";
+
+# Tables
+
+Use a `Table` to show a table of data. Specify `columns` and a list of `rows`
+with a value for each one:
+
+<Example module={tableBasics} code={tableBasicsCode} />
+
+- Animate `rowsShown` to specify how many rows are visible. Set the value to
+  `null` to show all rows.
+- `highlight` colors a particular part of the table. Specify a highlight region
+  with the name of a row or a column, or a combination of both.
+
+## Learn more
+
+- See [Table](/docs/objects/table) in the reference for additional options
+  for a table's content and style.

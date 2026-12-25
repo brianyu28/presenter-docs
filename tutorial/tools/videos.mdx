@@ -1,0 +1,56 @@
+# Narrated Videos
+
+You can turn a presentation into a video, with narration or music that your slides are timed to.
+
+## Adding a soundtrack
+
+Put an audio file in your presentation's `public` directory, and set it as the `soundtrack`:
+
+```typescript title="src/presentation.ts"
+import { Presentation, Soundtrack } from "presenter";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  slides: [SunSlide, PlanetsSlide],
+  soundtrack: Soundtrack({ src: "/narration.m4a" }),
+});
+```
+
+## Timing your slides
+
+Set each slide's `duration` to how long it should be shown in the video, in
+milliseconds. Then, use a `delay` to make each animation start when the
+narration gets to it:
+
+```typescript
+export const PlanetsSlide = Slide({
+  duration: 12000,
+  objects: [mercury, venus, earth],
+  animations: [
+    [
+      FadeIn(mercury, { delay: 1500 }),
+      FadeIn(venus, { delay: 4000 }),
+      FadeIn(earth, { delay: 8000 }),
+    ],
+  ],
+});
+```
+
+The [visual editor](/tutorial/tools/editor#adding-audio) shows your audio under
+each slide, which it easier to line up animations to points in the soundtrack.
+
+## Saving the video
+
+Install [ffmpeg](https://ffmpeg.org) and `skia-canvas`, then run:
+
+```bash
+npx presenter export video
+```
+
+The video is saved as an MP4 in the `exports` directory.
+
+## Learn more
+
+- [Frames and video](/docs/tools/cli#frames-and-video) in the reference
+  covers export options, and [Presentation](/docs/core/presentation) covers
+  soundtracks.

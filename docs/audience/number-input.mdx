@@ -1,0 +1,63 @@
+import numberHistogramCode from "!!raw-loader!@site/src/examples/reference/NumberHistogram.ts";
+import Example from "@site/src/components/Example";
+import * as numberHistogram from "@site/src/examples/reference/NumberHistogram";
+
+# NumberInput
+
+A `NumberInput` lets your audience type a number, like a guess.
+
+```typescript
+NumberInput(id: string, options?): NumberInput
+```
+
+<Example module={numberHistogram} code={numberHistogramCode} />
+
+## Options
+
+`NumberInput` supports these options in addition to the [common options](/docs/audience/live-options#common-options):
+
+| Option        | Type       | Default    | Description                                                                      |
+| ------------- | ---------- | ---------- | -------------------------------------------------------------------------------- |
+| `min`, `max`  | `number`   | No limit   | The least and the most that an answer can be.                                    |
+| `step`        | `number`   | Any number | What answers are rounded to a multiple of, like 1 for whole numbers.             |
+| `placeholder` | `string`   | None       | A hint in the empty box.                                                         |
+| `sample`      | `number[]` | `[]`       | The numbers in the [sample answers](/docs/audience/live-options#sample-answers). |
+
+## Results
+
+`NumberInput` has these results in addition to the [common results](/docs/audience/live-options#results):
+
+| Value            | Type                                                                                | Description                                                                   |
+| ---------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `values`         | `LiveValue<number[]>`                                                               | Every number, oldest first.                                                   |
+| `mean`, `median` | `LiveValue<number \| null>`                                                         | The average number, and the middle one. They're `null` until someone answers. |
+| `min`, `max`     | `LiveValue<number \| null>`                                                         | The least and the greatest number, or `null` until someone answers.           |
+| `stats`          | `LiveValue<NumberStats>`                                                            | The `count`, `mean`, `median`, `min`, and `max`, as one value.                |
+| `histogram`      | `(bins: number, range?: { min: number; max: number }) => LiveValue<HistogramBin[]>` | Counts the numbers in some ranges of the same size. See below.                |
+
+### histogram
+
+```typescript
+input.histogram(bins: number, range?: { min: number, max: number }): LiveValue<HistogramBin[]>
+```
+
+Each of the `bins` has a `start`, an `end`, and a `count`. They go from the input's
+`min` to its `max`, or fit the answers if it doesn't have them, unless there's a
+`range`.
+
+## getStats
+
+```typescript
+getStats(values: number[]): NumberStats
+```
+
+Returns the `count`, `mean`, `median`, `min`, and `max` of a list of numbers, like for
+only some of the answers:
+
+```typescript
+import { getStats } from "presenter/live";
+
+const highMean = guess.values.map(
+  (values) => getStats(values.filter((value) => value > 100)).mean,
+);
+```

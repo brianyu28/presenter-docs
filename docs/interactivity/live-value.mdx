@@ -1,0 +1,85 @@
+import twoVariablesCode from "!!raw-loader!@site/src/examples/interactivity/TwoVariables.ts";
+import Example from "@site/src/components/Example";
+import * as twoVariables from "@site/src/examples/interactivity/TwoVariables";
+
+# LiveValue
+
+A `LiveValue` is computed from something that can change, like a
+[`Variable`](/docs/interactivity/variable) or your
+[audience's answers](/docs/audience/live-options). Any property of any object can be
+one:
+
+<Example module={twoVariables} code={twoVariablesCode} />
+
+There are three ways to make one.
+
+## map
+
+```typescript
+value.map(transform: (value: T) => U): LiveValue<U>
+```
+
+Computes a value from one other. Variables, live values, and the results of an audience
+input all have it:
+
+```typescript
+const bar = Rectangle({ width: speed.map((speed) => speed * 20) });
+```
+
+## LiveValue.combine
+
+```typescript
+LiveValue.combine(values, transform: (...values) => U): LiveValue<U>
+```
+
+Computes a value from several others, which can include ones that never change:
+
+```typescript
+const share = LiveValue.combine(
+  [poll.count, liveViewerCount],
+  (answers, viewers) => (viewers === 0 ? 0 : answers / viewers),
+);
+```
+
+## LiveValue
+
+```typescript
+LiveValue(read: (data: LiveData) => T): LiveValue<T>
+```
+
+Computes a value with a function that can `get` any variables that it needs:
+
+```typescript
+const distance = LiveValue(() => speed.get() * time.get());
+```
+
+The function runs again when one of those variables changes, or when the audience's
+answers do. What it returns should only depend on those, and not on something like the
+time of day.
+
+## How they change
+
+When a live value changes, objects move to it smoothly, in the same way as an
+[animation](/docs/animation/animate#what-can-be-animated). While a slider or an object
+is dragged, they follow it right away.
+
+## isLiveValue
+
+```typescript
+isLiveValue(value: unknown): boolean
+```
+
+Returns whether something is a live value, which includes variables.
+
+## Types
+
+| Type           | What it is                                              |
+| -------------- | ------------------------------------------------------- |
+| `Live<T>`      | A `T`, or a live value that becomes one                 |
+| `LiveProps<T>` | An object's properties, any of which can be live values |
+
+They're useful for functions of your own that make objects:
+
+```typescript
+const Planet = (radius: Live<number>) => Circle({ radius });
+```

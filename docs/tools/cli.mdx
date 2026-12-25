@@ -1,0 +1,127 @@
+# presenter
+
+The `presenter` command comes with Presenter.js. Run it with `npx` from your
+presentation's directory.
+
+| Command                                                       | What it does                                   |
+| ------------------------------------------------------------- | ---------------------------------------------- |
+| [`npx presenter export <type>`](#export)                      | Exports the presentation                       |
+| [`npx presenter check`](#check)                               | Looks for mistakes                             |
+| [`npx presenter edit`](#edit)                                 | Opens the visual editor                        |
+| [`npx presenter relay`](/docs/audience/relay#presenter-relay) | Runs or manages a relay for live presentations |
+| `npx presenter --help`                                        | Lists commands and options                     |
+
+## Installing what it needs {/* #install */}
+
+`check` and `export` need [skia-canvas](https://skia-canvas.org) to draw slides:
+
+```bash
+npm install skia-canvas
+```
+
+| To export        | You also need                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| PowerPoint files | [PptxGenJS](https://gitbrent.github.io/PptxGenJS/): `npm install pptxgenjs`                                  |
+| Videos           | [ffmpeg](https://ffmpeg.org). If it isn't found, set the `FFMPEG_PATH` environment variable to its location. |
+| 3D scenes        | Chrome or a similar browser. If it isn't found, set `CHROME_PATH` to its location.                           |
+| Notes as a PDF   | [Typst](https://typst.app). Without it, you get a Typst file.                                                |
+
+## export {/* #export */}
+
+| Command                       | What it saves                                      |
+| ----------------------------- | -------------------------------------------------- |
+| `presenter export pdf`        | A PDF with a page for each key build               |
+| `presenter export powerpoint` | A PowerPoint file with a slide for each key build  |
+| `presenter export images`     | An image of each key build                         |
+| `presenter export notes`      | Presenter notes next to an image of each key build |
+| `presenter export frames`     | An image of every frame, including animations      |
+| `presenter export video`      | A video of every frame, with the soundtrack        |
+
+Exports are saved to an `exports` directory, unless you choose another place with
+`--output`. Notes are a directory with a PDF, its Typst file, and its images. If
+`--output` ends in `.pdf`, the PDF is saved there instead, next to that directory.
+
+Exporting all of a presentation's images or frames again replaces the earlier ones, and
+removes any that are left over from when it was longer.
+
+A key build is one that's worth exporting. By default, it's only the end of each slide.
+To choose others, see the [key builds](/docs/core/slide#key-builds) of a slide.
+
+| Option                  | For                         | What it does                                                 |
+| ----------------------- | --------------------------- | ------------------------------------------------------------ |
+| `-o`, `--output <path>` | Every export                | File or directory to save to                                 |
+| `--author <name>`       | `pdf`, `notes`              | Author to include                                            |
+| `--format <format>`     | `images`, `frames`, `notes` | `png` (the default), `jpeg`, `webp`, or `svg`                |
+| `--width <pixels>`      | `images`, `frames`, `video` | Width of the images or video, if it isn't the presentation's |
+
+```bash
+npx presenter export images --format jpeg --output slides
+```
+
+With an npm script, add an extra `--` before any options, as in
+`npm run export:images -- --format jpeg`. To change the defaults, use a
+[`presenter.config.ts` file](/docs/tools/export-config).
+
+In a PowerPoint file, you can edit text, images, and common shapes. Anything that
+PowerPoint can't show in the same way is added as an image.
+
+### Frames and video {/* #frames-and-video */}
+
+| Option            | What it does                                                         |
+| ----------------- | -------------------------------------------------------------------- |
+| `--fps <rate>`    | Frames per second, like `30` (the default), `29.97`, or `30000/1001` |
+| `--slides <list>` | Slides to include, like `3` or `2,5-7`                               |
+| `--from <time>`   | Time to start at, in seconds or minutes, like `83` or `1:23.5`       |
+| `--to <time>`     | Time to end at                                                       |
+| `--hold <frames>` | Frames to stay on each build. The default is `1`.                    |
+
+```bash
+npx presenter export video --width 1920 --from 1:30 --to 2:00
+```
+
+- If any slide has a [`duration`](/docs/core/slide), or the presentation has a
+  [soundtrack](/docs/core/presentation), slides play at their own times. Otherwise,
+  builds play one after another, and `--hold` sets how long to stay on each.
+- `--from` and `--to` only work in presentations with a `duration` or soundtrack.
+- With `--slides`, a video's slides need to be next to each other. Frames can be from
+  any slides, and keep the numbers they'd have in a full export, so that you can replace
+  some of an earlier one.
+- Videos are MP4 files, encoded as HEVC on a Mac and as H.264 elsewhere.
+- Press Ctrl-C to stop and keep the frames that are done. Press it again to quit right
+  away.
+
+## check {/* #check */}
+
+`presenter check` draws every build without showing it, and lists likely mistakes:
+
+- Text that doesn't fit in its box, or goes past the edge of the slide
+- Objects that are never visible, or that can't be drawn
+- Animations of objects that aren't on the slide
+- Images that can't be found, and fonts that aren't installed
+- Objects on one slide that share a `key`, and shortcuts that are used twice
+- Builds that take longer than their slide's `duration`
+- Web views without a `poster`, which are blank in exports
+- Problems in [Markdown](/docs/markdown/syntax)
+
+```
+Slide 2 (Mars)
+  Build 1: The text “Olympus Mons” goes 120 px past the right of the slide.
+
+1 problem on 12 slides
+```
+
+It has no options. If there are any problems, its exit code is 1, so you can use it to
+check a presentation automatically.
+
+3D scenes aren't checked, apart from where they are on the slide.
+
+## edit {/* #edit */}
+
+`presenter edit [directory]` opens the [visual editor](/tutorial/tools/editor) when it's
+installed in the project:
+
+```bash
+npm install --save-dev presenter-editor
+```
+
+To open the editor without installing it, run `npx presenter-editor` instead.

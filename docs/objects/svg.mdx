@@ -1,0 +1,35 @@
+import svgIconCode from "!!raw-loader!@site/src/examples/code/SvgIcon.ts";
+import Example from "@site/src/components/Example";
+import * as svgIcon from "@site/src/examples/code/SvgIcon";
+
+# SVG
+
+An `SVG` draws SVG markup, which stays sharp at any size.
+
+```typescript
+SVG(props?): SVG
+```
+
+<Example module={svgIcon} code={svgIconCode} />
+
+For an SVG in a file, use [`Image`](/docs/objects/image) with its path, or import its
+text with `?raw`:
+
+```typescript
+import rocket from "./rocket.svg?raw";
+
+SVG({ svg: rocket, width: 800, height: 800 });
+```
+
+## Properties
+
+`SVG` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property          | Type     | Default           | Description                                                                             |
+| ----------------- | -------- | ----------------- | --------------------------------------------------------------------------------------- |
+| `svg`             | `string` | `""`              | The SVG's markup, including its `<svg>` tag.                                            |
+| `x`, `y`          | `number` | `0`               | Where the SVG's `anchor` goes.                                                          |
+| `width`, `height` | `number` | `100`             | The size to draw the SVG at.                                                            |
+| `anchor`          | `Anchor` | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the SVG that sits at `x` and `y`. |
+
+To animate the parts of a drawing, make it from [shapes](/docs/objects/path) instead.

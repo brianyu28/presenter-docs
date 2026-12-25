@@ -1,0 +1,89 @@
+import guessCode from "!!raw-loader!@site/src/examples/interactivity/Guess.ts";
+import pollCode from "!!raw-loader!@site/src/examples/interactivity/Poll.ts";
+import Example from "@site/src/components/Example";
+import * as guess from "@site/src/examples/interactivity/Guess";
+import * as poll from "@site/src/examples/interactivity/Poll";
+
+# Audience Polls
+
+Your audience can participate in a presentation from their own devices by
+responding to polls. Your slides can use the results of the poll to update live.
+
+## Going live
+
+To connect your presentation to other devices, set `live` in `src/main.ts`:
+
+```typescript title="src/main.ts"
+const renderer = new BrowserCanvasRenderer({
+  presentation,
+  live: true,
+});
+```
+
+By default, while `npm run serve` is running in live mode, any other
+device on the same network as your computer can connect to your presentation. In
+cases where an audience might not be on the same network, see [Hosting a
+Relay](/tutorial/interactivity/relay).
+
+## Creating a poll
+
+Import `Choice` from `presenter/live` for a multiple-choice question.
+
+<Example module={poll} code={pollCode} />
+
+- The first argument, `"planet"`, is a unique name for the poll.
+- Adding the poll to the slide's `objects` lets the poll take place during the
+  slide, even though it doesn't immediately make anything visible on the slide.
+- `Open` lets the audience start answering, and `Close` stops the poll.
+- `poll.counts` represents how many people chose each option and is used to
+  drive the data in the chart.
+- `sample` is sample data that can be used when testing a presentation without
+  live participants.
+
+## Sample data
+
+Once your presentation is live, slides show real answers instead of the `sample`
+ones. To see the sample answers while you're developing a slide, enable the
+`sampleData` option temporarily:
+
+```typescript title="src/main.ts"
+live: { sampleData: true },
+```
+
+## Inviting your audience
+
+While you're presenting in live mode, press Q to show a QR code. Your audience
+can scan the QR code from their device to join.
+
+To create a custom QR code screen, create a slide that uses the `LiveQRCode`
+object:
+
+```typescript
+import { LiveQRCode } from "presenter/live";
+
+const code = LiveQRCode({ x: 1920, y: 1080, size: 1200 anchor: Anchor.CENTER });
+```
+
+## Other kinds of questions
+
+| Input         | Audience activity type                |
+| ------------- | ------------------------------------- |
+| `Choice`      | Pick an option                        |
+| `Scale`       | Pick a number on a scale, like 1 to 5 |
+| `NumberInput` | Type a number                         |
+| `TextInput`   | Type a short answer                   |
+
+## Managing answers
+
+In the [navigator](/tutorial/code/presenting#the-navigator), choose **Audience**
+to see each the live answers to each question. You can also use this page to
+open or close polls, or to clear answers.
+
+## Learn more
+
+- See [Choice](/docs/audience/choice) in the reference for more about polls.
+  You can also look at the reference for inputs that ask for a
+  [number](/docs/audience/number-input), [scale](/docs/audience/scale), or
+  [text](/docs/audience/text-input).
+- [Questions and Reactions](/tutorial/interactivity/questions-and-reactions)
+  shows how to let your audience ask the questions.

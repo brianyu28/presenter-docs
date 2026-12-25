@@ -1,0 +1,66 @@
+import morphPathCode from "!!raw-loader!@site/src/examples/beyond/MorphPath.ts";
+import cometCode from "!!raw-loader!@site/src/examples/code/Comet.ts";
+import Example from "@site/src/components/Example";
+import * as morphPath from "@site/src/examples/beyond/MorphPath";
+import * as comet from "@site/src/examples/code/Comet";
+
+# Path
+
+A `Path` draws any shape or curve, written in the format of an
+[SVG path](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths).
+
+```typescript
+Path(props?): Path
+```
+
+<Example module={comet} code={cometCode} />
+
+## Properties
+
+`Path` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property                        | Type             | Default             | Description                                                                                          |
+| ------------------------------- | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `path`                          | `string`         | `"M 0 0 L 100 100"` | The shape, in the format of an SVG path's `d`.                                                       |
+| `viewboxWidth`, `viewboxHeight` | `number`         | `width`, `height`   | The size of the area that `path` is written for, which is scaled to the path's `width` and `height`. |
+| `x`, `y`                        | `number`         | `0`                 | Where the path's `anchor` goes.                                                                      |
+| `width`, `height`               | `number`         | `100`               | The size to draw the path at.                                                                        |
+| `anchor`                        | `Anchor`         | `Anchor.TOP_LEFT`   | The [point](/docs/core/position-and-anchor#anchor) of the path's box that sits at `x` and `y`.       |
+| `fillColor`                     | `Color`          | `Color.TRANSPARENT` | The color inside.                                                                                    |
+| `strokeColor`                   | `Color`          | `Color.BLACK`       | The color of the line.                                                                               |
+| `strokeWidth`                   | `number`         | `4`                 | The width of the line, in the units that `path` is written in. `0` is no line.                       |
+| `isRounded`                     | `boolean`        | `false`             | Whether the ends of the line are rounded.                                                            |
+| `isRoundedLineJoin`             | `boolean`        | `false`             | Whether corners in the line are rounded.                                                             |
+| `dashLength`                    | `number`         | `0`                 | The length of each dash, including its rounded ends. `0` is a solid line.                            |
+| `dashGap`                       | `number \| null` | `null`              | Space between dashes. With `null`, it's the same as `dashLength`.                                    |
+| `drawn`                         | `number`         | `1`                 | How much of the line is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).              |
+
+`pathLength` is measured from `path` for you.
+
+## Using a viewbox
+
+A path has its own units. An icon might be written for an area of 24 by 24, for example,
+so set `viewboxWidth` and `viewboxHeight` to 24, and `width` and `height` to the size
+that you'd like it to be:
+
+```typescript
+const check = Path({
+  path: "M 4 12 L 10 18 L 20 6",
+  viewboxWidth: 24,
+  viewboxHeight: 24,
+  x: 400,
+  y: 400,
+  width: 600,
+  height: 600,
+  strokeWidth: 2, // 50 pixels, since the path is 25 times as large
+});
+```
+
+A path has a black line unless you set its `strokeWidth` to 0.
+
+## Animating a path
+
+Animating `path` switches to the new one right away. To change its shape smoothly, use
+[`getSmoothPathInterpolator`](/docs/animation/interpolators#getsmoothpathinterpolator):
+
+<Example module={morphPath} code={morphPathCode} />

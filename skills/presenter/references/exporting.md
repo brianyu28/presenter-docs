@@ -12,7 +12,7 @@ npx presenter export video         # MP4 with the soundtrack. Needs ffmpeg
 npx presenter export frames
 ```
 
-Files are saved to `exports/`, named after the presentation's `title`. `--output` changes that. With pnpm, allow `skia-canvas` to run its install script.
+Files are saved to `exports/`, named after the presentation's `title`. `--output` changes that. For notes, a path ending in `.pdf` saves the PDF there (0.18.2+). With pnpm, allow `skia-canvas` to run its install script.
 
 **Each slide is exported once, after its final build, unless others are marked with `isKey`.** See "Builds in exports" in [animation.md](animation.md). Then open the file and check its pages.
 

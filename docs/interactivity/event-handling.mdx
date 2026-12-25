@@ -1,0 +1,71 @@
+import buttonCode from "!!raw-loader!@site/src/examples/interactivity/Button.ts";
+import dragPlanetCode from "!!raw-loader!@site/src/examples/interactivity/DragPlanet.ts";
+import goToSlideCode from "!!raw-loader!@site/src/examples/reference/GoToSlide.ts";
+import Example from "@site/src/components/Example";
+import * as button from "@site/src/examples/interactivity/Button";
+import * as dragPlanet from "@site/src/examples/interactivity/DragPlanet";
+import * as goToSlide from "@site/src/examples/reference/GoToSlide";
+
+# Event Handling
+
+Any object can do something when it's clicked, with `onClick`, or dragged, with
+`onDrag`.
+
+<Example module={button} code={buttonCode} />
+
+<Example module={dragPlanet} code={dragPlanetCode} />
+
+Handlers don't change the object themselves. They change a
+[`Variable`](/docs/interactivity/variable) that the object uses, or go to another slide.
+
+## onClick
+
+```typescript
+onClick: (event: ObjectEvent) => void
+```
+
+Called when the object is clicked or tapped.
+
+## onDrag
+
+```typescript
+onDrag: (event: ObjectEvent) => void
+```
+
+Called each time the pointer moves while it's dragging the object. The object only
+follows the pointer if you change its position.
+
+An object can have both. Moving the pointer by a few pixels makes it a drag instead of a
+click.
+
+## ObjectEvent
+
+| Member               | Type                                                     | Description                                                                                                                       |
+| -------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `x`, `y`             | `number`                                                 | Where the pointer is, in the same coordinates as the object's own position. In a group, that's relative to the group.             |
+| `centerX`, `centerY` | `number`                                                 | Where the object's center should go while it's dragged, so that it doesn't jump to the pointer when it's picked up near its edge. |
+| `next`               | `() => void`                                             | Does what → does.                                                                                                                 |
+| `previous`           | `() => void`                                             | Does what ← does.                                                                                                                 |
+| `goTo`               | `(slide: string \| number, buildIndex?: number) => void` | Goes to a slide, by its title or its index, and to one of its builds if there's a second argument.                                |
+
+<Example module={goToSlide} code={goToSlideCode} />
+
+`goTo` needs a slide's exact `title`.
+
+## When they work
+
+- Objects respond while they're visible, even if they're partly transparent.
+- Clicks and drags are ignored while a build is playing.
+- In [exports](/docs/tools/cli#export), objects look like they do before anything is
+  clicked.
+
+## Keyboards and screen readers
+
+Each object with a handler is a button on the page. Tab selects it, Enter clicks it, and
+the arrow keys drag it, or farther with Shift. Escape goes back to the slide.
+
+A button is called by its object's
+[`description`](/docs/core/common-properties#descriptions), or its text, so describe
+shapes and images that can be clicked. If something else on the slide does the same
+thing, give one of them a `description` of `""`, which leaves it out for keyboards and
+screen readers.

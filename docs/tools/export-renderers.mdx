@@ -1,0 +1,164 @@
+# Export Renderers
+
+To export a presentation from a script of your own, use a renderer from
+`presenter/export`. For most exports, the [`presenter export`](/docs/tools/cli#export)
+command is easier.
+
+```ts
+import { PDFRenderer } from "presenter/export";
+import { presentation } from "./presentation";
+
+await new PDFRenderer({
+  presentation,
+  resourcePathPrefix: "public",
+}).save("dist/slides.pdf");
+```
+
+| Renderer                                        | What it saves                                          | Needs                      |
+| ----------------------------------------------- | ------------------------------------------------------ | -------------------------- |
+| [`PDFRenderer`](#pdfrenderer)                   | A PDF                                                  | `skia-canvas`              |
+| [`PowerPointRenderer`](#powerpointrenderer)     | A PowerPoint file                                      | `skia-canvas`, `pptxgenjs` |
+| [`ImageRenderer`](#imagerenderer)               | Images of key builds, or of every frame                | `skia-canvas`              |
+| [`NotesRenderer`](#notesrenderer)               | Images, and a [Typst](https://typst.app) file of notes | `skia-canvas`              |
+| [`BrowserImageRenderer`](#browserimagerenderer) | Images, made in a browser                              | A browser                  |
+
+The first four run in Node.js, where [3D scenes](/docs/3d/scene#exporting) are drawn as
+their fallback images. Each takes these properties:
+
+| Property             | Type                             | Default  | Description                                                                             |
+| -------------------- | -------------------------------- | -------- | --------------------------------------------------------------------------------------- |
+| `presentation`       | `Presentation`                   | Required | The presentation to export                                                              |
+| `resourcePathPrefix` | `string`                         | `""`     | Directory that image paths start from, which is usually `public`                        |
+| `objectRenderers`    | `Record<string, ObjectRenderer>` | `{}`     | [Object renderers](/docs/core/browser-canvas-renderer#object-renderers), by object type |
+
+## PDFRenderer
+
+`save(filename)` saves a PDF with a page for each
+[key build](/docs/core/slide#key-builds).
+
+| Property | Type             | Default | Description                                                     |
+| -------- | ---------------- | ------- | --------------------------------------------------------------- |
+| `author` | `string \| null` | `null`  | Author to include in the file. Its title is the presentation's. |
+
+## PowerPointRenderer
+
+`save(filename)` saves a PowerPoint file with a slide for each key build, including
+notes.
+
+| Property                | Type                                               | Default | Description                                                                        |
+| ----------------------- | -------------------------------------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `objectRenderers`       | `Record<string, PowerPointObjectRenderer<any>>`    | `{}`    | [PowerPoint renderers](/docs/tools/export-config#object-renderers), by object type |
+| `canvasObjectRenderers` | `Record<string, BrowserCanvasObjectRenderer<any>>` | `{}`    | Object renderers for drawing other objects as images                               |
+| `pixelsPerInch`         | `number`                                           | `384`   | How many of the presentation's pixels are an inch in PowerPoint                    |
+
+## ImageRenderer
+
+`save(directory, startImageIndex?)` saves an image of each key build, or of every frame.
+
+```ts
+import { ImageRenderer } from "presenter/export";
+
+await new ImageRenderer({
+  presentation,
+  imageFormat: "webp",
+  resolution: 0.5,
+  resourcePathPrefix: "public",
+}).save("dist/images");
+```
+
+| Property              | Type                                 | Default            | Description                                                               |
+| --------------------- | ------------------------------------ | ------------------ | ------------------------------------------------------------------------- |
+| `imageFormat`         | `"png" \| "jpeg" \| "webp" \| "svg"` | `"png"`            | Format of the images                                                      |
+| `resolution`          | `number`                             | `1`                | Size of the images, as a multiple of the presentation's                   |
+| `isAnimatedExport`    | `boolean`                            | `false`            | Whether to save every frame, rather than only key builds                  |
+| `framesPerSecond`     | `number`                             | `30`               | Frame rate, when saving every frame                                       |
+| `animationHoldFrames` | `number`                             | `1`                | Frames to stay on each build, when saving every frame                     |
+| `selection`           | `ImageExportSelection \| null`       | `null`             | [Part of the presentation](#selection) to export, or `null` for all of it |
+| `concurrency`         | `number`                             | `4`                | How many images to draw at once. More is faster, but uses more memory.    |
+| `getFilenameForImage` | `(imageIndex: number) => string`     | Numbers the images | Returns the name of an image's file, given its index                      |
+| `logFrequency`        | `number`                             | `0`                | Logs every so many images. `0` doesn't log any.                           |
+
+`startImageIndex` skips the images before it, to continue an export that stopped
+partway.
+
+Saving a whole presentation also removes images that are left over from when it was
+longer, unless you set `getFilenameForImage`.
+
+To use the images without saving them, call `renderEach` instead. It passes each one to
+a function, in order:
+
+```ts
+await renderer.renderEach(async (frame, image) => {
+  await upload(`${frame.slideIndex}-${frame.buildIndex}.png`, image);
+});
+```
+
+| Frame        | Type             | Description                                                       |
+| ------------ | ---------------- | ----------------------------------------------------------------- |
+| `imageIndex` | `number`         | The image's number, from 0                                        |
+| `slideIndex` | `number`         | The slide that it shows                                           |
+| `buildIndex` | `number`         | The build that it shows, where 0 is the start of the slide        |
+| `buildTime`  | `number \| null` | Milliseconds into the build, or `null` once it's done             |
+| `repeatOf`   | `number \| null` | Number of an earlier image that looks exactly the same, or `null` |
+
+### Exporting part of a presentation {/* #selection */}
+
+| Property       | Type               | Description                                                                       |
+| -------------- | ------------------ | --------------------------------------------------------------------------------- |
+| `slideIndices` | `number[] \| null` | Slides to include, counting from 0, or `null` for all of them                     |
+| `startTime`    | `number \| null`   | Milliseconds from the start of the video to begin at, or `null` for the beginning |
+| `endTime`      | `number \| null`   | Milliseconds from the start of the video to end at, or `null` for the end         |
+
+Times only work when saving every frame of a presentation with slide durations or a
+soundtrack.
+
+## NotesRenderer
+
+`save(directory)` saves an image of each key build, and a Typst file with the notes for
+each. Compile it with `typst compile notes.typ` to get a PDF.
+
+| Property              | Type             | Default       | Description                                              |
+| --------------------- | ---------------- | ------------- | -------------------------------------------------------- |
+| `author`              | `string \| null` | `null`        | Author to show at the top                                |
+| `description`         | `string \| null` | `null`        | Text to show at the top. `null` shows the date.          |
+| `slideWidth`          | `number`         | `0.5`         | Width of each slide's image, as a proportion of the page |
+| `imagesDirectoryName` | `string`         | `"images"`    | Name of the directory that images are saved in           |
+| `notesFilename`       | `string`         | `"notes.typ"` | Name of the Typst file                                   |
+
+It also takes `ImageRenderer`'s `imageFormat`, `resolution`, `concurrency`,
+`getFilenameForImage`, `logFrequency`, and `selection`.
+
+## BrowserImageRenderer
+
+`BrowserImageRenderer` makes images on a web page. It can draw everything that a browser
+can, including 3D scenes. Import it from `presenter/export/browser`:
+
+```ts
+import { BrowserImageRenderer } from "presenter/export/browser";
+
+await new BrowserImageRenderer({
+  presentation,
+  onRenderImage: ({ blob, filename }) => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+  },
+}).render();
+```
+
+`render(startImageIndex?)` passes each image to `onRenderImage`, with its `blob`,
+`filename`, and the same details as an [`ImageRenderer` frame](#imagerenderer).
+
+| Property        | Type                                                          | Default       | Description                                                                       |
+| --------------- | ------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------- |
+| `onRenderImage` | `(image: BrowserImageRendererImage) => void \| Promise<void>` | Does nothing  | What to do with each image. If it returns a promise, the next image waits for it. |
+| `imageFormat`   | `BrowserImageFormat`                                          | `"png"`       | Format of the images: `"png"`, `"jpeg"`, or `"webp"`                              |
+| `imageQuality`  | `number \| undefined`                                         | The browser's | Quality of JPEG and WebP images, from 0 to 1                                      |
+| `waitForFonts`  | `boolean`                                                     | `true`        | Whether to wait for the page's fonts to load first                                |
+| `resolution`    | `number`                                                      | `1`           | Size of the images, as a multiple of the presentation's                           |
+| `renderScale`   | `number`                                                      | `1`           | Scale to draw slides at before they're made into images                           |
+
+It also takes `ImageRenderer`'s `isAnimatedExport`, `framesPerSecond`,
+`animationHoldFrames`, `selection`, `getFilenameForImage`, `logFrequency`,
+`resourcePathPrefix`, and `objectRenderers`.

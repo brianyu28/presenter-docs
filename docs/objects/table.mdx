@@ -1,0 +1,96 @@
+import tableAnimationsCode from "!!raw-loader!@site/src/examples/reference/TableAnimations.ts";
+import Example from "@site/src/components/Example";
+import * as tableAnimations from "@site/src/examples/reference/TableAnimations";
+
+# Table
+
+A `Table` shows rows of text, numbers, and other objects.
+
+```typescript
+Table(props?): Table
+```
+
+<Example module={tableAnimations} code={tableAnimationsCode} />
+
+Every property can be animated. When `rows` change, each row moves to its new place,
+matched up by its first cell, and its numbers count to their new values.
+
+## Content
+
+| Property         | Type                                               | Default                    | Description                                                                                                                                                   |
+| ---------------- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `columns`        | `(string \| TableColumn)[] \| null`                | `null`                     | The titles of the columns, or [more about each one](#columns). `null` leaves out the header.                                                                  |
+| `rows`           | `(TableCell[] \| TableRow)[]`                      | `[]`                       | The rows, each a list of [cells](#cells), or an object with [cells and colors](#rows).                                                                        |
+| `rowsShown`      | `number \| null`                                   | `null`                     | How many rows to show, or `null` for all of them. The rest leave their space empty, and one that's partly shown, like the third when this is `2.5`, fades in. |
+| `columnsShown`   | `number \| null`                                   | `null`                     | How many columns to show, in the same way.                                                                                                                    |
+| `highlight`      | `string \| number \| (string \| number)[] \| null` | `null`                     | What to mark: text in a row's cells, a row's index, a column's title, or a list of them. A list with both rows and columns marks the cells where they meet.   |
+| `highlightColor` | `Color`                                            | `Color(37, 125, 224, 0.2)` | The color behind what's highlighted.                                                                                                                          |
+
+### Cells
+
+A cell can be text, a number, any [object](/docs/objects), or `null` to leave it empty.
+
+```typescript
+Table({
+  columns: ["", "Planet"],
+  rows: [
+    [Circle({ radius: 40, fillColor: Color("#2563eb") }), "Earth"],
+    [Circle({ radius: 30, fillColor: Color("#dc2626") }), "Mars"],
+  ],
+});
+```
+
+### Columns
+
+| Property    | Type                                          | Default                    | Description                                                                            |
+| ----------- | --------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `title`     | `string`                                      | Required                   | The column's title.                                                                    |
+| `width`     | `number`                                      | Fits its text              | The column's width, which its text wraps to fit.                                       |
+| `alignment` | `Alignment`                                   | Right for numbers, or left | Which side the column's text is on.                                                    |
+| `format`    | `NumberFormat \| ((value: number) => string)` |                            | How to write the column's numbers. See [Number Formats](/docs/objects/number-formats). |
+
+### Rows
+
+| Property          | Type          | Default               | Description                                            |
+| ----------------- | ------------- | --------------------- | ------------------------------------------------------ |
+| `cells`           | `TableCell[]` | Required              | The row's cells.                                       |
+| `key`             | `string`      | Its first cell's text | Matches the row up with itself when the table changes. |
+| `backgroundColor` | `Color`       |                       | The color behind the row.                              |
+| `color`           | `Color`       |                       | The color of the row's text.                           |
+
+## Style
+
+| Property          | Type             | Default           | Description                                                                                  |
+| ----------------- | ---------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| `x`, `y`          | `number`         | `0`               | Where the table's `anchor` goes.                                                             |
+| `width`           | `number \| null` | `null`            | The table's width, which its text wraps to fit. With `null`, it's as wide as it needs to be. |
+| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the table that sits at `x` and `y`.    |
+| `fontFamily`      | `string`         | `"sans-serif"`    | The font of the table's text.                                                                |
+| `fontSize`        | `number`         | `80`              | The size of the table's text.                                                                |
+| `color`           | `Color`          | `Color.BLACK`     | The color of text, which others are made from if they're `null`.                             |
+| `paddingX`        | `number \| null` | `null`            | Space on the left and right of each cell. With `null`, it's half of `fontSize`.              |
+| `paddingY`        | `number \| null` | `null`            | Space above and below each cell. With `null`, it's a third of `fontSize`.                    |
+| `backgroundColor` | `Color \| null`  | `null`            | The color behind the table.                                                                  |
+| `stripeColor`     | `Color \| null`  | `null`            | The color behind every second row.                                                           |
+| `cornerRadius`    | `number`         | `0`               | How round the table's corners are, in pixels.                                                |
+
+### Header
+
+| Property                | Type                   | Default           | Description                                                                                                                                   |
+| ----------------------- | ---------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `headerFontSize`        | `number \| null`       | `null`            | The size of the header's text. With `null`, it's the same as `fontSize`.                                                                      |
+| `headerFontWeight`      | `FontWeight \| number` | `FontWeight.BOLD` | How bold the header's text is.                                                                                                                |
+| `headerBackgroundColor` | `Color \| null`        | `null`            | The color behind the header.                                                                                                                  |
+| `headerColor`           | `Color \| null`        | `null`            | The color of the header's text. With `null`, it's `mutedColor`, or whichever of black and white is easier to read on the header's background. |
+| `mutedColor`            | `Color \| null`        | `null`            | The color of the header's text and the line under it.                                                                                         |
+
+### Lines
+
+| Property          | Type                | Default | Description                                                                                                                 |
+| ----------------- | ------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `showRowLines`    | `boolean`           | `true`  | Whether to draw lines between rows.                                                                                         |
+| `showColumnLines` | `boolean \| "body"` | `false` | Whether to draw lines between columns. `"body"` leaves them out of the header.                                              |
+| `gridColor`       | `Color \| null`     | `null`  | The color of those lines.                                                                                                   |
+| `lineWidth`       | `number \| null`    | `null`  | The width of those lines. With `null`, it depends on `fontSize`.                                                            |
+| `headerLineWidth` | `number \| null`    | `null`  | The width of the line under the header, if it doesn't have a background. With `null`, it's 1.5 times as wide as the others. |
+| `borderWidth`     | `number`            | `0`     | The width of a line around the table.                                                                                       |

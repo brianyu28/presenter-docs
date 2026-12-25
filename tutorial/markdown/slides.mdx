@@ -1,0 +1,93 @@
+import content from "!!raw-loader!@site/src/examples/markdown/content.md";
+import equation from "!!raw-loader!@site/src/examples/markdown/equation.md";
+import planets from "!!raw-loader!@site/src/examples/markdown/planets.md";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+
+# Slides
+
+With Markdown slides, you write slides as Markdown in a text file, and
+Presenter.js renders your slides for you. If you haven't made a Markdown
+presentation yet, start with [Your First Markdown
+Presentation](/tutorial/start#your-first-markdown-presentation).
+
+## Writing a slide
+
+The first `#` heading on a slide is its title. Everything below it is the slide's
+content:
+
+<MarkdownExample code={planets} />
+
+Text wraps automatically to fit the slide.
+
+## Adding more slides
+
+A line of `---` starts a new slide. Slides support Markdown features including
+lists, text formatting (**bold**, _italic_, `code`), and tables.
+
+<MarkdownExample code={content} />
+
+## Images
+
+To add an image to a slide, write a description in square brackets and include
+its path in parentheses.
+
+```markdown
+![The Sun and its planets](./images/solar-system.png)
+```
+
+The path is relative to the Markdown file. For an image in your presentation's
+`public` directory, start the path with a `/`.
+
+## Equations
+
+Write equations in LaTeX between `$$`:
+
+<MarkdownExample code={equation} />
+
+Equations need two additional packages for rendering:
+
+```bash
+npm install @mathjax/src @mathjax/mathjax-newcm-font
+```
+
+## Code
+
+To highlight code, install these packages:
+
+```bash
+npm install presenter-code shiki
+```
+
+Then, start each code block with the name of its language:
+
+````markdown
+```python
+print("Hello, world!")
+```
+````
+
+## Combining Markdown with code
+
+A Markdown file is imported into Presenter.js as a list of slides. Include other
+slides in a presentation's slides list to mix Markdown slides with slides that
+are [written in code](/tutorial/code/slides):
+
+```typescript title="src/presentation.ts"
+import { Presentation } from "presenter";
+import slides from "./slides.md";
+import { OrbitSlide } from "./slides/OrbitSlide";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  slides: [...slides, OrbitSlide],
+});
+```
+
+You can also split a long presentation into several Markdown files, and import
+each one.
+
+## Learn more
+
+See the reference for [Markdown Syntax](/docs/markdown/syntax) and [Slide
+Options](/docs/markdown/slide-options) for more information about writing
+Markdown slides.

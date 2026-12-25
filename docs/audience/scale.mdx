@@ -1,0 +1,35 @@
+import scaleRatingsCode from "!!raw-loader!@site/src/examples/reference/ScaleRatings.ts";
+import Example from "@site/src/components/Example";
+import * as scaleRatings from "@site/src/examples/reference/ScaleRatings";
+
+# Scale
+
+A `Scale` lets your audience pick a number on a slider, like from 1 to 5.
+
+```typescript
+Scale(id: string, options?): Scale
+```
+
+<Example module={scaleRatings} code={scaleRatingsCode} />
+
+## Options
+
+`Scale` supports these options in addition to the [common options](/docs/audience/live-options#common-options):
+
+| Option   | Type               | Default | Description                                                                      |
+| -------- | ------------------ | ------- | -------------------------------------------------------------------------------- |
+| `min`    | `number`           | `1`     | The number at the left end.                                                      |
+| `max`    | `number`           | `5`     | The number at the right end.                                                     |
+| `step`   | `number`           | `1`     | How far apart the numbers are.                                                   |
+| `labels` | `[string, string]` | None    | What the left and right ends mean, like `["Disagree", "Agree"]`.                 |
+| `sample` | `number[]`         | `[]`    | The numbers in the [sample answers](/docs/audience/live-options#sample-answers). |
+
+## Results
+
+A scale has all of the
+[results of a `NumberInput`](/docs/audience/number-input#results), like `mean` and
+`median`, along with one more:
+
+| Value          | Type                                            | Description                                                                         |
+| -------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `distribution` | `LiveValue<{ value: number; count: number }[]>` | How many people picked each number on the scale, including the ones that nobody did |

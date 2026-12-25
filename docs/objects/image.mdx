@@ -1,0 +1,35 @@
+import imageBasicsCode from "!!raw-loader!@site/src/examples/code/ImageBasics.ts";
+import Example from "@site/src/components/Example";
+import * as imageBasics from "@site/src/examples/code/ImageBasics";
+
+# Image
+
+An `Image` shows a picture from a file, like a PNG, a JPEG, or an SVG.
+
+```typescript
+Image(props?): Image
+```
+
+<Example module={imageBasics} code={imageBasicsCode} />
+
+## Properties
+
+`Image` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property          | Type             | Default           | Description                                                                                                             |
+| ----------------- | ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `imagePath`       | `string \| null` | `null`            | The image's path in the `public` directory, or its URL.                                                                 |
+| `imageId`         | `string \| null` | `null`            | The image's ID in the presentation's [`resources`](/docs/core/resources-and-fonts#image-ids), to use instead of a path. |
+| `x`, `y`          | `number`         | `0`               | Where the image's `anchor` goes.                                                                                        |
+| `width`, `height` | `number \| null` | `null`            | The size to draw the image at. See below.                                                                               |
+| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the image that sits at `x` and `y`.                               |
+| `cornerRadius`    | `number`         | `0`               | How round the image's corners are, in pixels.                                                                           |
+| `smooth`          | `boolean`        | `true`            | Whether to smooth the image when it's drawn larger than its file. Use `false` for pixel art.                            |
+
+## Size
+
+- With only a `width` or a `height`, the other follows from the image's proportions.
+- With neither, the image is as large as its file.
+- With both, it's stretched to fit.
+
+To crop an image, put it in a [`Mask`](/docs/objects/mask).

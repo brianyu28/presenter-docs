@@ -1,0 +1,29 @@
+# ScreenCapture
+
+A `ScreenCapture` shows a live video of a window or screen on your computer, to
+demonstrate something without leaving your slides.
+
+```typescript
+ScreenCapture(props?): WebView
+```
+
+```typescript
+const demo = ScreenCapture({ x: 400, y: 400, width: 3000, height: 1600 });
+
+Slide({ objects: [demo] });
+```
+
+When the slide opens, the browser asks which window or screen to share. Sharing stops
+when the slide goes away.
+
+## Properties
+
+It returns a [`WebView`](/docs/objects/web-view#properties), and takes the same
+properties except for `url` and `mount`. These two are different:
+
+| Property    | Type        | Default          | Description                                                            |
+| ----------- | ----------- | ---------------- | ---------------------------------------------------------------------- |
+| `scale`     | `number`    | `1`              | How much to enlarge the video from its own size                        |
+| `alignment` | `Alignment` | `Alignment.LEFT` | Which side of the box the video is enlarged from, if there's a `scale` |
+
+Set `poster` to an image to show in [exports](/docs/tools/cli#export).

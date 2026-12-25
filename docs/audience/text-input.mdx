@@ -1,0 +1,43 @@
+import featuredAnswerCode from "!!raw-loader!@site/src/examples/reference/FeaturedAnswer.ts";
+import Example from "@site/src/components/Example";
+import * as featuredAnswer from "@site/src/examples/reference/FeaturedAnswer";
+
+# TextInput
+
+A `TextInput` lets your audience type a short answer.
+
+```typescript
+TextInput(id: string, options?): TextInput
+```
+
+<Example module={featuredAnswer} code={featuredAnswerCode} />
+
+## Options
+
+`TextInput` supports these options in addition to the [common options](/docs/audience/live-options#common-options):
+
+| Option        | Type                       | Default | Description                                                                                                                                                |
+| ------------- | -------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maxLength`   | `number`                   | `200`   | The longest that an answer can be, in characters.                                                                                                          |
+| `placeholder` | `string`                   | None    | A hint in the empty box.                                                                                                                                   |
+| `moderated`   | `boolean`                  | `false` | Whether answers stay off your slides until you approve them.                                                                                               |
+| `maxFeatured` | `number`                   | `1`     | How many answers can be [featured](#featured-answers) at once.                                                                                             |
+| `sample`      | `(string \| SampleText)[]` | `[]`    | The [sample answers](/docs/audience/live-options#sample-answers), as text, or as objects with a `text`, and maybe a `name` and whether they're `featured`. |
+
+## Results
+
+`TextInput` has these results in addition to the [common results](/docs/audience/live-options#results).
+With `moderated`, they only include answers that you've approved. Otherwise, they include
+everything except for answers that you've hidden.
+
+| Value        | Type                                           | Description                                                                                                                  |
+| ------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `texts`      | `LiveValue<string[]>`                          | Every answer's text, oldest first.                                                                                           |
+| `featured`   | `LiveValue<LiveResponse<string>[]>`            | The answers that you've [featured](#featured-answers), in the order that you did.                                            |
+| `wordCounts` | `LiveValue<{ word: string; count: number }[]>` | The 50 most common words, starting with the most common. Each is counted once per answer, and words like “the” are left out. |
+
+### Featured answers
+
+As answers arrive, pick one to talk about by featuring it, in the navigator or on a
+remote. Your slide can show it with `featured`. Featuring another takes away the
+oldest one, once there are more than `maxFeatured`.

@@ -1,0 +1,67 @@
+# Keyboard Shortcuts
+
+These work whenever a presentation is open in a browser. Press ? to see them on top of
+your slides.
+
+## Moving through slides
+
+| Key                        | What it does                                        |
+| -------------------------- | --------------------------------------------------- |
+| →, Space, or Page Down     | Go to the next build                                |
+| ← or Page Up               | Go to the previous build                            |
+| Shift →                    | Go to the next slide, skipping builds               |
+| Shift ←                    | Go to the previous slide, skipping builds           |
+| G, a slide's number, Enter | Go to a slide, like G 12 Enter for slide 12         |
+| G, a shortcut, Enter       | Go to a [shortcut of your own](#your-own-shortcuts) |
+| Alt S                      | Go to the first slide                               |
+| Alt E                      | Go to the end of the last slide                     |
+| Alt C                      | Go to the start of the current slide                |
+| Alt B                      | Go back to where you were before you last jumped    |
+
+## Other keys
+
+| Key                        | What it does                                                                     |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| F                          | Turns full screen on or off                                                      |
+| `` ` `` (the backtick key) | Opens the navigator, with your notes and the next build                          |
+| R                          | Resets every [variable](/docs/interactivity/variable) that was changed by hand   |
+| Q                          | Shows or hides the [join code](/docs/audience/join-codes) of a live presentation |
+| Escape                     | Closes the join code or the list of shortcuts                                    |
+| ?                          | Shows or hides the list of shortcuts                                             |
+
+## Clickable objects
+
+Objects with [`onClick` or `onDrag`](/docs/interactivity/event-handling) and a `description`
+work with a keyboard too:
+
+| Key            | What it does                                                |
+| -------------- | ----------------------------------------------------------- |
+| Tab            | Moves to the next one                                       |
+| Enter or Space | Clicks it                                                   |
+| Arrow keys     | Drag it, if it has `onDrag`. Hold Shift to move it farther. |
+| Escape         | Leaves it, so that keys change slides again                 |
+
+## Touch
+
+| Gesture                           | What it does             |
+| --------------------------------- | ------------------------ |
+| Swipe left, or tap                | Go to the next build     |
+| Swipe right, or tap the left side | Go to the previous build |
+
+## Your own shortcuts
+
+Set `shortcut` on a [slide](/docs/core/slide) or an [animation](/docs/animation/animate)
+to jump to it by name:
+
+```ts
+export const MarsSlide = Slide({
+  title: "Mars",
+  shortcut: "mars",
+  objects: [mars],
+});
+```
+
+Press G, type `mars`, and press Enter. If a shortcut is a single character, like `"m"`,
+Alt M goes to it too. A list, like `["mars", "m"]`, gives it several.
+
+`s`, `c`, `e`, and `b` already have uses, so avoid them.

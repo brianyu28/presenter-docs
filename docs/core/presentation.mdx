@@ -1,0 +1,64 @@
+# Presentation
+
+A `Presentation` contains the slides to show and settings related to them.
+
+```typescript title="src/presentation.ts"
+import { Color, Presentation } from "presenter";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  backgroundColor: Color("#f8fafc"),
+  slides: [TitleSlide, EarthSlide, MarsSlide],
+});
+```
+
+To show a presentation in a browser, provide it to a
+[`BrowserCanvasRenderer`](/docs/core/browser-canvas-renderer).
+
+## Properties
+
+| Property          | Type                      | Default          | Description                                                                                                                                                                                       |
+| ----------------- | ------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slides`          | `Slide[]`                 | `[]`             | The [slides](/docs/core/slide), in order.                                                                                                                                                         |
+| `title`           | `string`                  | `"Presentation"` | The presentation's name. Exports use it for their filenames, and [live presentations](/docs/audience/live-options) for their address.                                                             |
+| `backgroundColor` | `Color`                   | `Color.WHITE`    | The color behind every slide.                                                                                                                                                                     |
+| `size`            | `Size`                    | `3840 × 2160`    | How large slides are, in pixels. They're scaled to fit the screen.                                                                                                                                |
+| `resources`       | `Resources`               | `{ images: {} }` | Images to refer to by ID. See [Resources and Fonts](/docs/core/resources-and-fonts).                                                                                                              |
+| `transition`      | `SlideTransition \| null` | `null`           | How each slide leads to the next, like a [`MatchTransition()`](/docs/animation/match-transition), for slides without a `transition` of their own. With `null`, the next slide appears right away. |
+| `soundtrack`      | `Soundtrack \| null`      | `null`           | Audio that plays alongside the presentation, which makes it a [video](#soundtrack).                                                                                                               |
+
+## Size
+
+```typescript
+Size({ width: 1920, height: 1080 });
+```
+
+| Property | Type     | Default | Description        |
+| -------- | -------- | ------- | ------------------ |
+| `width`  | `number` | `0`     | Width, in pixels.  |
+| `height` | `number` | `0`     | Height, in pixels. |
+
+Positions and sizes of objects don't change with the presentation's size, so choose one
+before you make slides. For positions that are a proportion of the slide, see
+[`getSizingFunctions`](/docs/core/position-and-anchor#getsizingfunctions).
+
+## Soundtrack
+
+```typescript
+Soundtrack({ src: "/narration.mp3", start: 0 });
+```
+
+| Property | Type     | Default  | Description                                                                     |
+| -------- | -------- | -------- | ------------------------------------------------------------------------------- |
+| `src`    | `string` | Required | The audio file's path or URL. Paths are in the `public` directory.              |
+| `start`  | `number` | `0`      | Where in the audio the first slide starts, in milliseconds. Must be at least 0. |
+
+A presentation with a soundtrack, or with a `duration` on any of its slides,
+plays in real time when it's [exported as a
+video](/docs/tools/cli#frames-and-video): each slide lasts as long as its
+`duration`, and its builds play one after another without waiting. To start the
+audio after the first slide does, add silence to the start of the soundtrack
+file.
+
+The soundtrack is only heard in videos and in the
+[editor](/tutorial/tools/editor), not while presenting normally.

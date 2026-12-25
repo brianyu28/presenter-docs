@@ -1,0 +1,65 @@
+import matchPlanetsCode from "!!raw-loader!@site/src/examples/beyond/MatchPlanets.ts";
+import matchGroupsCode from "!!raw-loader!@site/src/examples/reference/MatchGroups.ts";
+import Example from "@site/src/components/Example";
+import * as matchPlanets from "@site/src/examples/beyond/MatchPlanets";
+import * as matchGroups from "@site/src/examples/reference/MatchGroups";
+
+# MatchTransition
+
+A `MatchTransition` moves what two slides share from its place on one to its place on
+the next, and fades the rest.
+
+```typescript
+MatchTransition(options?): MatchTransition
+```
+
+<Example module={matchPlanets} code={matchPlanetsCode} />
+
+Set it as the `transition` of the second slide, or as the presentation's `transition` to
+use it for every slide:
+
+```typescript
+Presentation({
+  slides: [SolarSystemSlide, EarthSlide, MarsSlide],
+  transition: MatchTransition(),
+});
+```
+
+With that, a slide whose `transition` is `null` appears right away.
+
+It plays when you advance to a slide, but not when you go back or jump to one.
+
+## Options
+
+| Option     | Type             | Default        | Description                                                                            |
+| ---------- | ---------------- | -------------- | -------------------------------------------------------------------------------------- |
+| `duration` | `number`         | `1000`         | How long the transition takes, in milliseconds.                                        |
+| `easing`   | `EasingFunction` | `Easing.CUBIC` | How objects speed up and slow down as they move. See [Easing](/docs/animation/easing). |
+
+## What matches
+
+Each object on the new slide is matched to one on the old slide, if there's one that:
+
+1. has the same `key`, and is the same kind of object,
+2. is the same object, because both slides use the same variable, or
+3. looks exactly the same.
+
+So a background or a logo that's on every slide stays still, without a `key`. Use each
+`key` only once on a slide.
+
+Objects that match change from how the old slide ends to how the new one starts. Their
+numbers and colors change smoothly. If something else is different, like an image's
+path, one fades into the other as they move.
+
+Objects that don't match fade: ones that are only on the old slide fade out, and then
+ones that are only on the new slide fade in.
+
+## Groups
+
+Objects in a [`Group`](/docs/objects/group), a [`Mask`](/docs/objects/mask), or a 3D
+object match if the groups that they're in do. Their keys only need to be different
+within the group:
+
+<Example module={matchGroups} code={matchGroupsCode} />
+
+The items of a [`Grid`](/docs/objects/grid), a row, or a stack match in the same way.

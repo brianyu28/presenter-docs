@@ -1,0 +1,56 @@
+import questionListCode from "!!raw-loader!@site/src/examples/interactivity/QuestionList.ts";
+import Example from "@site/src/components/Example";
+import * as questionList from "@site/src/examples/interactivity/QuestionList";
+
+# Questions and Reactions
+
+In addition to [answering polls](/tutorial/interactivity/polls), presentation
+audience members can also ask questions of their own and react with emoji to the
+presentation.
+
+## Questions
+
+`Questions` lets the audience ask questions, and (optionally) vote on which
+questions they'd like to see answered:
+
+<Example module={questionList} code={questionListCode} />
+
+`top(3)` returns the three questions with the most votes that haven't been
+answered. As you answer each one, mark it as answered in the navigator, under
+**Audience**.
+
+To approve questions before anyone else sees them, set `moderated: true`.
+
+## Reactions
+
+`Reactions` gives the audience a choice of few emoji to tap, which can be
+configured to float up over your slides:
+
+```typescript title="src/live.ts"
+import { Reactions } from "presenter/live";
+
+export const reactions = Reactions("reactions", {
+  emoji: ["👏", "❤️", "🚀"],
+});
+```
+
+## Whole-presentation inputs
+
+Typically, inputs are only relevant for a particular slide. In cases where you
+want to allow questions and/or reactions for the full duration of the
+presentation, list them in the `live` option:
+
+```typescript title="src/main.ts"
+import { questions, reactions } from "./live";
+
+const renderer = new BrowserCanvasRenderer({
+  presentation,
+  live: { inputs: [questions, reactions] },
+});
+```
+
+## Learn more
+
+- [Questions](/docs/audience/questions) and
+  [Reactions](/docs/audience/reactions) in the reference cover asking
+  questions and accepting reactions.

@@ -1,0 +1,45 @@
+import meterCode from "!!raw-loader!@site/src/examples/beyond/Meter.ts";
+import orbitCode from "!!raw-loader!@site/src/examples/beyond/Orbit.ts";
+import underlineCode from "!!raw-loader!@site/src/examples/beyond/Underline.ts";
+import Example from "@site/src/components/Example";
+import * as meter from "@site/src/examples/beyond/Meter";
+import * as orbit from "@site/src/examples/beyond/Orbit";
+import * as underline from "@site/src/examples/beyond/Underline";
+
+# Computed Objects
+
+When you want an object that Presenter.js doesn't have, make your own with
+`defineObject`. You get to choose its properties, and then you write a function
+that draws it with other objects:
+
+<Example module={meter} code={meterCode} />
+
+- `type` is a name for your kind of object.
+- `defaults` are its properties, with default properties.
+- `draw` is a function that returns the objects to show.
+
+The `draw` function runs whenever a property changes.
+
+## Animating anything
+
+Computed objects are particularly useful when one value controls multiple parts
+of a complex object. For example, an orbit's `angle` decides where the planet
+is, so animating the angle moves it in a circle:
+
+<Example module={orbit} code={orbitCode} />
+
+The `draw` function also gets a second argument, which can optionally be used to
+get information about other slide-related data.
+
+## Tracking other objects
+
+Use `boundsOf` inside `draw` to find where another object is. `references` lists
+the properties that are objects elsewhere on the slide.
+
+<Example module={underline} code={underlineCode} />
+
+## Learn more
+
+- [defineObject](/docs/extensions/define-object) and [Drawing
+  Context](/docs/extensions/drawing-context) in the reference cover the
+  process of developing custom objects.

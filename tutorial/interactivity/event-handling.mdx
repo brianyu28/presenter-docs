@@ -1,0 +1,45 @@
+import buttonCode from "!!raw-loader!@site/src/examples/interactivity/Button.ts";
+import dragPlanetCode from "!!raw-loader!@site/src/examples/interactivity/DragPlanet.ts";
+import Example from "@site/src/components/Example";
+import * as button from "@site/src/examples/interactivity/Button";
+import * as dragPlanet from "@site/src/examples/interactivity/DragPlanet";
+
+# Event Handling
+
+Any object can respond to you clicking and/or dragging, usually by changing a
+[`Variable`](/tutorial/interactivity/variables).
+
+## Clicking
+
+Set `onClick` to a function that will be called when an object is clicked. Try clicking the sun in this example:
+
+<Example module={button} code={buttonCode} />
+
+Use `set` to change a variable, either to a new value or with a function of its current one.
+
+## Dragging
+
+Set `onDrag` to a function to call as the object is dragged. `centerX` and `centerY` are where
+the object's center should go to follow the pointer:
+
+<Example module={dragPlanet} code={dragPlanetCode} />
+
+## Changing slides
+
+A click event can also trigger going to another slide. The function can call
+`next`, `previous`, and `goTo`:
+
+```typescript
+const MarsButton = Circle({
+  x: 1920,
+  y: 1080,
+  radius: 300,
+  fillColor: Color("#dc2626"),
+  description: "Go to the slide about Mars",
+  onClick: ({ goTo }) => goTo("Mars"),
+});
+```
+
+## Learn more
+
+- See [Event Handling](/docs/interactivity/event-handling) in the reference.

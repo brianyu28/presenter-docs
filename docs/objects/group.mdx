@@ -1,31 +1,60 @@
----
-sidebar_position: 6
----
+import orbitGroupCode from "!!raw-loader!@site/src/examples/code/OrbitGroup.ts";
+import groupTransformsCode from "!!raw-loader!@site/src/examples/reference/GroupTransforms.ts";
+import Example from "@site/src/components/Example";
+import * as orbitGroup from "@site/src/examples/code/OrbitGroup";
+import * as groupTransforms from "@site/src/examples/reference/GroupTransforms";
 
 # Group
 
-See the [Group Basics](/docs/basics/groups) guide for an introduction to `Group` in Presenter.js.
+A `Group` puts objects together, to move, scale, turn, or fade them as one.
 
-The full list of available `Group` properties is below:
+```typescript
+Group(objects: SlideObject[], props?): Group
+```
 
-| Property                  | Type             | Description                                                        | Default                                         |
-| ------------------------- | ---------------- | ------------------------------------------------------------------ | ----------------------------------------------- |
-| `anchor`                  | `Anchor`         | Defines which point of group sits at `(x, y)`                      | `Anchor.TOP_LEFT`                               |
-| `height`                  | `number \| null` | Height of group, in pixels, or `null` to fit its objects           | `0`                                             |
-| `objects`                 | `SlideObject[]`  | Objects to include in group                                        | none, provided as first argument to constructor |
-| `previewColor`            | `Color \| null`  | Debugging tool for previewing the group's position and size        | `null`                                          |
-| `rotateOriginPreviewSize` | `number`         | Debugging tool for previewing where group's rotation origin sits   | `0`                                             |
-| `rotateOriginX`           | `number`         | Horizontal position of rotation origin in group's coordinate space | `0`                                             |
-| `rotateOriginY`           | `number`         | Vertical position of rotation origin in group's coordinate space   | `0`                                             |
-| `rotation`                | `number`         | Degrees of rotation                                                | `0`                                             |
-| `scale`                   | `number`         | Scale factor to use when rendering group                           | `1`                                             |
-| `scaleX`                  | `number`         | Horizontal scale factor to use when rendering group                | `1`                                             |
-| `scaleY`                  | `number`         | Vertical scale factor to use when rendering group                  | `1`                                             |
-| `skewOriginPreviewSize`   | `number`         | Debugging tool for previewing where group's skew origin sits       | `0`                                             |
-| `skewOriginX`             | `number`         | Horizontal position of skew origin in group's coordinate space     | `0`                                             |
-| `skewOriginY`             | `number`         | Vertical position of skew origin in group's coordinate space       | `0`                                             |
-| `skewX`                   | `number`         | Amount of skew in horizontal direction                             | `0`                                             |
-| `skewY`                   | `number`         | Amount of skew in vertical direction                               | `0`                                             |
-| `width`                   | `number \| null` | Width of group, in pixels, or `null` to fit its objects            | `0`                                             |
-| `x`                       | `number`         | Horizontal position of group                                       | `0`                                             |
-| `y`                       | `number`         | Vertical position of group                                         | `0`                                             |
+<Example module={orbitGroup} code={orbitGroupCode} />
+
+The positions of the objects in a group are relative to the group's top left corner. Add
+only the group to the slide's `objects`, since it draws what's in it. Its objects can
+still be animated on their own.
+
+## Properties
+
+`Group` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property                                           | Type             | Default           | Description                                                                                     |
+| -------------------------------------------------- | ---------------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `objects`                                          | `SlideObject[]`  | Required          | The objects in the group, from back to front, which are the first argument.                     |
+| `x`, `y`                                           | `number`         | `0`               | Where the group's `anchor` goes.                                                                |
+| `width`, `height`                                  | `number \| null` | `0`               | The size of the group's [box](#size), which is only for its `anchor`. `null` fits what's in it. |
+| `anchor`                                           | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the group's box that sits at `x` and `y`. |
+| `scale`                                            | `number`         | `1`               | How large the group is, where `1` is its own size.                                              |
+| `scaleX`, `scaleY`                                 | `number`         | `1`               | How much to stretch the group across and down, along with `scale`.                              |
+| `rotation`                                         | `number`         | `0`               | How far the group is turned clockwise, in degrees.                                              |
+| `rotateOriginX`, `rotateOriginY`                   | `number`         | `0`               | The point that the group turns around, from its top left corner.                                |
+| `skewX`, `skewY`                                   | `number`         | `0`               | How far the group is slanted, in degrees.                                                       |
+| `skewOriginX`, `skewOriginY`                       | `number`         | `0`               | The point that the group is slanted around, from its top left corner.                           |
+| `previewColor`                                     | `Color \| null`  | `null`            | A color to draw over the group's box, to see where it is while you work.                        |
+| `rotateOriginPreviewSize`, `skewOriginPreviewSize` | `number`         | `0`               | The size of a dot to draw at each origin, to see where it is while you work.                    |
+
+<Example module={groupTransforms} code={groupTransformsCode} />
+
+## Size
+
+A group's `width` and `height` are 0 unless you set them, so an `anchor` doesn't do
+anything without them. Set the size of what's in the group, or use `null` to measure it:
+
+```typescript
+Group([icon, label], {
+  x: 1920,
+  y: 1080,
+  width: null,
+  height: null,
+  anchor: Anchor.CENTER,
+});
+```
+
+A group that's measured stays anchored as what's in it changes, so moving one of its
+objects can move the others. To prevent that, set a size.
+
+`SizedGroup` is the type of a group whose `width` and `height` are numbers.

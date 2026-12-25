@@ -1,0 +1,64 @@
+---
+slug: /
+---
+
+# Overview
+
+This is the reference for Presenter.js: it covers the API and its options in
+detail, including objects, animations, properties, and commands. If you're new
+to Presenter.js, start with the [Tutorial](/tutorial/start) instead.
+
+This version of the reference covers **Presenter.js 0.18.2**.
+
+## Sections
+
+| Section                                       | Topics                                                             |
+| --------------------------------------------- | ------------------------------------------------------------------ |
+| [Core](/docs/core)                            | Presentations, slides, and object fundamentals                     |
+| [Objects](/docs/objects)                      | Text, shapes, lines, media, charts, tables, equations, and layouts |
+| [Animation](/docs/animation)                  | Builds, timing, easing, and slide transitions                      |
+| [Markdown](/docs/markdown)                    | Slides written in Markdown and their appearance                    |
+| [Interactivity](/docs/interactivity)          | Variables, sliders, clicks, and drags                              |
+| [Audience](/docs/audience)                    | Polls, questions, reactions, and the relay server                  |
+| [3D](/docs/3d)                                | Scenes, shapes, models, and lighting                               |
+| [Code and Terminals](/docs/code-and-terminal) | Animated code and terminals, from `presenter-code`                 |
+| [Extensions](/docs/extensions)                | Defining your own custom objects                                   |
+| [Tools](/docs/tools)                          | Commands, exporting, the Vite plugin, and keyboard shortcuts       |
+
+## Packages
+
+Everything below comes with the `presenter` package. Each entry point is separate, so a
+presentation only includes what it uses.
+
+| Package                      | Contents                                                                                  |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `presenter`                  | Slides, objects, animations, and variables                                                |
+| `presenter/markdown`         | [Markdown](/docs/markdown/functions) text, slides, and themes                             |
+| `presenter/equation`         | [Equations](/docs/objects/equation) in LaTeX                                              |
+| `presenter/3d`               | [3D scenes](/docs/3d/scene)                                                               |
+| `presenter/live`             | [Audience inputs](/docs/audience/live-options), like polls                                |
+| `presenter/export`           | [Export renderers](/docs/tools/export-renderers), for Node.js                             |
+| `presenter/export/browser`   | [`BrowserImageRenderer`](/docs/tools/export-renderers#browserimagerenderer), for browsers |
+| `presenter/vite`             | The [Vite plugin](/docs/tools/vite-plugin)                                                |
+| `presenter/relay`            | The [relay](/docs/audience/relay), for servers of your own                                |
+| `presenter/relay/cloudflare` | The relay, for Cloudflare Workers                                                         |
+| `presenter/client`           | [Types](/docs/tools/vite-plugin#types) for importing Markdown files                       |
+
+The below are separate packages of their own, not part of `presenter` itself but related and officially supported.
+
+| Package            | Contents                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `create-presenter` | [Creates](/docs/tools/create-presenter) new presentations                              |
+| `presenter-code`   | [Code](/docs/code-and-terminal/code) and [terminals](/docs/code-and-terminal/terminal) |
+| `presenter-editor` | The [visual editor](/tutorial/tools/editor)                                            |
+
+## Reading this reference
+
+- Every property is optional unless its default is **Required**. Leaving one out, or
+  setting it to `undefined`, uses its default.
+- Sizes and positions are in the slide's pixels coordinates (3840x2160 by default).
+- Times are in milliseconds.
+- Angles are in degrees.
+- Any property of an object can also be a [live value](/docs/interactivity/live-value),
+  such as a [`Variable`](/docs/interactivity/variable).
+- `T | null` means that a property can be left as `null`.

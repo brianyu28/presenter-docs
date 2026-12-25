@@ -1,0 +1,78 @@
+import bulletsCode from "!!raw-loader!@site/src/examples/code/Bullets.ts";
+import changingTextCode from "!!raw-loader!@site/src/examples/code/ChangingText.ts";
+import countingCode from "!!raw-loader!@site/src/examples/code/Counting.ts";
+import styledTextCode from "!!raw-loader!@site/src/examples/code/StyledText.ts";
+import textBasicsCode from "!!raw-loader!@site/src/examples/code/TextBasics.ts";
+import textBoxCode from "!!raw-loader!@site/src/examples/code/TextBox.ts";
+import wrappingCode from "!!raw-loader!@site/src/examples/code/Wrapping.ts";
+import Example from "@site/src/components/Example";
+import * as bullets from "@site/src/examples/code/Bullets";
+import * as changingText from "@site/src/examples/code/ChangingText";
+import * as counting from "@site/src/examples/code/Counting";
+import * as styledText from "@site/src/examples/code/StyledText";
+import * as textBasics from "@site/src/examples/code/TextBasics";
+import * as textBox from "@site/src/examples/code/TextBox";
+import * as wrapping from "@site/src/examples/code/Wrapping";
+
+# Text
+
+Create text with `Text`, followed by its properties:
+
+<Example module={textBasics} code={textBasicsCode} />
+
+`fontFamily` can be any font on your computer. List alternative options after a
+comma in case the first font isn't available.
+
+## Wrapping
+
+Text stays on one line until you set a `width` to wrap it to. Use `alignment` to
+define how to line up multi-line text, and use `lineSpacing` to define how far
+apart the lines are.
+
+<Example module={wrapping} code={wrappingCode} />
+
+## Styling text
+
+Text properties apply to the entire text object. To apply style to only part of
+text, use a `TextUnit`. Text can be a list of lines, where each line is a list
+of what's on it:
+
+<Example module={styledText} code={styledTextCode} />
+
+## Bulleted lists
+
+Use a `TextParagraph` for a line with a bullet, an indent, or space above it. Animate
+`paragraphs` to show one line at a time:
+
+<Example module={bullets} code={bulletsCode} />
+
+You can also write lists and other text [in Markdown](/tutorial/beyond/markdown-text).
+
+## Numbers
+
+Text can be a number, too. Animate its `value` to count from one number to another:
+
+<Example module={counting} code={countingCode} />
+
+The `format` property specifies how a number is written, including allowing a
+`prefix` or `suffix`.
+
+## Changing text
+
+There are a few ways to change what text says. `Text.writeOn` types it and
+animating `text` fades from one to the other:
+
+<Example module={changingText} code={changingTextCode} />
+
+## Text in a box
+
+Set a `backgroundColor` to put text in a box, with `paddingX` and `paddingY` for the
+space around it:
+
+<Example module={textBox} code={textBoxCode} />
+
+## Learn more
+
+- [Text](/docs/objects/text) in the reference covers additional text properties.
+- [Spotlights and Highlights](/tutorial/beyond/spotlights) shows how to highlight a
+  phrase.

@@ -1,0 +1,278 @@
+import codeChangesCode from "!!raw-loader!@site/src/examples/beyond/CodeChanges.ts";
+import codeEditsCode from "!!raw-loader!@site/src/examples/reference/CodeEdits.ts";
+import codeFocusCode from "!!raw-loader!@site/src/examples/reference/CodeFocus.ts";
+import codeMorphCode from "!!raw-loader!@site/src/examples/reference/CodeMorph.ts";
+import Example from "@site/src/components/Example";
+import * as codeChanges from "@site/src/examples/beyond/CodeChanges";
+import * as codeEdits from "@site/src/examples/reference/CodeEdits";
+import * as codeFocus from "@site/src/examples/reference/CodeFocus";
+import * as codeMorph from "@site/src/examples/reference/CodeMorph";
+
+# Code
+
+`Code(source, props)` shows code with syntax highlighting, and animates typing it,
+changing it, and pointing at parts of it.
+
+<Example module={codeChanges} code={codeChangesCode} />
+
+It comes from a separate package, `presenter-code`. [Shiki](https://shiki.style) adds
+[syntax highlighting](/docs/code-and-terminal/languages-and-themes):
+
+```bash
+npm install presenter-code shiki
+```
+
+`Code` returns an object with a `group` to add to the slide's `objects`, and methods
+that each return the animations for one build.
+[`Terminal`](/docs/code-and-terminal/terminal) works in the same way.
+
+## Rules
+
+A `Code` keeps track of what its code looks like after each animation, so that the next
+one starts from there.
+
+1. **Call its methods in the order that the animations play.**
+2. **Use each `Code` on one slide.** Make a new one for each slide, even for the same
+   code.
+3. **Change each `Code` at most once in a build.** An edit, a `focus`, and a `scroll`
+   can share a build, but two edits can't.
+
+## Source
+
+The source can be a string, or a file's text. Vite imports a file as text with `?raw`:
+
+```ts
+import before from "./code/greet1.py?raw";
+import after from "./code/greet2.py?raw";
+
+const code = Code(before, { language: python, fit: [after] });
+```
+
+In a string that starts with a blank line, that line and the indentation that every line
+shares are left out. That lets you indent code to match the file it's in.
+
+Code that's already colored works too, as a list of lines that are each a list of
+`{ char, color }`.
+
+## Properties
+
+### Code and size
+
+| Property        | Type                        | Default       | Description                                                                                               |
+| --------------- | --------------------------- | ------------- | --------------------------------------------------------------------------------------------------------- |
+| `language`      | `CodeLanguage \| null`      | `null`        | [Language](/docs/code-and-terminal/languages-and-themes#languages) to highlight, or `null` for plain text |
+| `theme`         | `CodeTheme`                 | GitHub Dark   | [Colors](/docs/code-and-terminal/languages-and-themes#themes) for the code and what's around it           |
+| `hidden`        | `boolean`                   | `false`       | Whether to start with none of the code, to type it with `write`                                           |
+| `fit`           | `(string \| StyledLines)[]` | `[]`          | Other versions of the code to make room for from the start                                                |
+| `lines`, `cols` | `number \| null`            | Fits the code | How many lines and columns to show                                                                        |
+| `grow`          | `boolean`                   | `true`        | Whether the block grows before an edit that needs more room                                               |
+| `dedent`        | `boolean`                   | `true`        | Whether to remove a blank first line and shared indentation                                               |
+| `tabSize`       | `number`                    | `4`           | Spaces for each tab                                                                                       |
+| `edits`         | `Partial<EditOptions>`      | `{}`          | Defaults for every [edit](#edit-options)                                                                  |
+| `focus`         | `Partial<FocusOptions>`     | `{}`          | Defaults for every [focus](#focus-options)                                                                |
+
+### Position and style
+
+| Property              | Type                                | Default                 | Description                                                        |
+| --------------------- | ----------------------------------- | ----------------------- | ------------------------------------------------------------------ |
+| `x`, `y`              | `number`                            | `0`                     | Position on the slide                                              |
+| `anchor`              | `Anchor`                            | `Anchor.TOP_LEFT`       | Which part of the block is at `x` and `y`                          |
+| `opacity`             | `number`                            | `1`                     | How see-through the block is                                       |
+| `fontFamily`          | `string`                            | A monospace system font | Any monospace font                                                 |
+| `fontSize`            | `number`                            | `100`                   | Size of the code                                                   |
+| `lineSpacing`         | `number`                            | `1.15`                  | Distance from one line to the next, as a multiple of the font size |
+| `padding`             | `number`                            | `0.6 × fontSize`        | Space around the code                                              |
+| `isBackgroundVisible` | `boolean`                           | `true`                  | Whether to draw the background                                     |
+| `backgroundColor`     | `Color \| null`                     | The theme's             | Color of the background                                            |
+| `backgroundRounding`  | `number`                            | `0.3 × fontSize`        | Radius of the background's corners                                 |
+| `lineNumbers`         | `boolean`                           | `false`                 | Whether to show line numbers                                       |
+| `firstLineNumber`     | `number`                            | `1`                     | Number of the first line                                           |
+| `lineNumberColor`     | `Color`                             | The theme's             | Color of line numbers                                              |
+| `window`              | `boolean \| Partial<WindowOptions>` | `false`                 | Whether to add a [window's title bar](#windows)                    |
+| `titleFontFamily`     | `string`                            | `"sans-serif"`          | Font of the window's title                                         |
+| `caret`               | `CaretMode`                         | `"typing"`              | When to show [the caret](#the-caret)                               |
+| `caretColor`          | `Color`                             | The theme's             | Color of the caret                                                 |
+| `caretWidth`          | `number`                            | `0.08 × fontSize`       | Width of the caret                                                 |
+
+## Editing
+
+Each method returns the animations for one build. All of them take
+[edit options](#edit-options) last.
+
+| Method                            | What it does                              |
+| --------------------------------- | ----------------------------------------- |
+| `write(options?)`                 | Types the code, when it started `hidden`  |
+| `to(code, options?)`              | Changes the code into another version     |
+| `replace(target, text, options?)` | Replaces the code at a [target](#targets) |
+| `insert(text, point, options?)`   | Types new code at a [point](#points)      |
+| `remove(target, options?)`        | Deletes the code at a target              |
+| `move(target, point, options?)`   | Moves the code at a target to a point     |
+| `erase(options?)`                 | Deletes all of the code                   |
+
+<Example module={codeEdits} code={codeEditsCode} />
+
+`to` is usually all you need. It finds the differences between the two versions, moves
+code that's in a new place, and types or deletes the rest. Use the others when you want
+to choose the exact change.
+
+### Morphing
+
+With `transition: "morph"`, all of the code changes at once instead of being typed. Code
+that's in both versions moves to its new place, and the rest fades:
+
+<Example module={codeMorph} code={codeMorphCode} />
+
+### Edit options {/* #edit-options */}
+
+| Option              | Type                | Default             | Description                                                                                                                  |
+| ------------------- | ------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `transition`        | `"type" \| "morph"` | `"type"`            | `"type"` changes one character at a time, and `"morph"` changes everything at once                                           |
+| `duration`          | `number \| null`    | `null`              | Milliseconds that the whole edit takes. `null` uses the times below.                                                         |
+| `msPerChar`         | `number`            | `35`                | Milliseconds to type each character                                                                                          |
+| `msPerDelete`       | `number`            | `20`                | Milliseconds to delete each character. `8` for `erase`.                                                                      |
+| `pauseBetweenEdits` | `number`            | `300`               | Milliseconds between changes in different places                                                                             |
+| `shiftDuration`     | `number`            | `250`               | Milliseconds for lines to slide out of the way                                                                               |
+| `moveDuration`      | `number`            | `900`               | Milliseconds for code to move, or for all of a morph                                                                         |
+| `moves`             | `boolean`           | `true`              | Whether code that's in a new place moves there, instead of being typed again. `false` for `replace`, `insert`, and `remove`. |
+| `instantIndent`     | `boolean`           | `true`              | Whether a new line's indentation appears all at once                                                                         |
+| `caret`             | `CaretMode`         | The block's `caret` | When to show [the caret](#the-caret) during this edit                                                                        |
+| `unfocus`           | `boolean`           | `false`             | Whether to end the focus as the edit starts                                                                                  |
+
+`insert` and `move` also take `indent`, the number of spaces before the first line
+that's inserted or moved.
+
+## Focus
+
+`focus` highlights part of the code and dims the rest:
+
+<Example module={codeFocus} code={codeFocusCode} />
+
+| Method                       | What it does                                                         |
+| ---------------------------- | -------------------------------------------------------------------- |
+| `focus(target, options?)`    | Focuses on a [target](#targets), or a list of them, and nothing else |
+| `addFocus(target, options?)` | Focuses on more code, and keeps what's already in focus              |
+| `unfocus(options?)`          | Ends the focus                                                       |
+
+The focus follows its code when an edit moves it. To focus on code as it's typed, put
+both in one build, with the edit first:
+
+```ts
+[...code.insert("count += 1", { afterLine: 9 }), ...code.focus({ line: 10 })];
+```
+
+### Focus options {/* #focus-options */}
+
+| Option      | Type             | Default           | Description                                                           |
+| ----------- | ---------------- | ----------------- | --------------------------------------------------------------------- |
+| `shape`     | `"hug" \| "box"` | `"hug"`           | `"hug"` follows the outline of the code, and `"box"` is one rectangle |
+| `dim`       | `number`         | `0.4`             | Opacity of the rest of the code. `1` doesn't dim it.                  |
+| `highlight` | `boolean`        | `true`            | Whether to draw a highlight behind the code                           |
+| `color`     | `Color`          | The theme's       | Color of the highlight                                                |
+| `paddingX`  | `number`         | `0.18 × fontSize` | Space on each side of the code                                        |
+| `paddingY`  | `number`         | `0.04 × fontSize` | Space above and below the code                                        |
+| `rounding`  | `number`         | `0.14 × fontSize` | Radius of the highlight's corners                                     |
+| `duration`  | `number`         | `600`             | Milliseconds that the change takes                                    |
+| `easing`    | `EasingFunction` | `Easing.CUBIC`    | [Easing](/docs/animation/easing) of the change                        |
+
+## Targets
+
+A target finds code by what it says. It finds code as it is at that point in the slide,
+after the animations before it.
+
+| Target                               | What it finds                                      |
+| ------------------------------------ | -------------------------------------------------- |
+| `"steps"`                            | The only place that these words appear             |
+| `/print\(.*\)/`                      | The only match of a regular expression             |
+| `{ text: "steps", nth: 2 }`          | The second match                                   |
+| `{ text: "steps", in: { line: 4 } }` | The match inside another target                    |
+| `{ line: 3 }`                        | A whole line, counting from 1                      |
+| `{ lines: [3, 5] }`                  | Whole lines, from the first through the last       |
+| `{ from: "def", to: ":" }`           | From the start of one target to the end of another |
+
+If text appears more than once, the error lists the lines that it's on.
+
+`code.find(target)` returns where a target is, as `start` and `end` offsets into
+`code.code`, which is the code after every animation so far.
+
+### Points
+
+A point is a place to insert code, move it to, or show the caret.
+
+| Point                | Where it is                                   |
+| -------------------- | --------------------------------------------- |
+| `{ before: target }` | Just before a target                          |
+| `{ after: target }`  | Just after a target                           |
+| `{ endOfLine: 3 }`   | At the end of line 3                          |
+| `{ beforeLine: 3 }`  | On a new line above line 3, indented to match |
+| `{ afterLine: 3 }`   | On a new line below line 3, indented to match |
+
+## The caret
+
+`caret` sets when the bar that shows where code is being typed appears.
+
+| `caret`    | When it shows                                       |
+| ---------- | --------------------------------------------------- |
+| `"typing"` | While code is being typed                           |
+| `"always"` | From the first edit on, staying where each one ends |
+| `"never"`  | Never during an edit                                |
+
+`showCaret(point?, { duration? })` and `hideCaret({ duration? })` show and hide it in a
+build of their own.
+
+## Scrolling and size
+
+| Method                                   | What it does                               |
+| ---------------------------------------- | ------------------------------------------ |
+| `scroll(line, { duration? })`            | Scrolls until a line is at the top         |
+| `resize({ lines, cols }, { duration? })` | Changes how many lines and columns to show |
+
+Set `lines` to show part of a longer file, and then `scroll` through it.
+
+## Animating the block
+
+`code.group` is one object, and can be animated like any other. As well as `x`, `y`,
+`opacity`, `scale`, and `rotation`, you can animate `fontSize`, `lineSpacing`, and the
+block's colors:
+
+```ts
+[
+  Animate(code.group, { x: 240, fontSize: 60 }),
+  ...code.focus("return { x, y };"),
+];
+```
+
+`padding`, `backgroundRounding`, and `caretWidth` can be animated too, if you gave them
+a number to start from. Leave `text`, `focus`, `caret`, `lines`, `cols`, and `scrollTop`
+to the methods above.
+
+`code.group.width` and `code.group.height` are about how big the block is at first, for
+placing other objects next to it.
+
+## Windows
+
+`window: true` adds a title bar with macOS's three buttons. Pass an object to change it:
+
+| Option            | Type             | Default           | Description                         |
+| ----------------- | ---------------- | ----------------- | ----------------------------------- |
+| `title`           | `string \| null` | `null`            | Text in the middle of the title bar |
+| `buttons`         | `boolean`        | `true`            | Whether to draw the three buttons   |
+| `barColor`        | `Color`          | The theme's       | Color of the title bar              |
+| `titleColor`      | `Color`          | The theme's       | Color of the title                  |
+| `titleFontFamily` | `string`         | `titleFontFamily` | Font of the title                   |
+
+## Your own defaults
+
+To use the same font and colors for all of a presentation's code, wrap `Code` in a
+function:
+
+```ts
+import * as Base from "presenter-code";
+
+export type Code = Base.Code;
+export function Code(
+  source: string | Base.StyledLines,
+  props: Partial<Base.CodeProps> = {},
+): Code {
+  return Base.Code(source, { fontFamily: "'JetBrains Mono'", theme, ...props });
+}
+```

@@ -1,0 +1,3 @@
+# Gravity
+
+$$ F = G \frac{m_1 m_2}{r^2} $$

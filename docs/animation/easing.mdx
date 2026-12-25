@@ -1,0 +1,45 @@
+import easingsCode from "!!raw-loader!@site/src/examples/beyond/Easings.ts";
+import allEasingsCode from "!!raw-loader!@site/src/examples/reference/AllEasings.ts";
+import Example from "@site/src/components/Example";
+import * as easings from "@site/src/examples/beyond/Easings";
+import * as allEasings from "@site/src/examples/reference/AllEasings";
+
+# Easing
+
+An easing decides how an animation speeds up and slows down. Set it with the `easing`
+option of any animation or [transition](/docs/animation/match-transition):
+
+```typescript
+Animate(circle, { x: 3200 }, { easing: Easing.LINEAR });
+```
+
+<Example module={allEasings} code={allEasingsCode} />
+
+| Easing               | How it moves                                                      |
+| -------------------- | ----------------------------------------------------------------- |
+| `Easing.CUBIC`       | Starts and ends slowly, and is fastest in the middle. The default |
+| `Easing.LINEAR`      | Moves at the same speed the whole time                            |
+| `Easing.CUBIC_IN`    | Starts slowly and speeds up, like something leaving the slide     |
+| `Easing.CUBIC_OUT`   | Starts fast and slows down, like something arriving               |
+| `Easing.BACK_IN_OUT` | Backs up a little first, and goes a little past the end           |
+
+`FadeIn` and `FadeOut` use `Easing.CUBIC` too. `Text.writeOn` and `Text.retype` use
+`Easing.LINEAR`, so that text is typed at an even speed.
+
+## Custom easing
+
+```typescript
+type EasingFunction = (t: number) => number;
+```
+
+An easing is a function. It gets how much of the animation's time has passed, from 0 to
+1, and returns how far along the change is. It should return 0 for 0, and 1 for 1.
+Numbers outside of that range go past where the change starts or ends, like this spring:
+
+<Example module={easings} code={easingsCode} />
+
+Any library's easing functions work too, like the ones from
+[`d3-ease`](https://d3js.org/d3-ease).
+
+An easing can't take a property out of the range where it makes sense. An `opacity`
+stays between 0 and 1, for example, and a `radius` never goes below 0.

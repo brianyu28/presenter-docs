@@ -9,6 +9,8 @@ import {
 } from "presenter";
 import { defineSlideTheme } from "presenter/markdown";
 import type { ReactNode } from "react";
+import LivePoll from "../demos/LivePoll";
+import ProjectileLauncher from "../demos/ProjectileLauncher";
 import { ease } from "../utils/ease";
 import styles from "./HomepageFeatures.module.css";
 import MarkdownDemo from "./MarkdownDemo";
@@ -21,8 +23,12 @@ import PresenterDemo from "./PresenterDemo";
 const createCode = `
 # Hello, world!
 
-- Slides can be generated from Markdown
-- Slides can also be generated with code
+Define slides in Markdown or JavaScript/TypeScript.
+
+| Slide Type | Purpose                            |
+| ---------- | ---------------------------------- |
+| Markdown   | Create quickly with simple layouts |
+| Code       | Create custom, complex slides      |
 `;
 
 const createTheme = defineSlideTheme({
@@ -89,7 +95,7 @@ const slide = Slide({
 `;
 
 /**
- * Coding slide
+ * Compute slide
  */
 
 const bars = Array.from({ length: 30 }, (_, i) =>
@@ -104,7 +110,7 @@ const bars = Array.from({ length: 30 }, (_, i) =>
   }),
 );
 
-const codingSlide = Slide({
+const computeSlide = Slide({
   objects: bars,
   animations: [
     bars.map((bar, i) => {
@@ -114,13 +120,12 @@ const codingSlide = Slide({
   ],
 });
 
-const codingCode = `
+const computeCode = `
 const bars = Array.from({ length: 30 }, (_, i) =>
   Rectangle({
     x: 180 + 120 * i,
     height: 70,
     fillColor: Color(8 * i, 120, 255),
-    /* ... additional properties ... */
   }),
 );
 
@@ -142,11 +147,11 @@ export default function HomepageFeatures(): ReactNode {
         <div className={styles.section}>
           <h2>Create</h2>
           <p>
-            Presenter.js enables you to write Markdown, JavaScript, or
-            TypeScript to create slide presentations. Each presentation is just
-            text and/or code, so you can create pixel-perfect designs, version
-            control your work, create reusable slide components, and
-            programmatically generate complex and dynamic content.
+            Presenter.js lets create slide presentations with Markdown,
+            JavaScript, TypeScript, or a mix of the three. Since presentations
+            are code, you can create pixel-perfect designs, version control your
+            work, create reusable templates, and programmatically generate
+            complex and dynamic content.
           </p>
           <MarkdownDemo code={createCode} theme={createTheme} />
         </div>
@@ -159,13 +164,31 @@ export default function HomepageFeatures(): ReactNode {
           <PresenterDemo slide={animateSlide} code={animateCode} showControls />
         </div>
         <div className={styles.section}>
-          <h2>Code</h2>
+          <h2>Compute</h2>
           <p>
             Every slide in Presenter.js is a JavaScript object, so you can
             quickly generate content and animations with functions, loops, and
             other programming constructs.
           </p>
-          <PresenterDemo slide={codingSlide} code={codingCode} showControls />
+          <PresenterDemo slide={computeSlide} code={computeCode} showControls />
+        </div>
+        <div className={styles.section}>
+          <h2>Interact</h2>
+          <p>
+            Presentations can define variables that drive how slides look and
+            behave. Use them to build interactive content and visualizations.
+          </p>
+          <ProjectileLauncher />
+        </div>
+        <div className={styles.section}>
+          <h2>Participate</h2>
+          <p>
+            Audience members can join a presentation from their phones or
+            computers to participate in polls, ask questions, and send
+            reactions. Integrate audience input into a slide in any way you
+            choose.
+          </p>
+          <LivePoll />
         </div>
       </div>
     </section>

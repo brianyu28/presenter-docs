@@ -1,0 +1,82 @@
+import buildsCode from "!!raw-loader!@site/src/examples/code/Builds.ts";
+import fadeInOutCode from "!!raw-loader!@site/src/examples/code/FadeInOut.ts";
+import firstAnimationCode from "!!raw-loader!@site/src/examples/code/FirstAnimation.ts";
+import staggerCode from "!!raw-loader!@site/src/examples/code/Stagger.ts";
+import stepByStepCode from "!!raw-loader!@site/src/examples/code/StepByStep.ts";
+import timingCode from "!!raw-loader!@site/src/examples/code/Timing.ts";
+import Example from "@site/src/components/Example";
+import * as builds from "@site/src/examples/code/Builds";
+import * as fadeInOut from "@site/src/examples/code/FadeInOut";
+import * as firstAnimation from "@site/src/examples/code/FirstAnimation";
+import * as stagger from "@site/src/examples/code/Stagger";
+import * as stepByStep from "@site/src/examples/code/StepByStep";
+import * as timing from "@site/src/examples/code/Timing";
+
+# Animation
+
+An animation changes an object's properties over time.
+
+## Defining an animation
+
+Use `Animate` by providing it with an object to animate and the properties to
+change. Then, add it to the slide's `animations`:
+
+<Example module={firstAnimation} code={firstAnimationCode} />
+
+Press the next button to play it. When you're presenting, press space or the right
+arrow key.
+
+## Builds
+
+Each item in `animations` is a **build** that plays when you advance. To play
+several animations in the same build, put them in a list of their own:
+
+<Example module={builds} code={buildsCode} />
+
+## Fading in and out
+
+`FadeIn` and `FadeOut` make objects appear and disappear. An object that fades in
+starts out hidden:
+
+<Example module={fadeInOut} code={fadeInOutCode} />
+
+To show or hide something right away, use `Show` or `Hide`. `Update` changes any
+other properties right away.
+
+## Timing
+
+An animation takes one second (1000 milliseconds) by default unless you set a
+`duration`. Set a `delay` to wait before it starts:
+
+<Example module={timing} code={timingCode} />
+
+Animations start slowly, speed up, and then slow to a stop. To change that, set an
+animation's `easing`. For a constant speed, use `Easing.LINEAR`:
+
+```typescript
+Animate(planet, { x: 3000 }, { easing: Easing.LINEAR });
+```
+
+## Animating a list
+
+Give an animation a list of objects to animate them all. Optionally set
+`stagger` to define how many milliseconds to wait between each one:
+
+<Example module={stagger} code={staggerCode} />
+
+## Animating in sequence
+
+`Sequence` plays animations one at a time in a single build. Each one starts when the
+previous one ends:
+
+<Example module={stepByStep} code={stepByStepCode} />
+
+`Draw` draws a line or a shape's outline, described in more detail in
+[Shapes](/tutorial/code/shapes) and [Lines and Arrows](/tutorial/code/lines).
+
+## Learn more
+
+- [Animate](/docs/animation/animate) and [Presets](/docs/animation/presets) in the
+  reference cover different kinds of animation.
+- [Advanced Animation](/tutorial/beyond/advanced-animation) shows how to make your
+  own kinds of motion.

@@ -1,0 +1,42 @@
+import imageBasicsCode from "!!raw-loader!@site/src/examples/code/ImageBasics.ts";
+import svgIconCode from "!!raw-loader!@site/src/examples/code/SvgIcon.ts";
+import Example from "@site/src/components/Example";
+import * as imageBasics from "@site/src/examples/code/ImageBasics";
+import * as svgIcon from "@site/src/examples/code/SvgIcon";
+
+# Media
+
+## Images
+
+Put image files (including SVGs, PNGs, and JPEGs) in your presentation's
+`public` directory, and then use `Image` with the image's path:
+
+<Example module={imageBasics} code={imageBasicsCode} />
+
+Giving an image a `description` makes it accessible to people using screen readers:
+
+```typescript
+Image({
+  imagePath: "/earth.jpg",
+  width: 2000,
+  description: "The Earth, seen from the Moon",
+});
+```
+
+## SVG
+
+Use `SVG` for icons and drawings that you have as SVG code. SVGs will remain
+sharp no matter how large you make them on the slide.
+
+<Example module={svgIcon} code={svgIconCode} />
+
+## Videos and web pages
+
+To show a video or a web page on a slide, use a
+[web view](/tutorial/beyond/web-views). To turn your presentation into a video, see
+[Narrated Videos](/tutorial/tools/videos).
+
+## Learn more
+
+- See [Image](/docs/objects/image) and [SVG](/docs/objects/svg) in the
+  reference for additional properties.

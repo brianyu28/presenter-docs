@@ -1,0 +1,29 @@
+import polygonOptionsCode from "!!raw-loader!@site/src/examples/reference/PolygonOptions.ts";
+import Example from "@site/src/components/Example";
+import * as polygonOptions from "@site/src/examples/reference/PolygonOptions";
+
+# Polygon
+
+A `Polygon` is a shape with straight sides between a list of points.
+
+```typescript
+Polygon(props?): Polygon
+```
+
+<Example module={polygonOptions} code={polygonOptionsCode} />
+
+The last point is connected to the first. A polygon doesn't have an `x`, `y`, or
+`anchor`: its points define exactly where on the slide it appears. To move or
+turn one, put it in a [`Group`](/docs/objects/group).
+
+## Properties
+
+`Polygon` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property      | Type         | Default          | Description                                                                                |
+| ------------- | ------------ | ---------------- | ------------------------------------------------------------------------------------------ |
+| `points`      | `Position[]` | A small triangle | The corners, in order, each with an `x` and a `y`.                                         |
+| `fillColor`   | `Color`      | `Color.BLACK`    | The color inside.                                                                          |
+| `strokeColor` | `Color`      | `Color.BLACK`    | The color of the outline.                                                                  |
+| `strokeWidth` | `number`     | `0`              | The width of the outline. `0` is no outline.                                               |
+| `drawn`       | `number`     | `1`              | How much of the outline is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw). |

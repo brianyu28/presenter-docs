@@ -1,0 +1,51 @@
+import questionListCode from "!!raw-loader!@site/src/examples/interactivity/QuestionList.ts";
+import Example from "@site/src/components/Example";
+import * as questionList from "@site/src/examples/interactivity/QuestionList";
+
+# Questions
+
+`Questions` lets your audience ask questions, and vote for each other's.
+
+```typescript
+Questions(id: string, options?): Questions
+```
+
+<Example module={questionList} code={questionListCode} />
+
+To let people ask at any time, put it in the
+[`live` option's `inputs`](/docs/audience/live-options).
+
+## Options
+
+`Questions` supports these options in addition to the [common options](/docs/audience/live-options#common-options),
+other than `allowMultiple`:
+
+| Option        | Type                   | Default | Description                                                                                                                                                                          |
+| ------------- | ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `public`      | `boolean`              | `true`  | Whether people can see each other's questions, and vote for them. Otherwise, only you can.                                                                                           |
+| `moderated`   | `boolean`              | `false` | Whether questions stay hidden until you approve them.                                                                                                                                |
+| `maxLength`   | `number`               | `280`   | The longest that a question can be, in characters.                                                                                                                                   |
+| `maxFeatured` | `number`               | `1`     | How many questions can be [featured](/docs/audience/text-input#featured-answers) at once.                                                                                            |
+| `sample`      | `(string \| object)[]` | `[]`    | The [sample questions](/docs/audience/live-options#sample-answers), as text, or as objects with a `text`, and maybe a `name`, `votes`, and whether they're `answered` or `featured`. |
+
+## Results
+
+`Questions` has these results in addition to the [common results](/docs/audience/live-options#results).
+With `moderated`, they only include questions that you've approved.
+
+| Value        | Type                                           | Description                                                                                       |
+| ------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `questions`  | `LiveValue<LiveQuestion[]>`                    | Every question. Ones that haven't been answered are first, and then the ones with the most votes. |
+| `unanswered` | `LiveValue<LiveQuestion[]>`                    | The questions that aren't marked as answered.                                                     |
+| `top`        | `(count: number) => LiveValue<LiveQuestion[]>` | The unanswered questions with the most votes, like `questions.top(3)`.                            |
+| `featured`   | `LiveValue<LiveResponse<string>[]>`            | The questions that you've [featured](/docs/audience/text-input#featured-answers), as `responses`. |
+
+Each question has these:
+
+| Property   | Type             | Description                                                            |
+| ---------- | ---------------- | ---------------------------------------------------------------------- |
+| `text`     | `string`         | The question.                                                          |
+| `votes`    | `number`         | How many people voted for it.                                          |
+| `answered` | `boolean`        | Whether you've marked it as answered, in the navigator or on a remote. |
+| `name`     | `string \| null` | Who asked it, if you ask for [`names`](/docs/audience/live-options).   |
+| `id`       | `number`         | An ID for the question.                                                |

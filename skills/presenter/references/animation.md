@@ -4,7 +4,7 @@
 animations: [
   FadeIn(first), //                       Build 1
   [FadeOut(first), FadeIn(second)], //    Build 2: both start together
-  Animate(second, { x: 2400 }, ease()), // Build 3
+  Animate(second, { x: 2400 }), //        Build 3
 ];
 ```
 
@@ -12,10 +12,12 @@ A slide starts at build 0, its starting state.
 
 | Function | What it does | Default |
 | --- | --- | --- |
-| `Animate(object, props, options)` | Changes properties over time | 1000 ms, linear |
+| `Animate(object, props, options)` | Changes properties over time | 1000 ms, cubic (linear before 0.18.0) |
 | `FadeIn(object, options)`, `FadeOut` | Animates `opacity` | 500 ms, cubic |
+| `Draw(object, options)` (0.18.0+) | Animates `drawn` to `1` | 1000 ms, cubic |
+| `Sequence(steps)` (0.18.0+) | Plays steps one after another in a build | |
 | `Update(object, props, options)` | Changes properties immediately | |
-| `Show(object)`, `Hide(object)` | Sets `opacity` immediately | |
+| `Show(object)`, `Hide(object)` | Sets `opacity` immediately. `Show` hides the object until then (0.18.2+) | |
 | `Pause(duration)` | Delays what's after it in a build | 1000 ms |
 
 Options are `duration`, `delay`, `easing`, `block`, `interpolators`, `isKey`, `notes`, and `shortcut`. A number by itself is a `duration`. Easings are `Easing.LINEAR`, `CUBIC`, `CUBIC_IN`, `CUBIC_OUT`, and `BACK_IN_OUT`, or any function of `0`–`1`.
@@ -24,7 +26,9 @@ Options are `duration`, `delay`, `easing`, `block`, `interpolators`, `isKey`, `n
 
 - `block: true` makes everything after it wait until it's finished.
 - `Pause` counts from when the previous animations *started*, unless they block.
-- `delay` only affects its own animation. To stagger: `items.map((item, i) => FadeIn(item, { delay: i * 100 }))`.
+- `delay` only affects its own animation.
+- To stagger, use `FadeIn(items, { stagger: 100 })`. `Animate`, `FadeOut`, and `Draw` take lists too (0.18.0+). Before that, use `items.map((item, i) => FadeIn(item, { delay: i * 100 }))`.
+- `Sequence([FadeIn(box), Draw(arrow), [FadeIn(circle), FadeIn(label)]])` starts each step when the last one ends. A step can be a list that plays together.
 - Don't animate the same property of an object twice at once.
 - `[Update(pointer, { x: 900 }), FadeIn(pointer)]` moves something while it's hidden.
 
@@ -43,7 +47,7 @@ const changeCaption = (from: Text, to: Text) => [
 ];
 
 const setActive = (cell: Text, active: boolean) =>
-  Animate(cell, { backgroundColor: active ? theme.active : theme.surface }, ease(400));
+  Animate(cell, { backgroundColor: active ? theme.active : theme.surface }, 400);
 
 animations: [
   [FadeIn(captions[0]!), setActive(cells[7]!, true)],

@@ -1,0 +1,155 @@
+# Relay
+
+A relay passes messages between a presentation and other devices, and keeps your audience's
+answers.
+
+| Relay                                 | Who can reach it                          | What it needs                  |
+| ------------------------------------- | ----------------------------------------- | ------------------------------ |
+| [On your computer](#on-your-computer) | Devices on the same network               | Nothing                        |
+| [Through a tunnel](#through-a-tunnel) | Anyone, while you're presenting           | `cloudflared`                  |
+| [Hosted](#hosting-a-relay)            | Anyone, at an address that stays the same | Cloudflare Workers or a server |
+
+## On your computer
+
+While `npm run serve` is running, the [Vite plugin](/docs/tools/vite-plugin#live) runs a
+relay for presentations with [`live`](/docs/audience/live-options) set. It keeps answers
+in a folder called `.presenter`, which you shouldn't commit to Git.
+
+Some networks, like at conferences and universities, don't let other devices reach your
+computer. Use one of the others there.
+
+## Through a tunnel
+
+A tunnel opens the relay on your computer to the internet. Install
+[`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/),
+and then turn on **Open to internet** in the navigator, under the live status at the
+top.
+
+The address is different each time. To open a tunnel whenever the relay starts, set
+`PRESENTER_TUNNEL=true`, or the plugin's [`tunnel`](/docs/tools/vite-plugin#live)
+option.
+
+## Hosting a relay
+
+### On Cloudflare
+
+This deploys a relay to [Cloudflare Workers](https://workers.cloudflare.com):
+
+```bash
+npm create presenter my-relay -- --relay cloudflare
+cd my-relay
+npx wrangler login
+npx presenter relay secret # Prints a new secret
+npm run secret             # Asks for the secret
+npm run deploy-relay
+```
+
+To use a domain of your own, set `routes` in `wrangler.jsonc`.
+
+### With Docker
+
+This runs a relay anywhere that has Docker:
+
+```bash
+npm create presenter my-relay -- --relay docker
+cd my-relay
+docker build -t my-relay .
+docker run -p 8787:8787 --env-file .env -v my-relay-data:/data my-relay
+```
+
+Its secret is in its `.env` file. Devices need an address with HTTPS, from your host or
+from a proxy in front of the relay.
+
+### Updating a relay
+
+A relay runs the version of `presenter` in its `package.json`. Update that, and then
+deploy it again. Its `/admin` page says which version it's running.
+
+## Using a hosted relay
+
+Put the relay's address and secret in a file called `.env` in your presentation:
+
+```bash title=".env"
+PRESENTER_LIVE_URL=https://my-relay.example.workers.dev
+PRESENTER_RELAY_SECRET=your-secret
+```
+
+Anyone with the secret can use the relay, so don't commit this file to Git. When you
+build the presentation, only the address is included, and the navigator asks for the
+secret when you present.
+
+## Managing a relay
+
+Each presentation has a **room** on the relay, with its answers. Open `/admin` at the
+relay's address and sign in with its secret to see its rooms, export or delete their
+answers, and make invites.
+
+An **invite** lets someone else present with your relay, without having its secret. They
+set `PRESENTER_RELAY_INVITE` instead of `PRESENTER_RELAY_SECRET`.
+
+## presenter relay
+
+This command runs a relay with Node.js:
+
+```bash
+PRESENTER_RELAY_SECRET=your-secret npx presenter relay --data ./data
+```
+
+| Option                  | Default                                   | Description                                                                      |
+| ----------------------- | ----------------------------------------- | -------------------------------------------------------------------------------- |
+| `-p`, `--port <port>`   | `$PORT`, or 8787                          | The port to use                                                                  |
+| `--host <address>`      | `0.0.0.0`                                 | The address to listen on                                                         |
+| `--data <directory>`    | None                                      | Where to keep rooms, so that they're still there after restarting                |
+| `--public-url <url>`    | The address that presentations use        | Where devices reach the relay, if it's different                                 |
+| `--open`                | `$PRESENTER_RELAY_OPEN`                   | Lets anyone present with the relay, without a secret                             |
+| `--tunnel`              | Off                                       | Opens a [tunnel](#through-a-tunnel)                                              |
+| `--expire-after <time>` | `$PRESENTER_RELAY_EXPIRE_AFTER`, or `30d` | How long to keep a room after its presenter leaves, like `12h`, `7d`, or `never` |
+
+These commands manage a relay. They need `PRESENTER_RELAY_SECRET`, and connect to the
+relay at `--url`, or at `PRESENTER_LIVE_URL`:
+
+| Command                                      | What it does                                                                                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `presenter relay secret`                     | Prints a new secret                                                                                                                      |
+| `presenter relay rooms`                      | Lists rooms, with how many answers they have and when they were last used                                                                |
+| `presenter relay delete <room>...`           | Deletes rooms, along with their answers                                                                                                  |
+| `presenter relay delete --unused-for <time>` | Lists rooms that haven't been used in a while. With `--yes`, deletes them                                                                |
+| `presenter relay invite --name <name>`       | Makes an invite. `--prefix` is what its rooms' names have to start with, and `--expires` is how long it lasts, which is `30d` by default |
+| `presenter relay invites`                    | Lists invites                                                                                                                            |
+| `presenter relay revoke <invite>...`         | Deletes invites, so that they and the rooms' links stop working                                                                          |
+
+To manage the relay on your computer, run them in your presentation's folder with
+`--url http://localhost:8787`.
+
+## Environment variables
+
+These are for presentations:
+
+| Variable                 | Description                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `PRESENTER_LIVE_URL`     | The address of the relay to use                                                                                                |
+| `PRESENTER_RELAY_SECRET` | The relay's secret                                                                                                             |
+| `PRESENTER_RELAY_INVITE` | An invite, to use instead of the secret                                                                                        |
+| `PRESENTER_TUNNEL`       | `true` opens a tunnel whenever the relay on your computer starts                                                               |
+| `PRESENTER_LIVE`         | `off` keeps presentations from going live while you're developing. It only works in your terminal's environment, not in `.env` |
+
+These are for relays. Set them in `wrangler.jsonc` for Cloudflare, or in `.env` for
+Docker:
+
+| Variable                       | Default | Description                                                               |
+| ------------------------------ | ------- | ------------------------------------------------------------------------- |
+| `PRESENTER_RELAY_SECRET`       | None    | The relay's secret. On Cloudflare, use `npm run secret` instead of a file |
+| `PRESENTER_RELAY_EXPIRE_AFTER` | `30d`   | How long to keep a room after its presenter leaves, like `7d` or `never`  |
+| `PRESENTER_RELAY_OPEN`         | `false` | `true` lets anyone present with the relay                                 |
+
+## Limits
+
+A room can have 2,000 people and 50,000 answers.
+
+## Relays of your own
+
+`presenter/relay` has the parts that relays are made from, to run one on another
+platform with WebSockets. The main ones are `Relay`, which holds a relay's rooms,
+`RelayAuth`, which checks secrets and invites, and `createMemoryStorage`, which is an
+example of the storage that they need. `presenter/relay/cloudflare` has the relay for
+Cloudflare Workers.

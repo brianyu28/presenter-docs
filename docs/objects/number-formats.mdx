@@ -1,0 +1,73 @@
+import numberFormatsCode from "!!raw-loader!@site/src/examples/reference/NumberFormats.ts";
+import Example from "@site/src/components/Example";
+import * as numberFormats from "@site/src/examples/reference/NumberFormats";
+
+# Number Formats
+
+A `format` says how to write a number. [Text](/docs/objects/text),
+[charts](/docs/objects/chart), [tables](/docs/objects/table), and
+[sliders](/docs/interactivity/variable-slider) use them.
+
+<Example module={numberFormats} code={numberFormatsCode} />
+
+Without a format, numbers have commas and as many decimal places as they need.
+
+## Properties
+
+A `NumberFormat` has these properties, along with any of the
+[options of `Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options):
+
+| Property | Type     | Default   | Description                                      |
+| -------- | -------- | --------- | ------------------------------------------------ |
+| `prefix` | `string` | `""`      | Text before the number.                          |
+| `suffix` | `string` | `""`      | Text after the number.                           |
+| `locale` | `string` | `"en-US"` | The language and region to write the number for. |
+
+These are some useful ones, with how each writes 1500:
+
+| Format                                   | Result            |
+| ---------------------------------------- | ----------------- |
+| None                                     | 1,500             |
+| `{ minimumFractionDigits: 2 }`           | 1,500.00          |
+| `{ useGrouping: false }`                 | 1500              |
+| `{ notation: "compact" }`                | 1.5K              |
+| `{ style: "currency", currency: "USD" }` | $1,500.00         |
+| `{ style: "unit", unit: "kilometer" }`   | 1,500 km          |
+| `{ signDisplay: "always" }`              | +1,500            |
+| `{ prefix: "About ", suffix: " stars" }` | About 1,500 stars |
+
+`{ style: "percent" }` writes a number from 0 to 1 as a percentage, so 0.85 is 85%.
+
+## Functions
+
+For anything else, `format` can be a function that returns the text to show, which can
+be [styled](/docs/objects/styled-text) too:
+
+```typescript
+Text(90, {
+  format: (seconds) =>
+    `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
+}); // 1:30
+```
+
+## Counting
+
+While a number counts, it's rounded to as many decimal places as the numbers that it's
+counting between. Counting from 0 to 1500 only shows whole numbers, and counting from 0
+to 1.5 shows one decimal place. A function gets the rounded number too, or at least two
+decimal places if it's counting between 0 and 1.
+
+To choose, set `maximumFractionDigits`.
+
+## formatNumber
+
+```typescript
+formatNumber(value: number, format: NumberFormat | null, decimals?: number | null): string
+```
+
+Writes a number with a format. `decimals` is how many decimal places to round to, if the
+format doesn't say.
+
+```typescript
+formatNumber(0.85, { style: "percent" }); // "85%"
+```

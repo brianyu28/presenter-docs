@@ -1,36 +1,28 @@
----
-sidebar_position: 10
----
-
-import MaskClipping from "@site/src/demos/MaskClipping";
+import eclipseCode from "!!raw-loader!@site/src/examples/beyond/Eclipse.ts";
+import Example from "@site/src/components/Example";
+import * as eclipse from "@site/src/examples/beyond/Eclipse";
 
 # Mask
 
-A `Mask` clips its child objects to a rectangular region. Content inside the
-region is visible; content outside it is hidden.
+A `Mask` shows only the part of some objects that's inside of a rectangle.
 
-<MaskClipping />
+```typescript
+Mask(objects: SlideObject[], props?): Mask
+```
 
-The mask's `x`, `y`, `width`, `height`, and `anchor` define the clipping
-rectangle. Child coordinates remain in slide space—they are not made relative
-to the mask.
+<Example module={eclipse} code={eclipseCode} />
 
-Add the mask to the slide's `objects` array instead of adding its children
-separately. You can still keep and animate each child's original reference.
+The positions of the objects in a mask are the slide's, rather than relative to the
+mask. Add only the mask to the slide's `objects`, since it draws what's in it.
 
-Set `preview: true` while developing to draw the mask boundary, then remove it
-for the final presentation.
+## Properties
 
-The full list of available `Mask` properties is below:
+`Mask` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property      | Type             | Description                                                | Default                                         |
-| ------------- | ---------------- | ---------------------------------------------------------- | ----------------------------------------------- |
-| `anchor`      | `Anchor`         | Defines which point of clipping rectangle sits at `(x, y)` | `Anchor.TOP_LEFT`                               |
-| `description` | `string \| null` | Accessible description of mask                             | `null`                                          |
-| `height`      | `number`         | Height of clipping rectangle, in pixels                    | `100`                                           |
-| `objects`     | `SlideObject[]`  | Objects to mask                                            | none, provided as first argument to constructor |
-| `opacity`     | `number`         | Opacity of masked objects                                  | `1`                                             |
-| `preview`     | `boolean`        | Debugging flag that previews mask shape                    | `false`                                         |
-| `width`       | `number`         | Width of clipping rectangle, in pixels                     | `100`                                           |
-| `x`           | `number`         | Horizontal position of clipping rectangle                  | `0`                                             |
-| `y`           | `number`         | Vertical position of clipping rectangle                    | `0`                                             |
+| Property          | Type            | Default           | Description                                                                                   |
+| ----------------- | --------------- | ----------------- | --------------------------------------------------------------------------------------------- |
+| `objects`         | `SlideObject[]` | Required          | The objects to show part of, which are the first argument.                                    |
+| `x`, `y`          | `number`        | `0`               | Where the rectangle's `anchor` goes.                                                          |
+| `width`, `height` | `number`        | `100`             | The size of the rectangle.                                                                    |
+| `anchor`          | `Anchor`        | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the rectangle that sits at `x` and `y`. |
+| `preview`         | `boolean`       | `false`           | Whether to draw the rectangle too, to see where it is while you work.                         |

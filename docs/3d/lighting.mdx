@@ -1,0 +1,65 @@
+import threeShadowsCode from "!!raw-loader!@site/src/examples/reference/ThreeShadows.ts";
+import Example from "@site/src/components/Example";
+import * as threeShadows from "@site/src/examples/reference/ThreeShadows";
+
+# 3D Lighting
+
+These properties of a [`ThreeScene`](/docs/3d/scene) set how it's lit. They can all be
+animated, apart from `shadows` and `toneMapping`.
+
+<Example module={threeShadows} code={threeShadowsCode} />
+
+## Lights
+
+| Property                    | Type     | Default       | Description                                                                                                |
+| --------------------------- | -------- | ------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ambientLightColor`         | `Color`  | `Color.WHITE` | Color of light that reaches every surface equally                                                          |
+| `ambientLightIntensity`     | `number` | `1`           | How strong it is                                                                                           |
+| `directionalLightColor`     | `Color`  | `Color.WHITE` | Color of light that comes from one direction, like the Sun's                                               |
+| `directionalLightIntensity` | `number` | `2`           | How strong it is                                                                                           |
+| `directionalLightX`         | `number` | `3`           | Where the directional light comes from. It points at the scene's center.                                   |
+| `directionalLightY`         | `number` | `4`           | How high up it comes from                                                                                  |
+| `directionalLightZ`         | `number` | `5`           | How far toward you it comes from                                                                           |
+| `environmentLightIntensity` | `number` | `0`           | How strong soft light from all around is, like in a photo studio. It brings out metal and shine in models. |
+
+## Shadows
+
+| Property             | Type             | Default | Description                                                                                                                   |
+| -------------------- | ---------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `shadows`            | `boolean`        | `false` | Whether the directional light casts shadows from meshes onto each other                                                       |
+| `shadowFloorY`       | `number \| null` | `null`  | Height of an invisible floor that shows shadows, so that things look like they're standing on something. `null` for no floor. |
+| `shadowFloorOpacity` | `number`         | `0.25`  | How dark shadows on the floor are, from 0 to 1                                                                                |
+
+Panels, wireframes, and meshes that are mostly see-through don't cast shadows.
+
+## Tone
+
+| Property      | Type               | Default                 | Description                                         |
+| ------------- | ------------------ | ----------------------- | --------------------------------------------------- |
+| `toneMapping` | `ThreeToneMapping` | `ThreeToneMapping.NONE` | How light in the scene becomes colors on the screen |
+| `exposure`    | `number`           | `1`                     | How bright the scene is, before tone mapping        |
+
+| `ThreeToneMapping` | Effect                                                        |
+| ------------------ | ------------------------------------------------------------- |
+| `NONE`             | Leaves colors as they are, so flat colors are exact           |
+| `NEUTRAL`          | Keeps colors close to their own and softens bright highlights |
+| `ACES`             | A film-like look, with more contrast                          |
+| `AGX`              | A film-like look that keeps bright colors from turning white  |
+
+`exposure` only has an effect with tone mapping other than `NONE`.
+
+## Lighting a model like Blender
+
+Models with metal or shiny materials look flat with only the default lights. Environment
+light and film-like tone bring them closer to how they look in Blender:
+
+```ts
+const scene = ThreeScene([model], {
+  width: 3840,
+  height: 2160,
+  shadows: true,
+  shadowFloorY: 0,
+  environmentLightIntensity: 1,
+  toneMapping: ThreeToneMapping.AGX,
+});
+```

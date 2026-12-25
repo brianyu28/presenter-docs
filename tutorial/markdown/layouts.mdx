@@ -1,0 +1,48 @@
+import blankLayout from "!!raw-loader!@site/src/examples/markdown/blankLayout.md";
+import imageLayout from "!!raw-loader!@site/src/examples/markdown/imageLayout.md";
+import sectionLayout from "!!raw-loader!@site/src/examples/markdown/sectionLayout.md";
+import titleLayout from "!!raw-loader!@site/src/examples/markdown/titleLayout.md";
+import twoColumns from "!!raw-loader!@site/src/examples/markdown/twoColumns.md";
+import MarkdownExample from "@site/src/components/MarkdownExample";
+import { IMAGES } from "@site/src/examples/markdown/images";
+
+# Layouts
+
+A layout decides where content should appear on a slide. To choose one, start
+the slide with its `layout` between two lines of `---`:
+
+<MarkdownExample code={titleLayout} />
+
+If no `layout` is provided, slides use a default layout that places the title at
+the top and the content below.
+
+## Section
+
+Use the `section` layout to introduce a new part of your presentation:
+
+<MarkdownExample code={sectionLayout} />
+
+## Two columns
+
+Use the `two-columns` layout to put content side by side. A line with
+`::right::` starts the right column:
+
+<MarkdownExample code={twoColumns} />
+
+## Image
+
+Use the `image` layout to center what's on the slide and leave room for a larger image:
+
+<MarkdownExample code={imageLayout} images={IMAGES} />
+
+## Blank
+
+Use the `blank` layout for a slide without a title:
+
+<MarkdownExample code={blankLayout} />
+
+## Learn more
+
+- You can also create [layouts of your
+  own](/tutorial/markdown/themes#custom-layouts) as part of a theme.
+- [Layouts](/docs/markdown/layouts) in the reference covers every layout.

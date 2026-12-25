@@ -1,0 +1,40 @@
+import threeHouseCode from "!!raw-loader!@site/src/examples/beyond/ThreeHouse.ts";
+import threeShapesCode from "!!raw-loader!@site/src/examples/beyond/ThreeShapes.ts";
+import Example from "@site/src/components/Example";
+import * as threeHouse from "@site/src/examples/beyond/ThreeHouse";
+import * as threeShapes from "@site/src/examples/beyond/ThreeShapes";
+
+# 3D
+
+Presenter.js can render 3D objects via a `ThreeScene` object. The library needs
+[Three.js](https://threejs.org) for the 3D drawing. Install it with:
+
+```bash
+npm install three
+```
+
+Then, import and use constructors from `presenter/3d`:
+
+<Example module={threeShapes} code={threeShapesCode} />
+
+Inside of a scene, `0, 0, 0` is the center. `x` is an object's left/right
+direction, `y` is an object's up/down direction, and `z` is an object's
+forward/back direction. Sizes in 3D are in units rather than pixels, and
+`cameraX`, `cameraY`, and `cameraZ` control the perspective from which the 3D
+content is viewed.
+
+## Using a model
+
+`ThreeModel` shows a 3D model from a `.glb` file in your `public` directory. To
+animate a part of the model, use a `ThreeModelNode` with the part's name:
+
+<Example module={threeHouse} code={threeHouseCode} />
+
+If you don't know the names of your model's parts, set the `debugNames: true`
+property on the model to print the part names in the browser console.
+
+## Learn more
+
+- [ThreeScene](/docs/3d/scene), [3D Models](/docs/3d/models), and [3D
+  Lighting](/docs/3d/lighting) in the reference cover cameras, model animations,
+  shadows, and more.

@@ -1,0 +1,37 @@
+import pollCode from "!!raw-loader!@site/src/examples/interactivity/Poll.ts";
+import choiceSharesCode from "!!raw-loader!@site/src/examples/reference/ChoiceShares.ts";
+import Example from "@site/src/components/Example";
+import * as poll from "@site/src/examples/interactivity/Poll";
+import * as choiceShares from "@site/src/examples/reference/ChoiceShares";
+
+# Choice
+
+A `Choice` is a poll with a few options.
+
+```typescript
+Choice(id: string, options): Choice
+```
+
+<Example module={poll} code={pollCode} />
+
+## Options
+
+`Choice` supports these options in addition to the [common options](/docs/audience/live-options#common-options):
+
+| Option     | Type                                            | Default  | Description                                                                                              |
+| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `options`  | `O[]`                                           | Required | What there is to choose from.                                                                            |
+| `multiple` | `boolean`                                       | `false`  | Whether each person can pick several options.                                                            |
+| `sample`   | `Readonly<Partial<Record<NoInfer<O>, number>>>` | `{}`     | How many people picked each option, in the [sample answers](/docs/audience/live-options#sample-answers). |
+
+## Results
+
+`Choice` has these results in addition to the [common results](/docs/audience/live-options#results):
+
+| Value    | Type                                     | Description                                                                                                                         |
+| -------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `counts` | `LiveValue<Readonly<Record<O, number>>>` | How many people picked each option, to use as the `data` of a [chart](/docs/objects/chart). It includes options that nobody picked. |
+| `shares` | `LiveValue<Readonly<Record<O, number>>>` | What part of the people who answered picked each option, from 0 to 1. With `multiple`, they can add up to more than 1.              |
+| `leader` | `LiveValue<O \| null>`                   | The option that the most people picked, or `null` if there's a tie or nobody has answered.                                          |
+
+<Example module={choiceShares} code={choiceSharesCode} />

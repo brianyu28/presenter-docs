@@ -1,0 +1,88 @@
+import planetRowCode from "!!raw-loader!@site/src/examples/reference/PlanetRow.ts";
+import swapLabelCode from "!!raw-loader!@site/src/examples/reference/SwapLabel.ts";
+import Example from "@site/src/components/Example";
+import * as planetRow from "@site/src/examples/reference/PlanetRow";
+import * as swapLabel from "@site/src/examples/reference/SwapLabel";
+
+# Transition Helpers
+
+These functions help a [defined object](/docs/extensions/define-object) animate parts of
+itself.
+
+## Animating a list {/* #example */}
+
+This object draws a circle for each name in a list. When the list changes, circles in
+both lists move, new ones fade in, and old ones fade out:
+
+<Example module={planetRow} code={planetRowCode} />
+
+1. [`ctx.layouts`](/docs/extensions/drawing-context#layouts) works out where everything
+   goes before and after the change.
+2. `matchParts` pairs up each circle with itself in the other layout.
+3. `blend` finds a number between those of the two layouts.
+4. `getPresence` is how much of a circle there is, for fading it in or out.
+
+## matchParts
+
+`matchParts(layouts, getParts, getKey)` matches the parts of some layouts by key.
+
+| Parameter  | Type                   | Description                                                             |
+| ---------- | ---------------------- | ----------------------------------------------------------------------- |
+| `layouts`  | `Weighted<T>[]`        | Layouts from `ctx.layouts`                                              |
+| `getParts` | `(layout: T) => P[]`   | Returns the parts of a layout                                           |
+| `getKey`   | `(part: P) => unknown` | Returns what identifies a part. Parts with the same key match in order. |
+
+It returns `Weighted<P>[][]`, which has a list for each part, with where it is in each
+layout that has it.
+
+## blend
+
+`blend(sides, getNumber)` returns the average of a number across `sides`, by weight. A
+part that's only in one layout stays where it is there.
+
+```ts
+const x = blend(sides, (circle) => circle.x);
+```
+
+## getPresence
+
+`getPresence(sides)` returns how much of a part there is, from 0 to 1. It's 1 for a part
+that's in every layout, and goes up from 0 for a part that's new.
+
+## Weighted
+
+Both of those take a list of `Weighted` values, which `matchParts` and `ctx.layouts`
+return:
+
+| Property | Type     | Description                                                              |
+| -------- | -------- | ------------------------------------------------------------------------ |
+| `value`  | `T`      | A layout, or a part of one                                               |
+| `weight` | `number` | How much of it there is. The weights of an object's layouts add up to 1. |
+
+## progressBetween
+
+`progressBetween(progress, start, end, easing?)` turns part of a change into a change of
+its own, from 0 to 1. It's 0 before `start` and 1 after `end`.
+
+<Example module={swapLabel} code={swapLabelCode} />
+
+| Parameter  | Type             | Default  | Description                                          |
+| ---------- | ---------------- | -------- | ---------------------------------------------------- |
+| `progress` | `number`         | Required | How far along the whole change is, from 0 to 1       |
+| `start`    | `number`         | Required | When this part starts, from 0 to 1                   |
+| `end`      | `number`         | Required | When this part ends, from 0 to 1                     |
+| `easing`   | `EasingFunction` | None     | [Easing](/docs/animation/easing) for this part alone |
+
+## Interpolating colors and numbers {/* #interpolate */}
+
+`interpolateColor` and `interpolateNumber` are the
+[interpolators](/docs/animation/interpolators) that animations use. Call their
+`interpolate(from, to, progress)` to find a value in between:
+
+```ts
+const change = ctx.transition("color");
+const color =
+  change === null
+    ? object.color
+    : interpolateColor.interpolate(change.from, change.to, change.progress);
+```

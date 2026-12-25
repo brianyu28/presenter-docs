@@ -1,0 +1,74 @@
+# Presentation Settings
+
+`Presentation` offers several settings that affect the entire presentation:
+
+```typescript title="src/presentation.ts"
+import { Color, MatchTransition, Presentation } from "presenter";
+
+export const presentation = Presentation({
+  title: "The Solar System",
+  backgroundColor: Color("#0f172a"),
+  size: { width: 3840, height: 2160 },
+  transition: MatchTransition(),
+  slides: [TitleSlide, EarthSlide, MarsSlide],
+});
+```
+
+- `title` is the name of the presentation.
+- `backgroundColor` is the background color for each size.
+- `size` is how large slides are, 3840x2160 pixels by default. Change the size
+  in `src/size.ts` to change this value.
+- `transition` defines how slides change from one to the next. By default, the
+  next slide appears right away. See [Slide
+  Transitions](/tutorial/beyond/slide-transitions).
+
+## Overriding default styles
+
+Objects have default styles for colors, sizes, fonts, and other properties. To
+use your own styling by default, you can define constants and define functions
+that wrap Presenter.js's own constructor functions:
+
+```typescript title="src/theme.ts"
+import { Color, FontWeight, Text } from "presenter";
+
+export const BLUE = Color("#2563eb");
+export const RED = Color("#dc2626");
+
+export const Title = (text: string) =>
+  Text(text, {
+    x: 240,
+    y: 200,
+    fontFamily: "Georgia, serif",
+    fontSize: 200,
+    fontWeight: FontWeight.BOLD,
+  });
+```
+
+Then, use them in any slide:
+
+```typescript
+import { RED, Title } from "../theme";
+
+export const MarsSlide = Slide({
+  title: "Mars",
+  objects: [
+    Title("Mars"),
+    Circle({ x: 1920, y: 1200, radius: 500, fillColor: RED }),
+  ],
+});
+```
+
+To share a theme between presentations, make it a
+[library](/tutorial/tools/libraries).
+
+## Next steps
+
+At this point, you have enough information to create a presentation! To see more
+about what Presenter.js enables you to create in slides, continue to [Beyond the
+Basics](/tutorial/beyond), or explore powerful interactivity features in
+[Interactivity](/tutorial/interactivity).
+
+## Learn more
+
+- See [Presentation](/docs/core/presentation) and
+  [BrowserCanvasRenderer](/docs/core/browser-canvas-renderer) in the reference.

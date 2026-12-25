@@ -1,0 +1,38 @@
+# Remote Control
+
+You can control your slides from another device, like a phone or tablet, so that you can
+step away from your computer during a presentation.
+
+## Connecting a device
+
+1. Set `live: true` in `src/main.ts`, as in
+   [Audience Polls](/tutorial/interactivity/polls#going-live).
+2. Start your presentation, and press the backtick key (`` ` ``) to open the navigator.
+3. Select the live status at the top of the navigator.
+4. Scan the **Remote control** code with the device.
+
+The device needs to be on the same network as your computer. If it isn't, use a
+Presenter.js [**relay server**](/tutorial/interactivity/relay).
+
+:::warning
+
+Anyone with the remote's link can control your slides, so don't share the remote
+control with anyone who shouldn't have control of the presentation. The QR code
+that audience members use to respond to polls and ask questions is a different
+code.
+
+:::
+
+## Using the remote
+
+The remote shows the current slide, what's next, and your notes.
+
+- **Swipe** the slide, or use the buttons, to change slides.
+- **Hold** the slide to create a virtual "laser pointer" to highlight part of the slide.
+- **All slides** lets you choose a slide.
+- **Audience** manages your polls and questions.
+
+## Learn more
+
+- [Relay](/docs/audience/relay) in the reference covers how devices connect
+  to a presentation.

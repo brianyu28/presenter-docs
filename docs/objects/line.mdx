@@ -1,0 +1,60 @@
+import dashedLineCode from "!!raw-loader!@site/src/examples/code/DashedLine.ts";
+import Example from "@site/src/components/Example";
+import * as dashedLine from "@site/src/examples/code/DashedLine";
+
+# Line
+
+A `Line` goes between two points, or between two objects.
+
+```typescript
+Line(props?): Line
+```
+
+<Example module={dashedLine} code={dashedLineCode} />
+
+## Properties
+
+`Line` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property            | Type                  | Default                   | Description                                                                                                              |
+| ------------------- | --------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `startX`, `startY`  | `number`              | `0`                       | Where the line starts. If there's a `from`, it's how far from where the line would attach.                               |
+| `endX`, `endY`      | `number`              | `100`, or `0` with a `to` | Where the line ends. If there's a `to`, it's how far from where the line would attach.                                   |
+| `from`              | `SlideObject \| null` | `null`                    | An object for the line to start at, which it follows as it moves.                                                        |
+| `to`                | `SlideObject \| null` | `null`                    | An object for the line to end at.                                                                                        |
+| `fromAnchor`        | `Anchor \| null`      | `null`                    | The [point](/docs/core/position-and-anchor#anchor) of `from` to start at. With `null`, it's the side that faces the end. |
+| `toAnchor`          | `Anchor \| null`      | `null`                    | The point of `to` to end at. With `null`, it's the side that faces the start.                                            |
+| `gap`               | `number`              | `0`                       | Space between the line and each object that it's attached to.                                                            |
+| `width`             | `number`              | `10`                      | How thick the line is.                                                                                                   |
+| `color`             | `Color`               | `Color.BLACK`             | The color of the line.                                                                                                   |
+| `isRounded`         | `boolean`             | `false`                   | Whether the ends of the line, and of each dash, are rounded.                                                             |
+| `dashLength`        | `number`              | `0`                       | The length of each dash, including its rounded ends. `0` is a solid line.                                                |
+| `dashGap`           | `number \| null`      | `null`                    | Space between dashes. With `null`, it's the same as `dashLength`.                                                        |
+| `drawn`             | `number`              | `1`                       | How much of the line is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).                                  |
+| `isDrawnFromCenter` | `boolean`             | `false`                   | Whether the line is drawn from its center out, rather than from its start.                                               |
+
+## Connecting objects
+
+Set `from` and `to` to objects on the slide, and the line stays connected to them as
+they move and change size. The objects can be in a group, even if the line isn't.
+
+```typescript
+Line({ from: sun, to: earth, gap: 40 });
+```
+
+You can connect only one end, and set where the other is:
+
+```typescript
+Line({ from: label, endX: 1920, endY: 1080 });
+```
+
+With `from` or `to`, the start and end positions move the line from where it would
+attach. Two lines between the same objects, for example, can be side by side:
+
+```typescript
+Line({ from: sun, to: earth, startY: -40, endY: -40 });
+Line({ from: sun, to: earth, startY: 40, endY: 40 });
+```
+
+PowerPoint only has a few kinds of dashes, so [exports](/docs/tools/cli#export) to it
+use the closest one.

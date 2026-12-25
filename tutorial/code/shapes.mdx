@@ -1,0 +1,45 @@
+import cometCode from "!!raw-loader!@site/src/examples/code/Comet.ts";
+import outlinesCode from "!!raw-loader!@site/src/examples/code/Outlines.ts";
+import shapeBasicsCode from "!!raw-loader!@site/src/examples/code/ShapeBasics.ts";
+import Example from "@site/src/components/Example";
+import * as comet from "@site/src/examples/code/Comet";
+import * as outlines from "@site/src/examples/code/Outlines";
+import * as shapeBasics from "@site/src/examples/code/ShapeBasics";
+
+# Shapes
+
+Use `Rectangle`, `Circle`, and `Polygon` for simple shapes:
+
+<Example module={shapeBasics} code={shapeBasicsCode} />
+
+A `Rectangle` has a `width` and a `height`, a `Circle` has a `radius`, and a `Polygon`
+has a list of `points`.
+
+## Outlines
+
+Set a `strokeWidth` to give a shape an outline, and a `strokeColor` for its color. Use
+`Draw` to draw the outline:
+
+<Example module={outlines} code={outlinesCode} />
+
+`Transparent(blue)` is a see-through version of a color, so that animating to `blue`
+fades it in. For a shape that's only an outline, use `Color.TRANSPARENT`.
+
+## Paths
+
+For any other shape, use a `Path`. The `Path` object uses the syntax for a [path
+in
+SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths),
+so you can draw one in a design tool that supports SVG and use the resulting path:
+
+<Example module={comet} code={cometCode} />
+
+Use `viewboxWidth` and `viewboxHeight` to specify the size of the path's own
+coordinate system. `width` and `height` specify how large the path is on the
+slide.
+
+## Learn more
+
+- [Rectangle](/docs/objects/rectangle), [Circle](/docs/objects/circle),
+  [Polygon](/docs/objects/polygon), and [Path](/docs/objects/path) in the reference
+  show additional properties for shapes.

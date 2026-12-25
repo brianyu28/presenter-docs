@@ -1,40 +1,27 @@
----
-sidebar_position: 11
----
-
-import SpotlightFocus from "@site/src/demos/SpotlightFocus";
+import spotlightBasicsCode from "!!raw-loader!@site/src/examples/beyond/SpotlightBasics.ts";
+import Example from "@site/src/components/Example";
+import * as spotlightBasics from "@site/src/examples/beyond/SpotlightBasics";
 
 # Spotlight
 
-`Spotlight` dims the full slide except for one rectangular focus region. It is
-useful for walking through a diagram, interface, or sequence one area at a time.
-
-<SpotlightFocus />
-
-Set the clear region with `x`, `y`, `width`, `height`, and `anchor`.
-`cornerRadius` rounds its corners. The alpha channel of `color` determines how
-strongly the rest of the slide is dimmed:
+A `Spotlight` dims the whole slide except for one part of it.
 
 ```typescript
-Spotlight({
-  color: Color(0, 0, 0, 0.75),
-});
+Spotlight(props?): Spotlight
 ```
 
-Place the spotlight after the content it should dim in the slide's `objects`
-array. Animate its position and dimensions to move focus between targets, or
-animate `opacity` to reveal and dismiss the entire effect.
+<Example module={spotlightBasics} code={spotlightBasicsCode} />
 
-The full list of available `Spotlight` properties is below:
+Put the spotlight after the objects that it dims in the slide's `objects`.
 
-| Property       | Type             | Description                                            | Default               |
-| -------------- | ---------------- | ------------------------------------------------------ | --------------------- |
-| `anchor`       | `Anchor`         | Defines which point of spotlight area sits at `(x, y)` | `Anchor.TOP_LEFT`     |
-| `cornerRadius` | `number`         | Amount of corner rounding on spotlight area, in pixels | `50`                  |
-| `description`  | `string \| null` | Accessible description of spotlight                    | `null`                |
-| `height`       | `number`         | Height of spotlight area, in pixels                    | `200`                 |
-| `color`        | `Color`          | Color of dimmed region                                 | `Color(0, 0, 0, 0.8)` |
-| `opacity`      | `number`         | Opacity of dimmed region                               | `1`                   |
-| `width`        | `number`         | Width of spotlight area, in pixels                     | `200`                 |
-| `x`            | `number`         | Horizontal position of spotlight area                  | `0`                   |
-| `y`            | `number`         | Vertical position of spotlight area                    | `0`                   |
+## Properties
+
+`Spotlight` supports these properties in addition to the [common properties](/docs/core/common-properties):
+
+| Property          | Type     | Default               | Description                                                                                    |
+| ----------------- | -------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| `x`, `y`          | `number` | `0`                   | Where the clear part's `anchor` goes.                                                          |
+| `width`, `height` | `number` | `200`                 | The size of the clear part.                                                                    |
+| `anchor`          | `Anchor` | `Anchor.TOP_LEFT`     | The [point](/docs/core/position-and-anchor#anchor) of the clear part that sits at `x` and `y`. |
+| `cornerRadius`    | `number` | `50`                  | How round the clear part's corners are, in pixels.                                             |
+| `color`           | `Color`  | `Color(0, 0, 0, 0.8)` | The color over the rest of the slide. Its alpha is how much the slide is dimmed.               |

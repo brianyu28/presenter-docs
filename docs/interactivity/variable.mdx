@@ -1,0 +1,81 @@
+import planetSizeCode from "!!raw-loader!@site/src/examples/interactivity/PlanetSize.ts";
+import variableListCode from "!!raw-loader!@site/src/examples/reference/VariableList.ts";
+import Example from "@site/src/components/Example";
+import * as planetSize from "@site/src/examples/interactivity/PlanetSize";
+import * as variableList from "@site/src/examples/reference/VariableList";
+
+# Variable
+
+A `Variable` is a value that can change while you present. Any property of any object
+can use one, and the object updates whenever the value does.
+
+```typescript
+Variable<T>(initialValue: T, options?): Variable<T>
+```
+
+<Example module={planetSize} code={planetSizeCode} />
+
+`initialValue` can be a number, or anything else, like text, `true`, or a list:
+
+<Example module={variableList} code={variableListCode} />
+
+A variable isn't part of a slide, so its value stays the same from one slide to the
+next, and several slides can use it.
+
+## Options
+
+| Option       | Type     | Description                                                                                                                                                                                                    |
+| ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`       | `string` | What the variable is called in the navigator, and beside a [slider](/docs/interactivity/variable-slider). Variables with a name can be changed in the navigator, where your audience doesn't see the controls. |
+| `min`, `max` | `number` | The least and the most that a number can be set to.                                                                                                                                                            |
+| `step`       | `number` | What a number is rounded to a multiple of when it's set by hand, counting from `min`.                                                                                                                          |
+
+## Methods
+
+| Method      | Type                                                           | Description                                                                                                                          |
+| ----------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `get`       | `() => T`                                                      | Returns the value now, or what it's changing to.                                                                                     |
+| `set`       | `(value: T \| ((current: T) => T), duration?: number) => void` | [Changes the value](#changing-a-variable).                                                                                           |
+| `reset`     | `() => void`                                                   | Goes back to the value that the slide's animations give it.                                                                          |
+| `subscribe` | `(listener: (value: T) => void) => () => void`                 | Calls a function each time the value that's shown changes, including partway through an animation. Returns a function that stops it. |
+| `map`       | `(transform: (value: T) => U) => LiveValue<U>`                 | Returns a [live value](/docs/interactivity/live-value) that's computed from this one.                                                |
+
+## Changing a variable
+
+`set` changes a variable by hand, like when something is
+[clicked or dragged](/docs/interactivity/event-handling). Give it a new value, or a function
+that gets the current one:
+
+```typescript
+size.set(500);
+size.set((current) => current + 50);
+size.set(500, 1000); // Over 1000 milliseconds
+```
+
+What uses the variable moves to its new value over 400 milliseconds, or right away while
+something is dragged. Numbers stay between `min` and `max`, on a `step`.
+
+Press R while presenting to reset every variable.
+
+## Animating
+
+Animations can change a variable's `value`, along with everything that uses it:
+
+```typescript
+Animate(size, { value: 600 });
+Update(size, { value: 100 });
+```
+
+The variable doesn't need to be in the slide's `objects`. A value that you set by hand
+lasts until an animation changes the variable.
+
+In [exports](/docs/tools/cli#export), each variable has the value that animations give
+it, or its `initialValue`.
+
+## isVariable
+
+```typescript
+isVariable(value: unknown): boolean
+```
+
+Returns whether something is a variable.

@@ -25,6 +25,8 @@ Arrow({ startX: 400, startY: 1080, endX: 1600, endY: 1080, width: 12, color: gra
 
 `width` is the thickness. Both have `drawn`. `Line` has `isRounded`, and `Arrow` has `arrowheadSize`, `isArrowheadDoubled`, and `isArrowheadFilled`. Leave a gap of 20–40 pixels between an arrow and what it connects.
 
+To connect objects, use `Arrow({ from: box, to: circle, gap: 30 })` instead of coordinates (0.18.0+). It attaches to the sides that face each other, or to `fromAnchor` and `toAnchor`, and follows the objects as they move.
+
 For dashes, set `dashLength` and optionally `dashGap` on a `Line`, `Arrow`, or `Path` (0.15.2+). For dots, use `isRounded: true` with a `dashLength` equal to the thickness.
 
 ## Path
@@ -69,7 +71,7 @@ const equation = Equation(String.raw`\frac{1}{2} x = 4`, {
   fontSize: 240,
 });
 
-Animate(equation, { latex: "x = 8" }, ease()); // 0.15.0+
+Animate(equation, { latex: "x = 8" }); // 0.15.0+
 ```
 
 Parts in both equations move, and the rest fade. To choose what matches, wrap parts of both in `\key{name}{...}`.
@@ -134,7 +136,7 @@ const Meter = defineObject({
 });
 
 const meter = Meter({ value: 0.2, x: 400, y: 1000 });
-Animate(meter, { value: 0.9 }, ease());
+Animate(meter, { value: 0.9 });
 ```
 
 `draw` must give the same result for the same properties, so don't use randomness. Its second argument has `boundsOf(object)`, to follow another object on the slide, `measureText(text)`, and `slideSize`.

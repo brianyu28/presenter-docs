@@ -1,8 +1,44 @@
+import type { Options as RedirectsOptions } from "@docusaurus/plugin-client-redirects";
+import type { Options as DocsOptions } from "@docusaurus/plugin-content-docs";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import { themes as prismThemes } from "prism-react-renderer";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+
+const EDIT_URL = "https://github.com/brianyu28/presenter-docs/tree/main/";
+
+/** Pages of the reference that have moved, and where to. */
+const MOVED_DOCS: Record<string, string> = {
+  "basics/accessibility": "core/common-properties",
+  "basics/animation": "animation",
+  "basics/exporting": "tools/cli",
+  "basics/groups": "objects/group",
+  "basics/markdown": "markdown/functions",
+  "basics/objects": "core/common-properties",
+  "basics/presentation": "core/presentation",
+  "basics/presenting": "tools/keyboard-shortcuts",
+  "basics/text": "objects/text",
+  "objects/charts-and-tables": "objects/chart",
+  "objects/lines": "objects/line",
+  "objects/media": "objects/image",
+  "objects/shapes": "objects",
+  "markdown/layout": "markdown/layouts",
+  "markdown/slides": "markdown/syntax",
+  "advanced/code": "code-and-terminal/code",
+  "advanced/computed-objects": "extensions/define-object",
+  "advanced/interpolators": "animation/interpolators",
+  "advanced/libraries": "tools/create-presenter",
+  "advanced/match-transition": "animation/match-transition",
+  "advanced/relay": "audience/relay",
+  "advanced/three": "3d/scene",
+  "advanced/variables": "interactivity/variable",
+  "advanced/videos": "tools/cli",
+  "category/basics": "core",
+  "category/objects": "objects",
+  "category/markdown": "markdown",
+  "category/advanced": "",
+};
 
 const config: Config = {
   title: "Presenter.js",
@@ -35,7 +71,35 @@ const config: Config = {
     locales: ["en"],
   },
 
-  plugins: ["./plugins/agentSkills.ts"],
+  clientModules: ["./src/scrollToHash.ts"],
+
+  plugins: [
+    "./plugins/agentSkills.ts",
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "tutorial",
+        path: "tutorial",
+        routeBasePath: "tutorial",
+        sidebarPath: "./sidebarsTutorial.ts",
+        editUrl: EDIT_URL,
+      } satisfies DocsOptions,
+    ],
+    [
+      "@docusaurus/plugin-client-redirects",
+      {
+        redirects: [
+          { from: "/docs/start", to: "/tutorial/start" },
+          { from: "/docs/editor", to: "/tutorial/tools/editor" },
+          { from: "/docs/agents", to: "/tutorial/tools/agents" },
+          ...Object.entries(MOVED_DOCS).map(([from, to]) => ({
+            from: `/docs/${from}`,
+            to: to === "" ? "/docs" : `/docs/${to}`,
+          })),
+        ],
+      } satisfies RedirectsOptions,
+    ],
+  ],
 
   presets: [
     [
@@ -43,8 +107,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
-          editUrl:
-            "https://github.com/brianyu28/presenter-docs/tree/main/packages/create-docusaurus/templates/shared/",
+          editUrl: EDIT_URL,
         },
         blog: {
           showReadingTime: true,
@@ -52,8 +115,7 @@ const config: Config = {
             type: ["rss", "atom"],
             xslt: true,
           },
-          editUrl:
-            "https://github.com/brianyu28/presenter-docs/tree/main/packages/create-docusaurus/templates/shared/",
+          editUrl: EDIT_URL,
           // Useful options to enforce blogging best practices
           onInlineTags: "warn",
           onInlineAuthors: "warn",
@@ -80,9 +142,16 @@ const config: Config = {
       items: [
         {
           type: "docSidebar",
+          docsPluginId: "tutorial",
+          sidebarId: "tutorial",
+          position: "left",
+          label: "Tutorial",
+        },
+        {
+          type: "docSidebar",
           sidebarId: "docs",
           position: "left",
-          label: "Docs",
+          label: "Reference",
         },
         { to: "/blog", label: "Blog", position: "left" },
         {
@@ -96,11 +165,15 @@ const config: Config = {
       style: "dark",
       links: [
         {
-          title: "Docs",
+          title: "Learn",
           items: [
             {
-              label: "Get Started",
-              to: "/docs/start",
+              label: "Tutorial",
+              to: "/tutorial/start",
+            },
+            {
+              label: "Reference",
+              to: "/docs",
             },
           ],
         },

@@ -1,0 +1,65 @@
+import bulletsCode from "!!raw-loader!@site/src/examples/code/Bullets.ts";
+import styledTextCode from "!!raw-loader!@site/src/examples/code/StyledText.ts";
+import subscriptsCode from "!!raw-loader!@site/src/examples/reference/Subscripts.ts";
+import Example from "@site/src/components/Example";
+import * as bullets from "@site/src/examples/code/Bullets";
+import * as styledText from "@site/src/examples/code/StyledText";
+import * as subscripts from "@site/src/examples/reference/Subscripts";
+
+# Styled Text
+
+Text can have parts with styles of their own, and paragraphs with bullets and
+indentation. Instead of a string, give `Text` a list of its lines:
+
+<Example module={styledText} code={styledTextCode} />
+
+```typescript
+type TextContent = string | ((TextUnit | string)[] | TextParagraph)[];
+```
+
+Each line is a list of its parts, or a [`TextParagraph`](#textparagraph).
+
+## TextUnit
+
+```typescript
+TextUnit(text: string, props?): TextUnit
+```
+
+A part of a line. Anything that it doesn't set comes from the text that it's in.
+
+| Property        | Type                   | Description                                                     |
+| --------------- | ---------------------- | --------------------------------------------------------------- |
+| `text`          | `string`               | The part's text, which is the first argument.                   |
+| `color`         | `Color`                | The color of the text.                                          |
+| `fontFamily`    | `string`               | One or more fonts, like in CSS.                                 |
+| `fontSize`      | `number`               | The size of the font, in pixels.                                |
+| `fontWeight`    | `FontWeight \| number` | How bold the text is.                                           |
+| `fontStyle`     | `FontStyle`            | `FontStyle.NORMAL`, `FontStyle.ITALIC`, or `FontStyle.OBLIQUE`. |
+| `letterSpacing` | `number`               | Space between letters, where `1` is normal.                     |
+| `ligatures`     | `boolean`              | Whether letters like “fi” can join together.                    |
+| `subscript`     | `boolean`              | Whether the text is smaller and lower.                          |
+| `superscript`   | `boolean`              | Whether the text is smaller and higher.                         |
+
+<Example module={subscripts} code={subscriptsCode} />
+
+## TextParagraph
+
+```typescript
+TextParagraph(content: string | (TextUnit | string)[], props?): TextParagraph
+```
+
+A line that can be indented, spaced apart, or have a bullet. If it wraps, its other
+lines line up with the first.
+
+<Example module={bullets} code={bulletsCode} />
+
+| Property       | Type                         | Default  | Description                                                                                                                                        |
+| -------------- | ---------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `units`        | `(TextUnit \| string)[]`     | Required | The paragraph's parts, which are the first argument. A string is one part.                                                                         |
+| `marker`       | `TextUnit \| string \| null` | `null`   | A bullet or number to the left of the first line. It isn't counted in the text's `length`, and appears along with the paragraph's first character. |
+| `indent`       | `number`                     | `0`      | Pixels between the left side of the text and the paragraph.                                                                                        |
+| `markerIndent` | `number`                     | `0`      | Pixels between the left side of the text and the marker.                                                                                           |
+| `spaceBefore`  | `number`                     | `0`      | Extra pixels above the paragraph, unless it's the first one.                                                                                       |
+
+For longer text with headings and lists, [`Markdown`](/docs/markdown/functions#markdown)
+makes paragraphs like these from Markdown.

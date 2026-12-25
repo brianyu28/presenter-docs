@@ -1,0 +1,41 @@
+# Open and Close
+
+Your audience can only answer an [input](/docs/audience/live-options#inputs) while it's
+open.
+
+```typescript
+Open(input, options?): Update
+Close(input, options?): Update
+```
+
+`Open` and `Close` are animations, so each one is a build, or part of one:
+
+```typescript
+Slide({
+  objects: [poll, title, chart],
+  animations: [
+    Open(poll),
+    [Close(poll), FadeIn(chart)], // Shows the results once nobody can answer
+  ],
+});
+```
+
+An input also closes when you leave its slide, unless the next slide opens it too. It
+keeps its answers either way.
+
+Both take the [options of `Update`](/docs/animation/presets#update), like a `delay` and
+`notes`.
+
+## Staying open
+
+Inputs in the [`live` option's `inputs`](/docs/audience/live-options) start out open,
+and stay open on every slide. To start one open on only its own slide, set its `open`
+option:
+
+```typescript
+const poll = Choice("planet", { options: ["Venus", "Mars"], open: true });
+```
+
+You can also open or close any input yourself, in the navigator or on a
+[remote](/tutorial/interactivity/remote). For an input on a slide, that lasts until you go to
+another slide, even if you reload the page.

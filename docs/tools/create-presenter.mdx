@@ -1,0 +1,130 @@
+# create-presenter
+
+`npm create presenter` sets up a new presentation:
+
+```bash
+npm create presenter my-presentation
+```
+
+It also works as `pnpm create presenter`, `yarn create presenter`, and
+`bun create presenter`. The project uses whichever one you run. If you leave out the
+name, you're asked for it.
+
+## Options
+
+| Option               | What it does                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------ |
+| `--markdown`         | Writes slides in [Markdown](/docs/markdown/syntax), in `src/slides.md`, instead of in TypeScript |
+| `--theme <package>`  | Starts from a [library](#theme), like `../my-library` or `@scope/my-library`                     |
+| `--lib`              | Creates a [library](#libraries) to share between presentations                                   |
+| `--source`           | With `--lib`, shares the library's TypeScript directly, so that it doesn't need to be built      |
+| `--workspace`        | Creates a [workspace](#workspaces) of presentations that share a library                         |
+| `--relay <platform>` | Creates a [relay](/docs/audience/relay) for `cloudflare` or `docker`                             |
+| `--directory <name>` | Names the project's directory, instead of using one made from its name                           |
+| `--prettier`         | Sets up [Prettier](https://prettier.io) to format code                                           |
+| `-h`, `--help`       | Lists these options                                                                              |
+
+With npm, add an extra `--` before any options:
+
+```bash
+npm create presenter my-presentation -- --markdown
+```
+
+## What it creates
+
+| File                  | What it's for                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| `src/presentation.ts` | The [presentation](/docs/core/presentation)                                            |
+| `src/slides/`         | The slides                                                                             |
+| `src/size.ts`         | The slides' size                                                                       |
+| `src/main.ts`         | Shows the presentation in a [browser](/docs/core/browser-canvas-renderer)              |
+| `public/`             | Add this directory yourself, for images and other files                                |
+| `vite.config.ts`      | Settings for [Vite](https://vite.dev), with the [Vite plugin](/docs/tools/vite-plugin) |
+
+| Script               | What it does                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run serve`      | Shows the presentation at `http://localhost:8080`                                          |
+| `npm run build`      | Checks types, and creates a website in `dist`                                              |
+| `npm run editor`     | Opens the [visual editor](/tutorial/tools/editor)                                          |
+| `npm run export:pdf` | Exports a PDF. There's one for each kind of [export](/docs/tools/cli#export) except video. |
+
+## Libraries
+
+A library shares themes, objects, and slides between presentations:
+
+```bash
+npm create presenter my-library -- --lib
+```
+
+Presentations can use anything that it exports from `src/index.ts`. Run `npm run build`
+to build it, or `npm run watch` to build it again whenever it changes. With `--source`,
+there's nothing to build, but only projects that compile TypeScript from their
+dependencies can use it, like those made with `create-presenter`.
+
+Install a library from its directory, and then import from it by name:
+
+```bash
+cd my-presentation
+npm install ../my-library
+```
+
+```ts
+import { TitleText } from "my-library";
+```
+
+If your presentation wasn't made with `create-presenter`, add
+`resolve: { dedupe: ["presenter"] }` to its Vite config. Otherwise, it and the library
+could each have their own copy of Presenter.js.
+
+### Starting from a library {/* #theme */}
+
+`--theme` creates a presentation that already uses a library:
+
+```bash
+npm create presenter my-presentation -- --theme ../my-library
+```
+
+The library's `starter` directory has the files that new presentations begin with, in
+place of the usual ones.
+
+- It needs a `src/presentation.ts` that exports `presentation`. Everything else is
+  optional.
+- A `package.json` in it is combined with the presentation's own, so it only needs the
+  scripts and dependencies to add.
+- `{{ projectTitle }}` and `{{ projectName }}` in its files are replaced with the
+  presentation's title and name.
+- The library's peer dependencies are installed too, apart from optional ones.
+
+A theme can also be a directory with a `starter` directory and no `package.json`. Its
+files are copied, and the presentation doesn't depend on it afterward.
+
+## Workspaces
+
+A workspace keeps several presentations together with a library that they share:
+
+```bash
+npm create presenter my-course -- --workspace
+```
+
+The library is in `common`. To add a presentation that uses it, run this from the
+workspace's directory:
+
+```bash
+npm run new "My Presentation"
+```
+
+- Everything is installed together, with one lockfile.
+- `npm run build` builds every presentation.
+- `npm run clean` deletes installed and built files to save space, until you run
+  `npm install` again.
+
+To share an image, import it in the library:
+
+```ts
+import { Image } from "presenter";
+import logo from "../images/logo.svg";
+
+export function Logo(props: Partial<Image> | null = null) {
+  return Image({ imagePath: logo, width: 600, height: 600, ...props });
+}
+```

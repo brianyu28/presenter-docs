@@ -1,0 +1,90 @@
+import markdownObjectCode from "!!raw-loader!@site/src/examples/reference/MarkdownObject.ts";
+import Example from "@site/src/components/Example";
+import * as markdownObject from "@site/src/examples/reference/MarkdownObject";
+
+# Functions
+
+These come from `presenter/markdown`, to use Markdown in slides that are written in
+code.
+
+## Markdown
+
+```typescript
+Markdown(source: string, props?): Text
+```
+
+Makes a [`Text`](/docs/objects/text) object from Markdown:
+
+<Example module={markdownObject} code={markdownObjectCode} />
+
+It takes the same properties as `Text`, along with a `theme`, which has
+[styles for each kind of element](/docs/markdown/themes#elements). Set a `width`, so
+that long paragraphs wrap.
+
+Markdown can be indented to line up with the code around it, as long as it starts on a
+line of its own.
+
+It supports the same [text](/docs/markdown/syntax#text) as slides do. Tables and images
+become plain text, since it only makes one text object.
+
+Headings are sized when the text is made, so animating `fontSize` doesn't change them.
+To animate the size of everything, put the text in a [`Group`](/docs/objects/group), and
+animate the group's `scale`.
+
+## parseMarkdown
+
+```typescript
+parseMarkdown(source: string, options?): TextParagraph[]
+```
+
+Returns only the [content](/docs/objects/styled-text) of some text, to change what an
+object says. Give it the same `fontSize` and `theme` as the object has:
+
+```typescript
+Animate(notes, {
+  text: parseMarkdown("## The **Far Side** of the Moon", { fontSize: 150 }),
+});
+```
+
+| Option     | Type                                | Default | Description                                                                           |
+| ---------- | ----------------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `fontSize` | `number \| undefined`               | `100`   | The font size of the text object that it's for, which other sizes are relative to.    |
+| `theme`    | `PartialMarkdownTheme \| undefined` | `{}`    | [Styles](/docs/markdown/themes#elements) for each kind of element.                    |
+| `isInline` | `boolean \| undefined`              | `false` | Whether it's all one line, like a title, so that text like “1. Mercury” isn't a list. |
+
+## createMarkdownSlides
+
+```typescript
+createMarkdownSlides(source: string, options?): Slide[]
+```
+
+Makes slides from Markdown that isn't in a file, or in one that's imported as text:
+
+```typescript
+import { createMarkdownSlides } from "presenter/markdown";
+
+const slides = createMarkdownSlides("# Hello, world!", { theme });
+```
+
+Importing a Markdown file does this for you. On its own, it needs to be given anything
+that the Markdown uses other than text and tables:
+
+| Option     | Type                                                | Default      | Description                                                                       |
+| ---------- | --------------------------------------------------- | ------------ | --------------------------------------------------------------------------------- |
+| `theme`    | `SlideTheme`                                        | `{}`         | The slides' [theme](/docs/markdown/themes).                                       |
+| `images`   | `Readonly<Record<string, MarkdownImage>>`           | `{}`         | The images in the Markdown, by the path that each has there.                      |
+| `Code`     | `MarkdownCodeFactory`                               | None         | `Code` from [`presenter-code`](/docs/code-and-terminal/code), for blocks of code. |
+| `Equation` | `(latex: string, props: EquationProps) => Equation` | None         | `Equation` from [`presenter/equation`](/docs/objects/equation), for equations.    |
+| `file`     | `string`                                            | `"Markdown"` | The name of the Markdown's file, for warnings and errors.                         |
+
+```typescript
+createMarkdownSlides(source, {
+  Code,
+  Equation,
+  images: { "./map.png": { url: "/map.png", width: 800, height: 600 } },
+});
+```
+
+Each image has a `url` to load it from, along with a `width` and a `height`, whose units
+don't matter. Code isn't highlighted unless the theme's
+[`Code`](/docs/markdown/themes#code) gives it a `language`.

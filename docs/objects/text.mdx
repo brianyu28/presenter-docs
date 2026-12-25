@@ -1,104 +1,154 @@
----
-sidebar_position: 3
----
+import changingTextCode from "!!raw-loader!@site/src/examples/code/ChangingText.ts";
+import textBoxCode from "!!raw-loader!@site/src/examples/code/TextBox.ts";
+import textAlignmentsCode from "!!raw-loader!@site/src/examples/reference/TextAlignments.ts";
+import textOptionsCode from "!!raw-loader!@site/src/examples/reference/TextOptions.ts";
+import Example from "@site/src/components/Example";
+import * as changingText from "@site/src/examples/code/ChangingText";
+import * as textBox from "@site/src/examples/code/TextBox";
+import * as textAlignments from "@site/src/examples/reference/TextAlignments";
+import * as textOptions from "@site/src/examples/reference/TextOptions";
 
 # Text
 
-See the [Text Basics](/docs/basics/text) guide for an introduction to `Text` in Presenter.js.
+```typescript
+Text(content?: TextContent | number, props?): Text
+```
 
-## `Text`
+<Example module={textOptions} code={textOptionsCode} />
 
-`Text` is a `SlideObject` that can render text on a slide.
+`content` can be:
 
-`Text` supports all of the properties of `TextStyle` (described next in this document), plus the properties below:
+- A string, where `\n` starts a new line.
+- A list of lines, for [styled text and paragraphs](/docs/objects/styled-text).
+- A number, which is written with a [`format`](/docs/objects/number-formats).
 
-| Property            | Type                 | Description                                                             | Default                        |
-| ------------------- | -------------------- | ----------------------------------------------------------------------- | ------------------------------ |
-| `alignment`         | `Alignment`          | Defines how lines of text should be aligned                             | `Alignment.LEFT`               |
-| `anchor`            | `Anchor`             | Defines which point of the text's box sits at `(x, y)`                  | `Anchor.TOP_LEFT`              |
-| `backgroundColor`   | `Color`              | Color that fills the box behind the text                                | `Color.TRANSPARENT`            |
-| `borderColor`       | `Color`              | Color of the line around the box                                        | `Color.BLACK`                  |
-| `borderWidth`       | `number`             | Width of the line around the box                                        | `0`                            |
-| `cornerRadius`      | `number`             | Radius of the box's corners                                             | `0`                            |
-| `description`       | `string \| null`     | Accessible description of text                                          | String version of text content |
-| `format`            | `TextFormat \| null` | How to write `value`                                                    | `null`                         |
-| `height`            | `number \| null`     | Height of the box                                                       | `null` (fits the text)         |
-| `length`            | `number \| null`     | Number of visible characters of text                                    | `null` (shows all)             |
-| `lineSpacing`       | `number`             | Relative amount of space between lines                                  | `1`                            |
-| `maxWidth`          | `number \| null`     | Widest the box can be when `width` is `null`, with text wrapping to fit | `null` (no limit)              |
-| `opacity`           | `number`             | Opacity of text                                                         | `1`                            |
-| `paddingX`          | `number`             | Space between the box's left and right sides and text                   | `0`                            |
-| `paddingY`          | `number`             | Space between the box's top and bottom and text                         | `0`                            |
-| `paragraphs`        | `number \| null`     | Number of visible paragraphs of text                                    | `null` (shows all)             |
-| `text`              | `TextContent`        | Text to render on slide                                                 | `""`                           |
-| `value`             | `number \| null`     | Number to show instead of `text`                                        | `null`                         |
-| `verticalAlignment` | `VerticalAlignment`  | Where text goes in a box with a `height`                                | `VerticalAlignment.TOP`        |
-| `width`             | `number \| null`     | Width of the box, which text wraps inside of                            | `null` (fits the text)         |
-| `x`                 | `number`             | Horizontal position of text                                             | `0`                            |
-| `y`                 | `number`             | Vertical position of text                                               | `0`                            |
+For text written in Markdown, see [`Markdown`](/docs/markdown/functions#markdown).
 
-See [Text in a box](/docs/basics/text#text-in-a-box) for how the box's properties
-work together, and [Numbers](/docs/basics/text#numbers) for `value` and `format`.
+## Properties
 
-`VerticalAlignment` is one of `VerticalAlignment.TOP`, `VerticalAlignment.MIDDLE`,
-or `VerticalAlignment.BOTTOM`.
+`Text` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-## `TextStyle`
+| Property     | Type                 | Default           | Description                                                                                                                                                             |
+| ------------ | -------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`       | `TextContent`        | `""`              | What the text says, which is the first argument of `Text()`. See [Styled Text](/docs/objects/styled-text).                                                              |
+| `value`      | `number \| null`     | `null`            | A number to show instead of `text`. Animating it counts from one number to the other.                                                                                   |
+| `format`     | `TextFormat \| null` | `null`            | How to write `value`. See [Number Formats](/docs/objects/number-formats).                                                                                               |
+| `x`, `y`     | `number`             | `0`               | Where the text's `anchor` goes.                                                                                                                                         |
+| `anchor`     | `Anchor`             | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the text's box that sits at `x` and `y`.                                                                          |
+| `length`     | `number \| null`     | `null`            | How many characters to show, or `null` for all of them. Animate it to [type text](#typing).                                                                             |
+| `paragraphs` | `number \| null`     | `null`            | How many paragraphs to show, or `null` for all of them. Each line of a string is a paragraph, and one that's partly shown, like the third when this is `2.5`, fades in. |
 
-`TextStyle` defines additional properties that can be used to style a full
-`Text` object or individual units of text. `TextStyle` supports the following
-properties:
+### Style
 
-| Property        | Type                   | Description                                      | Default             |
-| --------------- | ---------------------- | ------------------------------------------------ | ------------------- |
-| `color`         | `Color`                | Color to use to render text                      | `Color.BLACK`       |
-| `fontFamily`    | `string`               | Font name or comma-separated list of fonts       | `sans-serif`        |
-| `fontSize`      | `number`               | Size to use to render text                       | `100`               |
-| `fontStyle`     | `FontStyle`            | Style of font (e.g. normal, italic)              | `FontStyle.NORMAL`  |
-| `fontWeight`    | `FontWeight \| number` | Weight of font (e.g. 400 is normal, 700 is bold) | `FontWeight.NORMAL` |
-| `letterSpacing` | `number`               | Space between letters, where `1` is normal       | `1`                 |
-| `ligatures`     | `boolean`              | Whether to render text with ligatures            | `false`             |
-| `subscript`     | `boolean`              | Whether to render text as subscript              | `false`             |
-| `superscript`   | `boolean`              | Whether to render text as superscript            | `false`             |
+A [`TextUnit`](/docs/objects/styled-text#textunit) can set any of these for part of the
+text.
 
-## `TextContent`, `TextUnit`, and `TextParagraph`
+| Property        | Type                   | Default             | Description                                                                                                                |
+| --------------- | ---------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `color`         | `Color`                | `Color.BLACK`       | The color of the text.                                                                                                     |
+| `fontFamily`    | `string`               | `"sans-serif"`      | One or more [fonts](/docs/core/resources-and-fonts#fonts), like in CSS.                                                    |
+| `fontSize`      | `number`               | `100`               | The size of the font, in pixels.                                                                                           |
+| `fontWeight`    | `FontWeight \| number` | `FontWeight.NORMAL` | How bold the text is, like `FontWeight.BOLD` or `700`. See the [named weights](/docs/core/resources-and-fonts#fontweight). |
+| `fontStyle`     | `FontStyle`            | `FontStyle.NORMAL`  | `FontStyle.NORMAL`, `FontStyle.ITALIC`, or `FontStyle.OBLIQUE`.                                                            |
+| `letterSpacing` | `number`               | `1`                 | Space between letters. `1` is normal, and each `0.1` more adds a tenth of the font size.                                   |
+| `ligatures`     | `boolean`              | `false`             | Whether letters like “fi” can join together, in fonts that have them.                                                      |
+| `subscript`     | `boolean`              | `false`             | Whether the text is smaller and lower.                                                                                     |
+| `superscript`   | `boolean`              | `false`             | Whether the text is smaller and higher.                                                                                    |
 
-The text content of a `Text` object has type `TextContent`. `TextContent` can
-either be a `string` (representing a single line of text with consistent
-styling) or it can be an array of lines of text.
+### Lines and size
 
-If `TextContent` is an array of lines of text, each line itself is an array of
-`TextUnit | string`. A `string` represents part of a line that retains the same
-styling as the `Text` object overall. A `TextUnit` represents part of a line
-that can have different text styling.
+| Property            | Type                | Default                 | Description                                                                                                                           |
+| ------------------- | ------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `width`             | `number \| null`    | `null`                  | How wide the text's box is, which its lines wrap to fit. With `null`, it's as wide as its longest line.                               |
+| `maxWidth`          | `number \| null`    | `null`                  | If `width` is `null`, the widest that the box can be. Longer lines wrap, and the box still fits the longest line that's left.         |
+| `height`            | `number \| null`    | `null`                  | How tall the text's box is. With `null`, it's as tall as the text.                                                                    |
+| `alignment`         | `Alignment`         | `Alignment.LEFT`        | Where each line goes between the sides of the box: `Alignment.LEFT`, `Alignment.CENTER`, or `Alignment.RIGHT`.                        |
+| `verticalAlignment` | `VerticalAlignment` | `VerticalAlignment.TOP` | If there's a `height`, where the text goes in it: `VerticalAlignment.TOP`, `VerticalAlignment.MIDDLE`, or `VerticalAlignment.BOTTOM`. |
+| `lineSpacing`       | `number`            | `1`                     | Space from one line to the next, as a multiple of what's normal for the font.                                                         |
 
-A line can also be a `TextParagraph`, which supports the properties below.
-Create one with `TextParagraph(content, properties)`, where `content` is a
-`string` or an array of `TextUnit | string`.
+`alignment` places lines within the text's box, and `anchor` places the box on the
+slide:
 
-| Property       | Type                         | Description                                         | Default |
-| -------------- | ---------------------------- | --------------------------------------------------- | ------- |
-| `indent`       | `number`                     | Pixels to the left of the paragraph                 | `0`     |
-| `marker`       | `TextUnit \| string \| null` | Bullet or number beside the first line              | `null`  |
-| `markerIndent` | `number`                     | Pixels to the left of the marker                    | `0`     |
-| `spaceBefore`  | `number`                     | Extra pixels above the paragraph, unless it's first | `0`     |
+<Example module={textAlignments} code={textAlignmentsCode} />
 
-Markers aren't included in a text's `length`.
+### Box
 
-The full TypeScript types are given below:
+| Property          | Type     | Default             | Description                                                          |
+| ----------------- | -------- | ------------------- | -------------------------------------------------------------------- |
+| `backgroundColor` | `Color`  | `Color.TRANSPARENT` | The color behind the text.                                           |
+| `paddingX`        | `number` | `0`                 | Space between the text and the left and right sides of its box.      |
+| `paddingY`        | `number` | `0`                 | Space between the text and the top and bottom of its box.            |
+| `cornerRadius`    | `number` | `0`                 | How round the box's corners are, in pixels.                          |
+| `borderColor`     | `Color`  | `Color.BLACK`       | The color of the line around the box.                                |
+| `borderWidth`     | `number` | `0`                 | The width of the line around the box, which is centered on its edge. |
+
+<Example module={textBox} code={textBoxCode} />
+
+## Changing text
+
+There are three ways to change what text says:
+
+| Animation                                                         | What it does                                                           |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `Animate(text, { text: "New" })`                                  | Fades out the old text, and then fades in the new text                 |
+| `Text.retype(text, "New")`                                        | Deletes back to where the two differ, and types the rest               |
+| `Animate(text, { text: "New" }, { interpolators: [switchText] })` | Switches right away, while other properties, like `x`, change smoothly |
+
+To switch without anything else changing, use
+[`Update`](/docs/animation/presets#update).
+
+<Example module={changingText} code={changingTextCode} />
+
+### Text.retype
 
 ```typescript
-interface TextUnit extends Partial<TextStyle> {
-  text: string;
-}
-
-interface TextParagraph {
-  units: readonly (TextUnit | string)[];
-  indent: number;
-  marker: TextUnit | string | null;
-  markerIndent: number;
-  spaceBefore: number;
-}
-
-type TextContent = string | ((TextUnit | string)[] | TextParagraph)[];
+Text.retype(text: Text, content: TextContent | number, options?): Animate<Text>
 ```
+
+Takes the [options of `Animate`](/docs/animation/animate#options), or just a duration.
+Its speed is constant, with an `easing` of `Easing.LINEAR`.
+
+`retypeText` does the same thing as one of an animation's
+[`interpolators`](/docs/animation/interpolators), to use it with other changes:
+
+```typescript
+Animate(text, { text: "Mars", x: 1200 }, { interpolators: [retypeText] });
+```
+
+## Typing
+
+```typescript
+Text.writeOn(text: Text, options?): Animate<Text>
+```
+
+Types the rest of a text's characters, from its `length` to the end. Start the text with
+a `length` of 0:
+
+```typescript
+const text = Text("Hello, world!", { length: 0 });
+
+Slide({
+  objects: [text],
+  animations: [Text.writeOn(text, { duration: 2000 })],
+});
+```
+
+It's the same as animating `length` to `null` with an `easing` of `Easing.LINEAR`.
+
+## getTextContentLength
+
+```typescript
+getTextContentLength(content: TextContent): number
+```
+
+Returns how many characters some text has, for animating `length` to a place in it. Line
+breaks and markers aren't counted.
+
+## getTextContent
+
+```typescript
+getTextContent(text: Text): TextContent
+```
+
+Returns what a text object shows, which is its `text`, or its `value` written with its
+`format`. It's useful in [objects of your own](/docs/extensions/define-object).

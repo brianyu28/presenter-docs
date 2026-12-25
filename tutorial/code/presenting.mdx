@@ -1,0 +1,90 @@
+# Presenting
+
+To run your presentation, run `npm run serve`, then visit the URL shown in your
+terminal.
+
+## Moving through slides
+
+| Key                        | What it does                                 |
+| -------------------------- | -------------------------------------------- |
+| Space, → or Page Down      | Go to the next build                         |
+| ← or Page Up               | Go to the previous build                     |
+| Shift → and Shift ←        | Go to the next or previous slide             |
+| G, a slide number, Enter   | Go to a slide (like G 12 Enter for slide 12) |
+| F                          | Toggle full screen mode                      |
+| `` ` `` (the backtick key) | Open or close the navigator                  |
+| ?                          | Show every keyboard shortcut                 |
+
+On a tablet or phone, swipe to change slides.
+
+## Using controls
+
+Move your cursor over the presentation to see the control strip. The control
+strip has buttons for previous and next, the navigator, full screen,
+and keyboard shortcuts.
+
+If a second screen is connected, there's also a button to present slides one one
+screen and the navigator on the other.
+
+## The navigator
+
+The navigator is a window for presenters. The navigator includes:
+
+- **The current slide and the next build.** Click the next one to advance.
+- **Notes** for the current build.
+- **Slides** for navigating to a specific slide.
+- **Variables**, if your slides have [any that you can change](/tutorial/interactivity/variables).
+- **Audience**, if you're using [live polls](/tutorial/interactivity/polls).
+
+You can also [control your slides from another device](/tutorial/interactivity/remote).
+
+## Presenter notes
+
+Set `notes` on a slide or an animation to define the presenter notes for that part of the presentation.
+
+```typescript
+export const MarsSlide = Slide({
+  title: "Mars",
+  notes: "Ask who has seen Mars in the night sky.",
+  objects: [mars, volcano],
+  animations: [
+    FadeIn(volcano, {
+      notes: "Olympus Mons is more than twice as tall as Mount Everest.",
+    }),
+  ],
+});
+```
+
+## Shortcuts
+
+If there's a slide that you might need to jump to quickly at any moment in the
+presentation, give it a `shortcut`:
+
+```typescript
+export const MarsSlide = Slide({
+  title: "Mars",
+  shortcut: "mars",
+  objects: [mars],
+});
+```
+
+To go to it, press G, type `mars`, and press Enter. To go back to where you were, press
+G, B, then Enter.
+
+## Publishing a presentation
+
+A presentation is a website, so you can host it anywhere you can host a static
+website. Build the presentation to create the website's files in the `dist`
+directory:
+
+```bash
+npm run build
+```
+
+For a PDF, a PowerPoint file, or a video instead, see
+[Exporting](/tutorial/tools/exporting).
+
+## Learn more
+
+- See [Keyboard Shortcuts](/docs/tools/keyboard-shortcuts) in the reference
+  for more details on keyboard shortcuts.

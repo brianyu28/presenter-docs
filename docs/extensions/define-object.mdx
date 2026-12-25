@@ -1,0 +1,160 @@
+import meterCode from "!!raw-loader!@site/src/examples/beyond/Meter.ts";
+import underlineCode from "!!raw-loader!@site/src/examples/beyond/Underline.ts";
+import Example from "@site/src/components/Example";
+import * as meter from "@site/src/examples/beyond/Meter";
+import * as underline from "@site/src/examples/beyond/Underline";
+
+# defineObject
+
+`defineObject(definition)` makes a new kind of object (a "computed object"). You
+choose its properties, and its `draw` function turns them into other objects to
+show on the slide.
+
+<Example module={meter} code={meterCode} />
+
+`draw` runs again whenever a property changes, so one animation can update everything
+that the object draws.
+
+## Using the object
+
+`defineObject` returns a function that makes objects, like `Rectangle` or `Text` do. It
+takes the properties in `defaults` along with those that
+[every object has](/docs/core/common-properties), like `opacity` and `onClick`.
+
+```ts
+const meter = Meter({ value: 0.2, x: 420, y: 1130 });
+```
+
+These objects work everywhere that built-in ones do: in groups and grids, with every
+[animation](/docs/animation/animate), with [variables](/docs/interactivity/variable) as
+properties, and in every kind of [export](/docs/tools/cli#export).
+
+`draw` places everything itself, so properties like `x`, `y`, and `anchor` only do
+something if `draw` uses them.
+
+## Definition
+
+| Property        | Type                                              | Default  | Description                                                                                                          |
+| --------------- | ------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `type`          | `string`                                          | Required | Unique name for this kind of object, which can't be a built-in one like `"Circle"`                                   |
+| `defaults`      | `object`                                          | Required | The object's properties and their default values                                                                     |
+| `draw`          | `(object, ctx) => SlideObject[]`                  | Required | Returns the objects to show, given the object as it is now and a [drawing context](/docs/extensions/drawing-context) |
+| `describe`      | `(object) => string`                              |          | Returns a [description](#descriptions) of the object for screen readers                                              |
+| `references`    | `string[]`                                        |          | Properties that hold [other objects on the slide](#references)                                                       |
+| `discrete`      | `string[]`                                        |          | Number and color properties that [shouldn't be blended](#discrete)                                                   |
+| `interpolators` | `Interpolator[]`                                  |          | [Interpolators](/docs/animation/interpolators) for this kind of object's properties                                  |
+| `loader`        | `ObjectLoader & { load: () => Promise<unknown> }` |          | What the object needs to [load](#loading) before it can be drawn                                                     |
+
+`draw` should always return the same objects for the same properties, since exports can
+draw the moments of a presentation in any order. Avoid random numbers and the current
+time.
+
+### TypeScript
+
+A property's type comes from its default. For one that needs a wider type, say what it
+is:
+
+```ts
+defaults: {
+  planets: [] as string[],
+  color: null as Color | null,
+},
+```
+
+To use the object's type elsewhere, like in a function's parameters, get it from the
+function that makes it:
+
+```ts
+const Meter = defineObject({/* ... */});
+type Meter = ReturnType<typeof Meter>;
+```
+
+## Animating properties {/* #animating */}
+
+While an object animates, its number and color properties are blended, so `draw` sees
+every value in between. Every other property, like a string or an array, is already at
+its new value.
+
+To animate those as well, [`ctx.transition`](/docs/extensions/drawing-context#transition)
+says what a property is changing from and to.
+[Transition helpers](/docs/extensions/transition-helpers) does the work for objects with
+several parts.
+
+### Numbers that only make sense whole {/* #discrete */}
+
+Some numbers shouldn't be blended, like how many things there are. List them in
+`discrete`, and `draw` sees their new value right away:
+
+```ts
+const Moons = defineObject({
+  type: "Moons",
+  defaults: { count: 1 },
+  discrete: ["count"],
+  draw: ({ count }) =>
+    Array.from({ length: count }, (_, i) =>
+      Circle({ x: 400 + i * 300, y: 1080, radius: 100 }),
+    ),
+});
+```
+
+## References to other objects {/* #references */}
+
+A property can hold another object. By default, that object is part of this one, like
+the objects in a group, and `draw` should return it. If it's somewhere else on the slide
+instead, list the property in `references`:
+
+<Example module={underline} code={underlineCode} />
+
+## Descriptions
+
+`describe` returns text for screen readers to read while the object is visible:
+
+```ts
+const Meter = defineObject({
+  // ...
+  describe: ({ value }) => `${Math.round(value * 100)}% complete`,
+});
+```
+
+Without it, text that `draw` returns isn't read out. With it, objects that are passed in
+as properties aren't described on their own, so mention them too. An object's own
+`description` is used instead if it has one.
+
+## Loading
+
+If an object needs something that takes time to load, like a package that's only
+imported when it's used, give its definition a `loader`. `load` starts loading and
+returns a promise, which presentations wait for before they start. `subscribe` calls a
+function when it's time to draw again, and returns a function that stops it.
+
+```ts
+let encode: ((text: string) => boolean[][]) | null = null;
+
+const loading = import("./encoder").then((module) => {
+  encode = module.encode;
+});
+
+const Barcode = defineObject({
+  type: "Barcode",
+  defaults: { text: "" },
+  loader: {
+    load: () => loading,
+    subscribe: (listener) => {
+      void loading.then(listener);
+      return () => {};
+    },
+  },
+  draw: ({ text }) => (encode === null ? [] : drawBarcode(encode(text))),
+});
+```
+
+## Checking for computed objects
+
+`isComputedObject(object)` returns whether an object was made with `defineObject`. The
+function that `defineObject` returns has the `definition` it was made from.
+
+## Direct canvas drawing
+
+`defineObject` is best for almost all kinds of custom objects. If you need the
+canvas itself, like for a gradient, add an [object
+renderer](/docs/core/browser-canvas-renderer#object-renderers) instead.
