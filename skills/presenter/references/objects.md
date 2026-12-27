@@ -46,7 +46,7 @@ Path({
 });
 ```
 
-No fill by default. Animate `drawn` to draw it. To morph it, animate `path` with `interpolators: [getSmoothPathInterpolator(from, to)]`.
+No fill by default. Animate `drawn` to draw it. Animating `path`, or a `Polygon`'s `points`, morphs it (0.19.0+).
 
 ## Images and QR codes
 
@@ -74,7 +74,7 @@ const equation = Equation(String.raw`\frac{1}{2} x = 4`, {
 Animate(equation, { latex: "x = 8" }); // 0.15.0+
 ```
 
-Parts in both equations move, and the rest fade. To choose what matches, wrap parts of both in `\key{name}{...}`.
+Parts in both equations move, and the rest fade. To choose what matches, wrap parts of both in `\key{name}{...}`. Keyed parts that differ morph (0.19.0+).
 
 ## Group
 

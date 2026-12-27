@@ -1,11 +1,4 @@
-import {
-  Anchor,
-  Animate,
-  Color,
-  getSmoothPathInterpolator,
-  Path,
-  Slide,
-} from "presenter";
+import { Anchor, Animate, Color, Path, Slide } from "presenter";
 
 const square = "M 10 10 L 90 10 L 90 90 L 10 90 Z";
 const heart =
@@ -26,11 +19,5 @@ const shape = Path({
 
 export const slide = Slide({
   objects: [shape],
-  animations: [
-    Animate(
-      shape,
-      { path: heart },
-      { interpolators: [getSmoothPathInterpolator(square, heart)] },
-    ),
-  ],
+  animations: [Animate(shape, { path: heart })],
 });

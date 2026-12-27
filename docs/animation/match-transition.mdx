@@ -40,7 +40,7 @@ It plays when you advance to a slide, but not when you go back or jump to one.
 
 Each object on the new slide is matched to one on the old slide, if there's one that:
 
-1. has the same `key`, and is the same kind of object,
+1. has the same `key`,
 2. is the same object, because both slides use the same variable, or
 3. looks exactly the same.
 
@@ -48,8 +48,10 @@ So a background or a logo that's on every slide stays still, without a `key`. Us
 `key` only once on a slide.
 
 Objects that match change from how the old slide ends to how the new one starts. Their
-numbers and colors change smoothly. If something else is different, like an image's
-path, one fades into the other as they move.
+numbers and colors change smoothly. Objects with the same `key` that are different kinds,
+like a circle and some text, [morph](/docs/animation/morph) into each other. If
+something else is different, like an image's path, one fades into the other as they
+move.
 
 Objects that don't match fade: ones that are only on the old slide fade out, and then
 ones that are only on the new slide fade in.

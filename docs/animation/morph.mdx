@@ -1,0 +1,31 @@
+import morphShapesCode from "!!raw-loader!@site/src/examples/reference/MorphShapes.ts";
+import Example from "@site/src/components/Example";
+import * as morphShapes from "@site/src/examples/reference/MorphShapes";
+
+# Morph
+
+`Morph` turns one object into another by moving its outline, even between different
+kinds of objects, like a circle into text.
+
+```typescript
+Morph(from, to, options?): Animate[]
+```
+
+<Example module={morphShapes} code={morphShapesCode} />
+
+- `from` and `to` are objects on the slide, or lists of them. Lists match in order, and
+  where one has more than the other, objects split or join.
+- `options` are [`Animate`'s options](/docs/animation/animate#options), or a number for
+  the `duration`, which is 1000 by default.
+
+Put every object in the slide's `objects`. The ones in `to` start out hidden, and the
+ones in `from` are hidden once the morph starts. Colors, strokes, and holes change
+smoothly too.
+
+Objects without outlines, like images, move and fade into the other instead.
+
+Animating a [`Path`](/docs/objects/path)'s `path`, a
+[`Polygon`](/docs/objects/polygon)'s `points`, or an
+[`Equation`](/docs/objects/equation#changing-an-equation)'s `latex` morphs it without
+`Morph`, and so does a [`MatchTransition`](/docs/animation/match-transition) between
+objects with the same `key`.

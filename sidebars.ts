@@ -83,6 +83,7 @@ const sidebars: SidebarsConfig = {
       [
         "animation/animate",
         "animation/presets",
+        "animation/morph",
         "animation/sequence-and-pause",
         "animation/timing-and-stagger",
         "animation/easing",

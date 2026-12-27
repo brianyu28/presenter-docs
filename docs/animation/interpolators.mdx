@@ -1,7 +1,5 @@
-import morphPathCode from "!!raw-loader!@site/src/examples/beyond/MorphPath.ts";
 import snappingCode from "!!raw-loader!@site/src/examples/beyond/Snapping.ts";
 import Example from "@site/src/components/Example";
-import * as morphPath from "@site/src/examples/beyond/MorphPath";
 import * as snapping from "@site/src/examples/beyond/Snapping";
 
 # Interpolators
@@ -32,28 +30,8 @@ at the property's name, unless it's for every property with that type of value.
 
 ## Built-in interpolators
 
-| Interpolator                                                | What it does                                 |
-| ----------------------------------------------------------- | -------------------------------------------- |
-| [`getSmoothPathInterpolator()`](#getsmoothpathinterpolator) | Turns one path's shape into another's        |
-| [`retypeText`](/docs/objects/text#textretype)               | Deletes old text and types new text          |
-| [`switchText`](/docs/objects/text#changing-text)            | Switches text right away, rather than fading |
-| [`fadeEquation`](/docs/objects/equation#fadeequation)       | Fades from one equation to another           |
-
-### getSmoothPathInterpolator
-
-```typescript
-getSmoothPathInterpolator(
-  fromPath: string,
-  toPath: string,
-  maxSegmentLength?: number,
-): Interpolator<string>
-```
-
-Turns one [`Path`](/docs/objects/path) into another. Give it the same paths that the
-animation changes between:
-
-<Example module={morphPath} code={morphPathCode} />
-
-`maxSegmentLength` is the longest that a piece of the shape can be, in the path's own
-units. It's 3 by default. Smaller numbers are smoother, and take longer to draw. If a
-path's viewbox is small, like 24 by 24, use a smaller number.
+| Interpolator                                          | What it does                                 |
+| ----------------------------------------------------- | -------------------------------------------- |
+| [`retypeText`](/docs/objects/text#textretype)         | Deletes old text and types new text          |
+| [`switchText`](/docs/objects/text#changing-text)      | Switches text right away, rather than fading |
+| [`fadeEquation`](/docs/objects/equation#fadeequation) | Fades from one equation to another           |

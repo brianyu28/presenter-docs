@@ -15,6 +15,7 @@ A slide starts at build 0, its starting state.
 | `Animate(object, props, options)` | Changes properties over time | 1000 ms, cubic (linear before 0.18.0) |
 | `FadeIn(object, options)`, `FadeOut` | Animates `opacity` | 500 ms, cubic |
 | `Draw(object, options)` (0.18.0+) | Animates `drawn` to `1` | 1000 ms, cubic |
+| `Morph(from, to, options)` (0.19.0+) | Turns any objects into any others, like a circle into text. Lists match in order. Put all in `objects`; `to` starts hidden | 1000 ms, cubic |
 | `Sequence(steps)` (0.18.0+) | Plays steps one after another in a build | |
 | `Update(object, props, options)` | Changes properties immediately | |
 | `Show(object)`, `Hide(object)` | Sets `opacity` immediately. `Show` hides the object until then (0.18.2+) | |
@@ -69,7 +70,7 @@ Slide({
 });
 ```
 
-Matched objects move, and the rest fade. Objects that look the same on both slides match without a `key`. Set `transition` on `Presentation` for every slide, and `transition: null` on a slide to opt out.
+Matched objects move, and the rest fade. Same `key` on different kinds of objects morphs (0.19.0+). Objects that look the same on both slides match without a `key`. Set `transition` on `Presentation` for every slide, and `transition: null` on a slide to opt out.
 
 A slide with `autoPlayFirstBuild: true` plays its first build as soon as it's shown.
 
