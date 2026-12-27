@@ -147,7 +147,7 @@ export default function HomepageFeatures(): ReactNode {
         <div className={styles.section}>
           <h2>Create</h2>
           <p>
-            Presenter.js lets create slide presentations with Markdown,
+            Presenter.js lets you create slide presentations with Markdown,
             JavaScript, TypeScript, or a mix of the three. Since presentations
             are code, you can create pixel-perfect designs, version control your
             work, create reusable templates, and programmatically generate
