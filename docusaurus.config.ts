@@ -2,6 +2,7 @@ import type { Options as RedirectsOptions } from "@docusaurus/plugin-client-redi
 import type { Options as DocsOptions } from "@docusaurus/plugin-content-docs";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
+import type { PluginOptions as SearchOptions } from "@easyops-cn/docusaurus-search-local";
 import { themes as prismThemes } from "prism-react-renderer";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
@@ -98,6 +99,20 @@ const config: Config = {
           })),
         ],
       } satisfies RedirectsOptions,
+    ],
+  ],
+
+  themes: [
+    [
+      "@easyops-cn/docusaurus-search-local",
+      {
+        docsDir: ["tutorial", "docs"],
+        docsRouteBasePath: ["tutorial", "docs"],
+        explicitSearchResultPath: true,
+        hashed: "filename",
+        // The code of demos would come before the pages that explain what's in it
+        ignoreCssSelectors: ".language-tsx",
+      } satisfies Partial<SearchOptions>,
     ],
   ],
 
