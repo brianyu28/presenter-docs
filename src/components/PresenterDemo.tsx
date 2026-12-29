@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 import styles from "./PresenterDemo.module.css";
@@ -32,6 +33,16 @@ interface PresenterDemoProps {
 
 const DEFAULT_BACKGROUND_COLOR = Color("#1c1c1c");
 const NO_IMAGES: Readonly<Record<string, string>> = {};
+
+/** Says whenever it draws, since keys, touch, and objects on slides can all change the build. */
+class DemoRenderer extends BrowserCanvasRenderer {
+  onRender: (() => void) | null = null;
+
+  override renderSlide(slideIndex: number, buildIndex?: number, buildTime?: number | null): void {
+    super.renderSlide(slideIndex, buildIndex, buildTime);
+    this.onRender?.();
+  }
+}
 
 export default function PresenterDemo({
   slide,
@@ -70,10 +81,19 @@ export default function PresenterDemo({
     setCanGoPrevious(renderer?.hasPrevious() ?? false);
   }, []);
 
-  const updateControlStateSoon = useCallback(() => {
-    updateControlState();
-    requestAnimationFrame(updateControlState);
-  }, [updateControlState]);
+  /** Runs a button's action, and then lets the keyboard control the demo, as clicking it does. */
+  const control = (event: MouseEvent, action: (renderer: BrowserCanvasRenderer) => void) => {
+    if (rendererRef.current !== null) {
+      action(rendererRef.current);
+    }
+    // Buttons pressed from the keyboard keep focus, so that they can be pressed again
+    if (event.detail > 0) {
+      const container = hostRef.current?.firstElementChild;
+      if (container instanceof HTMLElement) {
+        container.focus({ preventScroll: true });
+      }
+    }
+  };
 
   useEffect(() => {
     const host = hostRef.current;
@@ -84,38 +104,26 @@ export default function PresenterDemo({
       return;
     }
 
-    const demoHost = host;
-    const demoPresentation = presentation;
-    let isDisposed = false;
-    let renderer: BrowserCanvasRenderer | null = null;
-
-    async function presentDemo(): Promise<void> {
-      renderer = new BrowserCanvasRenderer({
-        // Don't cache presentation state, since multiple presentations share same title
-        cacheDurationMinutes: 0,
-        // The demo has buttons of its own
-        controls: false,
-        element: demoHost,
-        presentation: demoPresentation,
-      });
-      rendererRef.current = renderer;
-      await renderer.present();
-
-      if (!isDisposed) {
-        updateControlState();
-      }
-    }
-
-    void presentDemo();
+    const renderer = new DemoRenderer({
+      // Don't cache presentation state, since multiple presentations share same title
+      cacheDurationMinutes: 0,
+      // The demo has buttons of its own
+      controls: false,
+      element: host,
+      presentation,
+    });
+    renderer.onRender = updateControlState;
+    rendererRef.current = renderer;
+    void renderer.present();
 
     return () => {
-      isDisposed = true;
+      renderer.onRender = null;
       if (rendererRef.current === renderer) {
         rendererRef.current = null;
       }
       // Also stops anything running in web views
-      renderer?.destroy();
-      demoHost.replaceChildren();
+      renderer.destroy();
+      host.replaceChildren();
     };
   }, [presentation, updateControlState]);
 
@@ -138,30 +146,21 @@ export default function PresenterDemo({
               <ControlButton
                 label="Reset"
                 disabled={!canGoPrevious}
-                onClick={() => {
-                  rendererRef.current?.renderSlide(0);
-                  updateControlStateSoon();
-                }}
+                onClick={(event) => control(event, (renderer) => renderer.renderSlide(0))}
               >
                 <ResetIcon />
               </ControlButton>
               <ControlButton
                 label="Previous"
                 disabled={!canGoPrevious}
-                onClick={() => {
-                  rendererRef.current?.previous();
-                  updateControlStateSoon();
-                }}
+                onClick={(event) => control(event, (renderer) => renderer.previous())}
               >
                 <PreviousIcon />
               </ControlButton>
               <ControlButton
                 label="Next"
                 disabled={!canGoNext}
-                onClick={() => {
-                  rendererRef.current?.next();
-                  updateControlStateSoon();
-                }}
+                onClick={(event) => control(event, (renderer) => renderer.next())}
               >
                 <NextIcon />
               </ControlButton>
@@ -238,7 +237,7 @@ function ControlButton({
   readonly children: ReactNode;
   readonly disabled: boolean;
   readonly label: string;
-  readonly onClick: () => void;
+  readonly onClick: (event: MouseEvent) => void;
 }): ReactNode {
   return (
     <button
