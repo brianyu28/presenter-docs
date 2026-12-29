@@ -26,3 +26,13 @@ docs. Agents read it as they work, so keep it short:
   need, such as **(0.15.0+)**.
 
 To test the skill before deploying, build the site, run `npm run serve`, and install it in another directory with `npx skills add http://localhost:3000`.
+
+## Social Card
+
+The social card and the slides at the top of the homepage are drawn with Presenter.js, in `social-card/social-card.mts`. To update the images in `static/img`, install the [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) font, and run:
+
+```bash
+npm run social-card
+```
+
+This needs Node.js 22.18 or later. The script itself isn't deployed.

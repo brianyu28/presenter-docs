@@ -42,7 +42,7 @@ const MOVED_DOCS: Record<string, string> = {
 
 const config: Config = {
   title: "Presenter.js",
-  tagline: "A presentation tool for programmatically building animated slides.",
+  tagline: "Build animated slides with code",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future

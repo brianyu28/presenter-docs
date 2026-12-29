@@ -3,21 +3,96 @@
  * and scoped locally.
  */
 
+/* The slides in the banner are drawn by social-card/social-card.mts */
+
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
   position: relative;
   overflow: hidden;
+  background: #1c1c1c;
+  color: #fff;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(5.5rem, 7.5vw, 11rem);
+  padding-bottom: clamp(5.5rem, 7.5vw, 11rem);
+}
+
+.heroTitle {
+  margin-bottom: 1rem;
+  font-size: clamp(3rem, 5.6vw, 5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.heroTagline {
+  max-width: 27rem;
+  margin-bottom: 2rem;
+  color: #b4b8c7;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 .buttons {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  gap: 1rem;
+}
+
+.buttons > * {
+  margin-top: 0;
+}
+
+.heroBanner .getStarted {
+  --ifm-button-color: #fff;
+  --ifm-button-background-color: #2a6fe8;
+  --ifm-button-border-color: #2a6fe8;
+}
+
+.heroBanner .getStarted:hover {
+  --ifm-button-background-color: #3b7ff5;
+  --ifm-button-border-color: #3b7ff5;
+  color: #fff;
+}
+
+.heroSlides {
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: url("/img/home-slides-beside.webp") left center / 100% auto
+    no-repeat;
+}
+
+/* Lines up with the sections below, which have this margin too */
+@media screen and (min-width: 997px) {
+  .heroBanner {
+    padding: 0 20px;
+  }
+}
+
+@media screen and (max-width: 996px) {
+  .heroContent {
+    padding-top: 3.5rem;
+    padding-bottom: 1rem;
+    text-align: center;
+  }
+
+  .heroTagline {
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 1.25rem;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .heroSlides {
+    position: static;
+    aspect-ratio: 1400 / 700;
+    background: url("/img/home-slides-below.webp") center top / 100% auto
+      no-repeat;
+  }
 }
