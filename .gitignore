@@ -5,6 +5,7 @@
 /build
 
 # Generated files
+/logo/images
 .docusaurus
 .cache-loader
 

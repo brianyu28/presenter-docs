@@ -27,9 +27,30 @@ docs. Agents read it as they work, so keep it short:
 
 To test the skill before deploying, build the site, run `npm run serve`, and install it in another directory with `npx skills add http://localhost:3000`.
 
+## Logo
+
+The logo is drawn with Presenter.js, in `logo/logo.mts`. To save every version of it, run:
+
+```bash
+npm run logo
+```
+
+The versions that the site uses are saved to `static/img`: `logo.svg`, `logo-dark.svg`, and `favicon.ico`.
+
+Versions to use elsewhere are saved to `logo/images`, which isn't committed:
+
+| File                | Use                               |
+| ------------------- | --------------------------------- |
+| `logo`, `logo-dark` | Light and dark backgrounds        |
+| `logo-square`       | Square icons, on white            |
+| `logo-square-dark`  | Square icons, on `#1c1c1c`        |
+| `icon.icns`         | A macOS app icon (saved on macOS) |
+
+This needs Node.js 22.18 or later. The script itself isn't deployed.
+
 ## Social Card
 
-The social card and the slides at the top of the homepage are drawn with Presenter.js, in `social-card/social-card.mts`. To update the images in `static/img`, install the [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) font, and run:
+The social card and the slides at the top of the homepage are also drawn with Presenter.js, in `social-card/social-card.mts`. To update the images in `static/img`, install the [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) font, and run:
 
 ```bash
 npm run social-card
