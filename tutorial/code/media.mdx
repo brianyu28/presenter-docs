@@ -1,8 +1,10 @@
 import imageBasicsCode from "!!raw-loader!@site/src/examples/code/ImageBasics.ts";
 import svgIconCode from "!!raw-loader!@site/src/examples/code/SvgIcon.ts";
+import videoBasicsCode from "!!raw-loader!@site/src/examples/beyond/VideoBasics.ts";
 import Example from "@site/src/components/Example";
 import * as imageBasics from "@site/src/examples/code/ImageBasics";
 import * as svgIcon from "@site/src/examples/code/SvgIcon";
+import * as videoBasics from "@site/src/examples/beyond/VideoBasics";
 
 # Media
 
@@ -17,7 +19,7 @@ Giving an image a `description` makes it accessible to people using screen reade
 
 ```typescript
 Image({
-  imagePath: "/earth.jpg",
+  src: "/earth.jpg",
   width: 2000,
   description: "The Earth, seen from the Moon",
 });
@@ -30,13 +32,26 @@ sharp no matter how large you make them on the slide.
 
 <Example module={svgIcon} code={svgIconCode} />
 
-## Videos and web pages
+## Videos
 
-To show a video or a web page on a slide, use a
-[web view](/tutorial/beyond/web-views). To turn your presentation into a video, see
+Use `Video` for a video in your presentation's `public` directory. `PlayVideo` and
+`PauseVideo` play and pause it:
+
+<Example module={videoBasics} code={videoBasicsCode} />
+
+To play a video as soon as its slide opens, set `isPlaying: true`. To play it on a loop, set
+`isLooped: true`.
+
+`PlayVideo` can also play just part of a video, using times in milliseconds:
+
+```typescript
+PlayVideo(orbits, { from: 2000, to: 5000 });
+```
+
+To turn your whole presentation into a video, see
 [Narrated Videos](/tutorial/tools/videos).
 
 ## Learn more
 
-- See [Image](/docs/objects/image) and [SVG](/docs/objects/svg) in the
-  reference for additional properties.
+- See [Image](/docs/objects/image), [SVG](/docs/objects/svg), and
+  [Video](/docs/objects/video) in the reference for additional properties.

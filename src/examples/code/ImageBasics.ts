@@ -1,7 +1,7 @@
 import { Anchor, Image, Slide } from "presenter";
 
 const image = Image({
-  imagePath: "/img/tutorial/solar-system.svg",
+  src: "/img/tutorial/solar-system.svg",
   x: 1920,
   y: 1080,
   anchor: Anchor.CENTER,

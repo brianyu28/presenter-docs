@@ -42,12 +42,14 @@ Table({
 
 ### Columns
 
-| Property    | Type                                          | Default                    | Description                                                                            |
-| ----------- | --------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
-| `title`     | `string`                                      | Required                   | The column's title.                                                                    |
-| `width`     | `number`                                      | Fits its text              | The column's width, which its text wraps to fit.                                       |
-| `alignment` | `Alignment`                                   | Right for numbers, or left | Which side the column's text is on.                                                    |
-| `format`    | `NumberFormat \| ((value: number) => string)` |                            | How to write the column's numbers. See [Number Formats](/docs/objects/number-formats). |
+| Property          | Type                                          | Default                    | Description                                                                               |
+| ----------------- | --------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `title`           | `string`                                      | Required                   | The column's title.                                                                       |
+| `width`           | `number`                                      | Fits its text              | The column's width, which its text wraps to fit.                                          |
+| `alignment`       | `Alignment`                                   | Right for numbers, or left | Which side the column's text is on.                                                       |
+| `format`          | `NumberFormat \| ((value: number) => string)` |                            | How to write the column's numbers. See [Number Formats](/docs/objects/number-formats).    |
+| `backgroundColor` | `Color`                                       |                            | The color behind the column's cells, not counting its title. A row's own color covers it. |
+| `color`           | `Color`                                       |                            | The color of text in the column's cells, for rows that don't have their own.              |
 
 ### Rows
 

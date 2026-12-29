@@ -20,7 +20,8 @@ follows changes.
 | [`transition(key)`](#transition)                   | What a property is changing from and to, or `null`     |
 | [`layouts(keys, getLayout)`](#layouts)             | The layouts that the object is between                 |
 | [`measureText(text)`](#measuretext)                | The `width` and `height` of a `Text`                   |
-| [`boundsOf(object)`](#boundsof)                    | Where an object is, or `null` if it isn't known        |
+| [`boundsAround(objects)`](#boundsaround)           | The box around other objects, for drawing around them  |
+| [`boundsOf(object)`](#boundsof)                    | Where an object is, for laying things out              |
 | [`boundsOfPhrase(text, target?)`](#boundsofphrase) | The boxes around a phrase in a `Text`                  |
 | [`stateOf(object)`](#stateof)                      | An object's current properties                         |
 | [`memo(key, deps, calculate)`](#memo)              | A slow calculation's result, remembered between frames |
@@ -63,32 +64,40 @@ around it:
 
 <Example module={badgeSize} code={badgeSizeCode} />
 
-## boundsOf
+## boundsAround
 
-`ctx.boundsOf(object)` returns where another object is now, partway through any
-animations. The result has an `origin`, with the `x` and `y` of its top-left corner, and
-a `size`, with its `width` and `height`.
+`ctx.boundsAround(objects)` returns the box around an object, or a list of them, as they
+are now, partway through any animations. The result has an `origin`, with the `x` and `y`
+of its top-left corner, and a `size`, with its `width` and `height`.
 
 ```ts
-const bounds = ctx.boundsOf(title);
+const bounds = ctx.boundsAround(title);
 if (bounds === null) return [];
 const bottom = bounds.origin.y + bounds.size.height;
 ```
 
-It's `null` for objects whose size isn't known yet, like an image that's still loading.
-Positions are in the coordinates of whatever the other object is in, such as its group.
-See the [underline example](/docs/extensions/define-object#references).
+It's `null` for objects whose size isn't known yet, like an image that's still loading. The
+box is in the coordinates of the object that's being drawn, even if the others are in groups
+somewhere else, and includes how they're turned. See the
+[caption example](/docs/extensions/define-object#references).
+
+## boundsOf
+
+`ctx.boundsOf(object)` returns the same kind of box for one object, to lay things out next
+to it. It's in the coordinates of whatever that object is in, such as its group, and leaves
+out its `rotation`, so that turning an object doesn't move the ones beside it. It works for
+objects that `draw` makes too.
 
 ## boundsOfPhrase
 
 `ctx.boundsOfPhrase(text, target)` finds part of a `Text`. It returns one box for each
-line that the phrase is on, each with an `origin` and `size`. The `target` works like
-that of a [`TextHighlight`](/docs/objects/text-highlight). Leave it out for boxes around
-all of the text.
+line that the phrase is on, each with an `origin`, a `size`, and the text's `rotation`.
+The `target` works like that of a [`TextHighlight`](/docs/objects/text-highlight). Leave
+it out for boxes around all of the text.
 
 <Example module={phraseArrow} code={phraseArrowCode} />
 
-Unlike `boundsOf`, the boxes are always in the coordinates of the object that's being
+Like with `boundsAround`, the boxes are always in the coordinates of the object that's being
 drawn, even when the text is in a group somewhere else.
 
 ## stateOf

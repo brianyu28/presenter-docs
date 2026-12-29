@@ -1,7 +1,7 @@
-import { Animate, Chart, Slide } from "presenter";
+import { Animate, Chart, ChartKind, Slide } from "presenter";
 
 const chart = Chart({
-  kind: "donut",
+  kind: ChartKind.DONUT,
   data: { Nitrogen: 78, Oxygen: 21, Other: 1 },
   x: 720,
   y: 280,

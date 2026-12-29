@@ -19,21 +19,21 @@ Path(props?): Path
 
 `Path` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property                        | Type             | Default             | Description                                                                                          |
-| ------------------------------- | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `path`                          | `string`         | `"M 0 0 L 100 100"` | The shape, in the format of an SVG path's `d`.                                                       |
-| `viewboxWidth`, `viewboxHeight` | `number`         | `width`, `height`   | The size of the area that `path` is written for, which is scaled to the path's `width` and `height`. |
-| `x`, `y`                        | `number`         | `0`                 | Where the path's `anchor` goes.                                                                      |
-| `width`, `height`               | `number`         | `100`               | The size to draw the path at.                                                                        |
-| `anchor`                        | `Anchor`         | `Anchor.TOP_LEFT`   | The [point](/docs/core/position-and-anchor#anchor) of the path's box that sits at `x` and `y`.       |
-| `fillColor`                     | `Color`          | `Color.TRANSPARENT` | The color inside.                                                                                    |
-| `strokeColor`                   | `Color`          | `Color.BLACK`       | The color of the line.                                                                               |
-| `strokeWidth`                   | `number`         | `4`                 | The width of the line, in the units that `path` is written in. `0` is no line.                       |
-| `isRounded`                     | `boolean`        | `false`             | Whether the ends of the line are rounded.                                                            |
-| `isRoundedLineJoin`             | `boolean`        | `false`             | Whether corners in the line are rounded.                                                             |
-| `dashLength`                    | `number`         | `0`                 | The length of each dash, including its rounded ends. `0` is a solid line.                            |
-| `dashGap`                       | `number \| null` | `null`              | Space between dashes. With `null`, it's the same as `dashLength`.                                    |
-| `drawn`                         | `number`         | `1`                 | How much of the line is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).              |
+| Property                        | Type                      | Default             | Description                                                                                          |
+| ------------------------------- | ------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `path`                          | `string`                  | `"M 0 0 L 100 100"` | The shape, in the format of an SVG path's `d`.                                                       |
+| `viewboxWidth`, `viewboxHeight` | `number`                  | `width`, `height`   | The size of the area that `path` is written for, which is scaled to the path's `width` and `height`. |
+| `x`, `y`                        | `number`                  | `0`                 | Where the path's `anchor` goes.                                                                      |
+| `width`, `height`               | `number`                  | `100`               | The size to draw the path at.                                                                        |
+| `anchor`                        | `Anchor`                  | `Anchor.TOP_LEFT`   | The [point](/docs/core/position-and-anchor#anchor) of the path's box that sits at `x` and `y`.       |
+| `fillColor`                     | `Color \| LinearGradient` | `Color.TRANSPARENT` | The color or [gradient](/docs/core/color#lineargradient) inside.                                     |
+| `strokeColor`                   | `Color`                   | `Color.BLACK`       | The color of the line.                                                                               |
+| `strokeWidth`                   | `number`                  | `4`                 | The width of the line, in the units that `path` is written in. `0` is no line.                       |
+| `isRounded`                     | `boolean`                 | `false`             | Whether the ends of the line are rounded.                                                            |
+| `isRoundedLineJoin`             | `boolean`                 | `false`             | Whether corners in the line are rounded.                                                             |
+| `dashLength`                    | `number`                  | `0`                 | The length of each dash, including its rounded ends. `0` is a solid line.                            |
+| `dashGap`                       | `number \| null`          | `null`              | Space between dashes. With `null`, it's the same as `dashLength`.                                    |
+| `drawn`                         | `number`                  | `1`                 | How much of the line is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).              |
 
 `pathLength` is measured from `path` for you.
 

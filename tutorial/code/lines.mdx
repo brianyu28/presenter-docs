@@ -1,10 +1,12 @@
 import connectedCode from "!!raw-loader!@site/src/examples/code/Connected.ts";
 import dashedLineCode from "!!raw-loader!@site/src/examples/code/DashedLine.ts";
 import lineBasicsCode from "!!raw-loader!@site/src/examples/code/LineBasics.ts";
+import lineRoutesCode from "!!raw-loader!@site/src/examples/beyond/LineRoutes.ts";
 import Example from "@site/src/components/Example";
 import * as connected from "@site/src/examples/code/Connected";
 import * as dashedLine from "@site/src/examples/code/DashedLine";
 import * as lineBasics from "@site/src/examples/code/LineBasics";
+import * as lineRoutes from "@site/src/examples/beyond/LineRoutes";
 
 # Lines and Arrows
 
@@ -26,6 +28,15 @@ The `gap` property leaves some space between the line and each object.
 By default, lines connect to the sides of the objects that face each other. To
 connect to a particular point instead, set `fromAnchor` or `toAnchor`, like
 `fromAnchor: Anchor.RIGHT`.
+
+## Curves and corners
+
+Set `route` to `LineRoute.ELBOW` for a line that turns at right angles, or
+`LineRoute.CURVED` for one that curves:
+
+<Example module={lineRoutes} code={lineRoutesCode} />
+
+To go through particular points on the way, list them in `points`.
 
 ## Dashed lines
 

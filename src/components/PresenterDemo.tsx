@@ -19,6 +19,8 @@ import {
 import styles from "./PresenterDemo.module.css";
 
 interface PresenterDemoProps {
+  /** A whole presentation to show, instead of slides on their own. */
+  readonly presentation?: Presentation;
   /** The slide to show, or several to move between. */
   readonly slide?: PresenterSlide | readonly PresenterSlide[];
   readonly backgroundColor?: Color;
@@ -45,6 +47,7 @@ class DemoRenderer extends BrowserCanvasRenderer {
 }
 
 export default function PresenterDemo({
+  presentation: wholePresentation,
   slide,
   backgroundColor = DEFAULT_BACKGROUND_COLOR,
   images = NO_IMAGES,
@@ -63,6 +66,9 @@ export default function PresenterDemo({
   const hasCode = code !== undefined;
 
   const presentation = useMemo(() => {
+    if (wholePresentation !== undefined) {
+      return wholePresentation;
+    }
     if (slide === undefined) {
       return null;
     }
@@ -73,7 +79,7 @@ export default function PresenterDemo({
       slides,
       resources: { images: { ...images } },
     });
-  }, [backgroundColor, images, slide]);
+  }, [backgroundColor, images, slide, wholePresentation]);
 
   const updateControlState = useCallback(() => {
     const renderer = rendererRef.current;

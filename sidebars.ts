@@ -54,8 +54,9 @@ const sidebars: SidebarsConfig = {
         "objects/path",
       ]),
       group("Lines", "Lines and arrows", ["objects/line", "objects/arrow"]),
-      group("Media", "Images, web pages, and screens", [
+      group("Media", "Images, videos, web pages, and screens", [
         "objects/image",
+        "objects/video",
         "objects/svg",
         "objects/web-view",
         "objects/screen-capture",
@@ -73,6 +74,7 @@ const sidebars: SidebarsConfig = {
       ]),
       group("Focus", "Focus on part of a slide.", [
         "objects/mask",
+        "objects/outline",
         "objects/spotlight",
       ]),
     ]),
@@ -112,6 +114,7 @@ const sidebars: SidebarsConfig = {
         "interactivity/variable-slider",
         "interactivity/live-value",
         "interactivity/event-handling",
+        "interactivity/links",
       ],
     ),
     section(

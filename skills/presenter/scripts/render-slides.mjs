@@ -120,6 +120,9 @@ function getBuildAtTime({ schedule }, time) {
 function getImages(slide, slideNumber, builds, frameCount) {
   const getSlide = (animations) => ({
     ...slide,
+    // Already in its objects, with the right slide number
+    background: null,
+    foreground: null,
     animations,
     isAllKey: false,
     isStartKey: false,
@@ -302,7 +305,9 @@ async function main() {
     values.margin === undefined ? null : getNonNegativeNumber("margin", values.margin);
 
   const { createServer } = await importFromProject("vite");
-  const { getKeySlideBuildIndices } = await importFromProject("presenter");
+  // `getShownSlides` adds what's on every slide, which is new in 0.20.0
+  const { getKeySlideBuildIndices, getShownSlides = ({ slides }) => slides } =
+    await importFromProject("presenter");
   const { ImageRenderer } = await importFromProject("presenter/export");
 
   const server = await createServer({
@@ -327,9 +332,10 @@ async function main() {
       throw new Error("src/presentation.ts needs to export `presentation`.");
     }
 
-    const slideNumbers = getSlideNumbers(values.slides, presentation.slides.length);
+    const slides = getShownSlides(presentation);
+    const slideNumbers = getSlideNumbers(values.slides, slides.length);
     const images = slideNumbers.flatMap((number) => {
-      const slide = presentation.slides[number - 1];
+      const slide = slides[number - 1];
       const builds = getKeySlideBuildIndices(
         values["all-builds"] ? { ...slide, isAllKey: true } : slide,
       );

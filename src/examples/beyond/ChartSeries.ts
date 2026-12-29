@@ -1,4 +1,4 @@
-import { Animate, Chart, Slide } from "presenter";
+import { Animate, Chart, ChartKind, Slide } from "presenter";
 
 const chart = Chart({
   series: [
@@ -15,5 +15,5 @@ const chart = Chart({
 
 export const slide = Slide({
   objects: [chart],
-  animations: [Animate(chart, { kind: "line" })],
+  animations: [Animate(chart, { kind: ChartKind.LINE })],
 });

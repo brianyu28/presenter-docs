@@ -1,6 +1,8 @@
 import colorsAndAlphaCode from "!!raw-loader!@site/src/examples/reference/ColorsAndAlpha.ts";
+import gradientsCode from "!!raw-loader!@site/src/examples/beyond/Gradients.ts";
 import Example from "@site/src/components/Example";
 import * as colorsAndAlpha from "@site/src/examples/reference/ColorsAndAlpha";
+import * as gradients from "@site/src/examples/beyond/Gradients";
 
 # Color
 
@@ -58,6 +60,33 @@ const circle = Circle({ fillColor: Transparent(blue) });
 Animate(circle, { fillColor: blue });
 ```
 
+## LinearGradient
+
+A `LinearGradient` blends colors together:
+
+<Example module={gradients} code={gradientsCode} />
+
+```typescript
+LinearGradient(props): LinearGradient
+```
+
+| Property | Type               | Default  | Description                                                                 |
+| -------- | ------------------ | -------- | --------------------------------------------------------------------------- |
+| `colors` | `Color[]`          | Required | The colors, in order.                                                       |
+| `angle`  | `number`           | `0`      | Which way it goes, in degrees. 0 is left to right, and 90 is top to bottom. |
+| `stops`  | `number[] \| null` | `null`   | Where each color is, from 0 to 1. With `null`, they're evenly spaced.       |
+
+Gradients can be used in place of a color for:
+
+- The `fillColor` of a [`Rectangle`](/docs/objects/rectangle), [`Circle`](/docs/objects/circle),
+  [`Polygon`](/docs/objects/polygon), [`Path`](/docs/objects/path), or
+  [`Outline`](/docs/objects/outline)
+- The `backgroundColor` of [`Text`](/docs/objects/text#box), a [`Slide`](/docs/core/slide), or a
+  [`Presentation`](/docs/core/presentation)
+
+`Fill` is the type of a color or a gradient. Exported PowerPoint files have a
+picture of each gradient, which can't be edited there.
+
 ## interpolateColor
 
 ```typescript
@@ -72,3 +101,4 @@ interpolateColor.interpolate(Color.WHITE, Color.BLACK, 0.5); // Color(128, 128, 
 ```
 
 It's an [`Interpolator`](/docs/animation/interpolators), like `interpolateNumber`.
+`interpolateFill` does the same for colors and gradients.

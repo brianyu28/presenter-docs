@@ -19,12 +19,13 @@ presentation's directory.
 npm install skia-canvas
 ```
 
-| To export        | You also need                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| PowerPoint files | [PptxGenJS](https://gitbrent.github.io/PptxGenJS/): `npm install pptxgenjs`                                  |
-| Videos           | [ffmpeg](https://ffmpeg.org). If it isn't found, set the `FFMPEG_PATH` environment variable to its location. |
-| 3D scenes        | Chrome or a similar browser. If it isn't found, set `CHROME_PATH` to its location.                           |
-| Notes as a PDF   | [Typst](https://typst.app). Without it, you get a Typst file.                                                |
+| To export          | You also need                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| PowerPoint files   | [PptxGenJS](https://gitbrent.github.io/PptxGenJS/): `npm install pptxgenjs`                                  |
+| Exported videos    | [ffmpeg](https://ffmpeg.org). If it isn't found, set the `FFMPEG_PATH` environment variable to its location. |
+| Slides with videos | ffmpeg, for pictures of [videos](/docs/objects/video#exporting) that don't have a `poster`                   |
+| 3D scenes          | Chrome or a similar browser. If it isn't found, set `CHROME_PATH` to its location.                           |
+| Notes as a PDF     | [Typst](https://typst.app). Without it, you get a Typst file.                                                |
 
 ## export {/* #export */}
 
@@ -97,7 +98,9 @@ npx presenter export video --width 1920 --from 1:30 --to 2:00
 - Text that doesn't fit in its box, or goes past the edge of the slide
 - Objects that are never visible, or that can't be drawn
 - Animations of objects that aren't on the slide
-- Images that can't be found, and fonts that aren't installed
+- Images and videos that can't be found, and fonts that aren't installed
+- [Links](/docs/interactivity/links) to slides that don't exist, and web addresses without `https://`
+- Groups with an `anchor` but no size, which it needs
 - Objects on one slide that share a `key`, and shortcuts that are used twice
 - Builds that take longer than their slide's `duration`
 - Web views without a `poster`, which are blank in exports

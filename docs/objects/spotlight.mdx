@@ -12,16 +12,28 @@ Spotlight(props?): Spotlight
 
 <Example module={spotlightBasics} code={spotlightBasicsCode} />
 
-Put the spotlight after the objects that it dims in the slide's `objects`.
+`around` is an object to leave clear, or a list of them. The spotlight follows them, and
+animating `around` moves it to others. Put the spotlight after the objects that it dims in
+the slide's `objects`.
+
+For a part of the slide that isn't an object, leave out `around` and set a position and
+size:
+
+```typescript
+Spotlight({ x: 400, y: 300, width: 1200, height: 800 });
+```
 
 ## Properties
 
 `Spotlight` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property          | Type     | Default               | Description                                                                                    |
-| ----------------- | -------- | --------------------- | ---------------------------------------------------------------------------------------------- |
-| `x`, `y`          | `number` | `0`                   | Where the clear part's `anchor` goes.                                                          |
-| `width`, `height` | `number` | `200`                 | The size of the clear part.                                                                    |
-| `anchor`          | `Anchor` | `Anchor.TOP_LEFT`     | The [point](/docs/core/position-and-anchor#anchor) of the clear part that sits at `x` and `y`. |
-| `cornerRadius`    | `number` | `50`                  | How round the clear part's corners are, in pixels.                                             |
-| `color`           | `Color`  | `Color(0, 0, 0, 0.8)` | The color over the rest of the slide. Its alpha is how much the slide is dimmed.               |
+| Property          | Type                                   | Default               | Description                                                                                    |
+| ----------------- | -------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| `around`          | `SlideObject \| SlideObject[] \| null` | `null`                | What to leave clear.                                                                           |
+| `gap`             | `number`                               | `20`                  | Space between what it's around and the edges of the clear part.                                |
+| `gapX`, `gapY`    | `number \| null`                       | `null`                | Space on the sides, and above and below, instead of `gap`.                                     |
+| `x`, `y`          | `number`                               | `0`                   | Without `around`, where the clear part's `anchor` goes.                                        |
+| `width`, `height` | `number`                               | `200`                 | Without `around`, the size of the clear part.                                                  |
+| `anchor`          | `Anchor`                               | `Anchor.TOP_LEFT`     | The [point](/docs/core/position-and-anchor#anchor) of the clear part that sits at `x` and `y`. |
+| `cornerRadius`    | `number`                               | `50`                  | How round the clear part's corners are, in pixels.                                             |
+| `color`           | `Color`                                | `Color(0, 0, 0, 0.8)` | The color over the rest of the slide. Its alpha is how much the slide is dimmed.               |

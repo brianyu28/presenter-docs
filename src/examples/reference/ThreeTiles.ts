@@ -14,7 +14,7 @@ const tile = ThreeBox({
   width: 2,
   height: 2,
   depth: 0.3,
-  radius: 0.1,
+  cornerRadius: 0.1,
   color: Color("#dc2626"),
   front: [label],
   rotationY: 25,

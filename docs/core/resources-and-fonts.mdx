@@ -8,24 +8,24 @@ the presentation starts, so that nothing is missing when a slide appears.
 Put images in the `public` directory, and refer to them by path. A URL works too:
 
 ```typescript
-Image({ imagePath: "/images/mars.jpg", width: 1600 });
-Image({ imagePath: "https://example.com/mars.jpg", width: 1600 });
+Image({ src: "/images/mars.jpg", width: 1600 });
+Image({ src: "https://example.com/mars.jpg", width: 1600 });
 ```
 
-Or, import an image that's next to your code. This is useful for
+Or, import an image that's next to your code. This is useful for a
 [library](/docs/tools/create-presenter#libraries), which can have images of
-their own shared by presentations that use the library.
+its own shared by presentations that use the library.
 
 ```typescript
 import mars from "./mars.jpg";
 
-Image({ imagePath: mars, width: 1600 });
+Image({ src: mars, width: 1600 });
 ```
 
 ### Image IDs
 
-To name images in one place, list them in the presentation's `resources`, and use
-`imageId`:
+To name images in one place, list them in the presentation's `resources`, and use an
+image's ID as its `src`:
 
 ```typescript
 Presentation({
@@ -33,7 +33,7 @@ Presentation({
   slides: [MarsSlide],
 });
 
-Image({ imageId: "mars", width: 1600 });
+Image({ src: "mars", width: 1600 });
 ```
 
 | Property | Type                     | Description                          |

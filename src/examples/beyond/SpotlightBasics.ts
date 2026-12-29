@@ -1,5 +1,4 @@
 import {
-  Anchor,
   Animate,
   Circle,
   Color,
@@ -9,30 +8,21 @@ import {
   Spotlight,
 } from "presenter";
 
-const planets = ["#eab308", "#2563eb", "#dc2626"].map((color, i) =>
-  Circle({
-    x: 820 + i * 1100,
-    y: 1080,
-    radius: 360,
-    fillColor: Color(color),
-  }),
-);
+const planet = (x: number, color: string) =>
+  Circle({ x, y: 1080, radius: 360, fillColor: Color(color) });
 
-const spotlight = Spotlight({
-  x: 820,
-  y: 1080,
-  width: 900,
-  height: 900,
-  anchor: Anchor.CENTER,
-  cornerRadius: 100,
-});
+const venus = planet(820, "#eab308");
+const earth = planet(1920, "#2563eb");
+const mars = planet(3020, "#dc2626");
+
+const spotlight = Spotlight({ around: venus, gap: 90, cornerRadius: 100 });
 
 export const slide = Slide({
-  objects: [...planets, spotlight],
+  objects: [venus, earth, mars, spotlight],
   animations: [
     FadeIn(spotlight),
-    Animate(spotlight, { x: 1920 }),
-    Animate(spotlight, { x: 3020 }),
+    Animate(spotlight, { around: earth }),
+    Animate(spotlight, { around: [earth, mars] }),
     FadeOut(spotlight),
   ],
 });

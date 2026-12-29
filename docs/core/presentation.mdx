@@ -1,3 +1,7 @@
+import everySlideCode from "!!raw-loader!@site/src/examples/beyond/EverySlide.ts";
+import Example from "@site/src/components/Example";
+import * as everySlide from "@site/src/examples/beyond/EverySlide";
+
 # Presentation
 
 A `Presentation` contains the slides to show and settings related to them.
@@ -21,11 +25,30 @@ To show a presentation in a browser, provide it to a
 | ----------------- | ------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `slides`          | `Slide[]`                 | `[]`             | The [slides](/docs/core/slide), in order.                                                                                                                                                         |
 | `title`           | `string`                  | `"Presentation"` | The presentation's name. Exports use it for their filenames, and [live presentations](/docs/audience/live-options) for their address.                                                             |
-| `backgroundColor` | `Color`                   | `Color.WHITE`    | The color behind every slide.                                                                                                                                                                     |
+| `backgroundColor` | `Color \| LinearGradient` | `Color.WHITE`    | The color or [gradient](/docs/core/color#lineargradient) behind every slide.                                                                                                                      |
+| `background`      | `SlideLayer \| null`      | `null`           | Objects behind [every slide](#every-slide)'s own.                                                                                                                                                 |
+| `foreground`      | `SlideLayer \| null`      | `null`           | Objects in front of [every slide](#every-slide)'s own.                                                                                                                                            |
 | `size`            | `Size`                    | `3840 × 2160`    | How large slides are, in pixels. They're scaled to fit the screen.                                                                                                                                |
 | `resources`       | `Resources`               | `{ images: {} }` | Images to refer to by ID. See [Resources and Fonts](/docs/core/resources-and-fonts).                                                                                                              |
 | `transition`      | `SlideTransition \| null` | `null`           | How each slide leads to the next, like a [`MatchTransition()`](/docs/animation/match-transition), for slides without a `transition` of their own. With `null`, the next slide appears right away. |
 | `soundtrack`      | `Soundtrack \| null`      | `null`           | Audio that plays alongside the presentation, which makes it a [video](#soundtrack).                                                                                                               |
+
+## Objects on every slide {/* #every-slide */}
+
+`background` and `foreground` put objects on every slide, like a logo or a slide number:
+
+<Example module={everySlide} code={everySlideCode} />
+
+Each is a list of objects, or a function that returns one for each slide. The function is
+given:
+
+| Property      | Type     | Description                               |
+| ------------- | -------- | ----------------------------------------- |
+| `slideNumber` | `number` | The slide's number, where 1 is the first. |
+| `slideCount`  | `number` | How many slides there are.                |
+
+A slide's own [`background` or `foreground`](/docs/core/slide#properties) replaces the
+presentation's, and `null` leaves it out.
 
 ## Size
 

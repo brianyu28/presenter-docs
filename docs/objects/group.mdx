@@ -22,27 +22,26 @@ still be animated on their own.
 
 `Group` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property                                           | Type             | Default           | Description                                                                                     |
-| -------------------------------------------------- | ---------------- | ----------------- | ----------------------------------------------------------------------------------------------- |
-| `objects`                                          | `SlideObject[]`  | Required          | The objects in the group, from back to front, which are the first argument.                     |
-| `x`, `y`                                           | `number`         | `0`               | Where the group's `anchor` goes.                                                                |
-| `width`, `height`                                  | `number \| null` | `0`               | The size of the group's [box](#size), which is only for its `anchor`. `null` fits what's in it. |
-| `anchor`                                           | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the group's box that sits at `x` and `y`. |
-| `scale`                                            | `number`         | `1`               | How large the group is, where `1` is its own size.                                              |
-| `scaleX`, `scaleY`                                 | `number`         | `1`               | How much to stretch the group across and down, along with `scale`.                              |
-| `rotation`                                         | `number`         | `0`               | How far the group is turned clockwise, in degrees.                                              |
-| `rotateOriginX`, `rotateOriginY`                   | `number`         | `0`               | The point that the group turns around, from its top left corner.                                |
-| `skewX`, `skewY`                                   | `number`         | `0`               | How far the group is slanted, in degrees.                                                       |
-| `skewOriginX`, `skewOriginY`                       | `number`         | `0`               | The point that the group is slanted around, from its top left corner.                           |
-| `previewColor`                                     | `Color \| null`  | `null`            | A color to draw over the group's box, to see where it is while you work.                        |
-| `rotateOriginPreviewSize`, `skewOriginPreviewSize` | `number`         | `0`               | The size of a dot to draw at each origin, to see where it is while you work.                    |
+| Property                                           | Type             | Default           | Description                                                                                       |
+| -------------------------------------------------- | ---------------- | ----------------- | ------------------------------------------------------------------------------------------------- |
+| `objects`                                          | `SlideObject[]`  | Required          | The objects in the group, from back to front, which are the first argument.                       |
+| `x`, `y`                                           | `number`         | `0`               | Where the group's `anchor` goes.                                                                  |
+| `width`, `height`                                  | `number \| null` | `0`               | The size of the group's [box](#size), which is only for its `anchor`. `null` fits what's in it.   |
+| `anchor`                                           | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the group's box that sits at `x` and `y`.   |
+| `scaleX`, `scaleY`                                 | `number`         | `1`               | How much to stretch the group across and down, along with `scale`.                                |
+| `rotateOriginX`, `rotateOriginY`                   | `number \| null` | `null`            | The point that the group turns around, from its top left corner. `null` is the center of its box. |
+| `skewX`, `skewY`                                   | `number`         | `0`               | How far the group is slanted, in degrees.                                                         |
+| `skewOriginX`, `skewOriginY`                       | `number \| null` | `null`            | The point that the group is slanted around, in the same way.                                      |
+| `previewColor`                                     | `Color \| null`  | `null`            | A color to draw over the group's box, to see where it is while you work.                          |
+| `rotateOriginPreviewSize`, `skewOriginPreviewSize` | `number`         | `0`               | The size of a dot to draw at each origin, to see where it is while you work.                      |
 
 <Example module={groupTransforms} code={groupTransformsCode} />
 
 ## Size
 
-A group's `width` and `height` are 0 unless you set them, so an `anchor` doesn't do
-anything without them. Set the size of what's in the group, or use `null` to measure it:
+A group's `width` and `height` are 0 unless you set them, so without them, an `anchor`
+doesn't do anything, and the group turns around its `x` and `y`. Set the size of what's
+in the group, or use `null` to measure it:
 
 ```typescript
 Group([icon, label], {

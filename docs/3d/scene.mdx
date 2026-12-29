@@ -71,12 +71,11 @@ Animate(scene, { cameraY: 5, cameraZ: 3 });
 An image can stand in for the scene anywhere that 3D can't be drawn. See
 [below](#exporting).
 
-| Property               | Type             | Default | Description                                                                                         |
-| ---------------------- | ---------------- | ------- | --------------------------------------------------------------------------------------------------- |
-| `fallbackImagePath`    | `string \| null` | `null`  | Path to the image                                                                                   |
-| `fallbackImageId`      | `string \| null` | `null`  | ID of an image in the presentation's [resources](/docs/core/resources-and-fonts), instead of a path |
-| `fallbackCornerRadius` | `number`         | `0`     | Radius of the image's rounded corners                                                               |
-| `fallbackSmooth`       | `boolean`        | `true`  | Whether to smooth the image when it's scaled                                                        |
+| Property               | Type             | Default | Description                                                    |
+| ---------------------- | ---------------- | ------- | -------------------------------------------------------------- |
+| `fallbackSrc`          | `string \| null` | `null`  | The image, like the `src` of an [`Image`](/docs/objects/image) |
+| `fallbackCornerRadius` | `number`         | `0`     | Radius of the image's rounded corners                          |
+| `fallbackSmooth`       | `boolean`        | `true`  | Whether to smooth the image when it's scaled                   |
 
 ## Exporting
 
@@ -122,9 +121,3 @@ const renderer = new PowerPointRenderer({
   objectRenderers: THREE_POWERPOINT_FALLBACK_OBJECT_RENDERERS,
 });
 ```
-
-## Deprecated
-
-Older presentations might pass `getThreeObjectRenderers()` or
-`THREE_FALLBACK_OBJECT_RENDERERS` to a renderer. Neither is needed now, so leave them
-out.

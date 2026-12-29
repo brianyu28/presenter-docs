@@ -1,0 +1,50 @@
+import linksCode from "!!raw-loader!@site/src/examples/interactivity/Links.ts";
+import Example from "@site/src/components/Example";
+import * as links from "@site/src/examples/interactivity/Links";
+
+# Links
+
+A `link` on an object, or on a [`TextUnit`](/docs/objects/styled-text#textunit), goes to a
+web page or another slide when it's clicked.
+
+<Example module={links} code={linksCode} />
+
+| Link                          | Where it goes                                           |
+| ----------------------------- | ------------------------------------------------------- |
+| `"https://example.com"`       | A web page, in a new tab                                |
+| `"mailto:me@example.com"`     | A new email                                             |
+| `"/data.csv"`                 | A file in the `public` directory, only while presenting |
+| `{ slide: "Mars" }`           | The slide with that title                               |
+| `{ slide: 3 }`                | The slide with that index, where 0 is the first         |
+| `{ slide: "Mars", build: 2 }` | A slide after one of its builds                         |
+
+A web address needs to start with `https://`. `build` is 0 if it's left out, which is how
+the slide starts.
+
+:::note
+
+A link counts slides from 0, but the `slideNumber` of a
+[`foreground`](/docs/core/presentation#every-slide) starts at 1, so the link to a slide is
+`{ slide: slideNumber - 1 }`.
+
+:::
+
+Text with a link looks the same as other text, unless you set its `color` or `underline`.
+
+## In Markdown
+
+[Markdown](/docs/markdown/syntax#text) links work too. Start one with `#` to go to a slide,
+with its title in lowercase and with hyphens:
+
+```markdown
+See [the data](https://example.com) or [the results](#key-results).
+```
+
+## Exporting
+
+PDFs and PowerPoint files keep links. One to a slide goes to its page in the file.
+
+[`presenter check`](/docs/tools/cli#check) lists links to slides that don't exist. To
+turn links off, set `links: false` in
+[`BrowserCanvasRenderer`](/docs/core/browser-canvas-renderer#properties), and in
+[`presenter.config.ts`](/docs/tools/export-config) for exports.

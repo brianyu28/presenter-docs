@@ -19,7 +19,9 @@ of objects.
 | [`Update(object, props)`](#update) | Changes any properties right away    | —                                 | None     |
 
 [`Text.writeOn`](/docs/objects/text#typing) and
-[`Text.retype`](/docs/objects/text#textretype) type text.
+[`Text.retype`](/docs/objects/text#textretype) type text, and
+[`PlayVideo`](/docs/objects/video#playvideo) and
+[`PauseVideo`](/docs/objects/video#pausevideo) play and pause videos.
 
 ## Starting out hidden
 
@@ -65,8 +67,9 @@ Draw(object | objects[], options?): Animate | Animate[]
 Animates `drawn` to 1, for the objects that have it: [`Line`](/docs/objects/line),
 [`Arrow`](/docs/objects/arrow), [`Rectangle`](/docs/objects/rectangle),
 [`Circle`](/docs/objects/circle), [`Polygon`](/docs/objects/polygon),
-[`Path`](/docs/objects/path), and [`Chart`](/docs/objects/chart). It takes
-[`Animate`'s options](/docs/animation/animate#options), and its `duration` is 1000.
+[`Path`](/docs/objects/path), [`Outline`](/docs/objects/outline), and
+[`Chart`](/docs/objects/chart). It takes [`Animate`'s
+options](/docs/animation/animate#options), and its `duration` is 1000.
 
 For shapes, only the outline is drawn, so give the shape a `strokeWidth`. Its fill is
 there from the start.
@@ -105,10 +108,10 @@ A preset is only a function that returns an animation, or a list of them:
 
 ```typescript
 /** Makes an object grow, and then return to its size */
-const Pulse = (group: Group) =>
+const Pulse = (object: SlideObject) =>
   Sequence([
-    Animate(group, { scale: 1.2 }, 200),
-    Animate(group, { scale: 1 }, 200),
+    Animate(object, { scale: 1.2 }, 200),
+    Animate(object, { scale: 1 }, 200),
   ]);
 
 Slide({ objects: [planet], animations: [Pulse(planet)] });

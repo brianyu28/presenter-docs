@@ -47,17 +47,20 @@ For a list of objects, there's one more:
 
 Any property can be animated. How it changes depends on its value:
 
-| Value                                    | How it changes                                                    |
-| ---------------------------------------- | ----------------------------------------------------------------- |
-| Numbers                                  | Smoothly                                                          |
-| [Colors](/docs/core/color)               | Smoothly, including how transparent they are                      |
-| A text's `text`                          | [Fades](/docs/objects/text#changing-text) from the old to the new |
-| A chart, table, or grid's data or items  | What's in both [moves](/docs/objects/chart) to its new place      |
-| An equation's `latex`                    | Parts in both [move](/docs/objects/equation#changing-an-equation) |
-| A path's `path`, or a polygon's `points` | Its outline [morphs](/docs/animation/morph) into the new one      |
-| Anything else, like an `anchor`          | Right away, when the animation starts                             |
+| Value                                        | Animation type                                                    |
+| -------------------------------------------- | ----------------------------------------------------------------- |
+| Numbers                                      | Smoothly                                                          |
+| [Colors](/docs/core/color)                   | Smoothly, including how transparent they are                      |
+| [Gradients](/docs/core/color#lineargradient) | Smoothly, to another gradient or a color                          |
+| A line's `route` or `points`                 | [Bends](/docs/objects/line#routes) into the new one               |
+| An outline or spotlight's `around`           | [Moves](/docs/objects/outline) to what's there                    |
+| A text's `text`                              | [Fades](/docs/objects/text#changing-text) from the old to the new |
+| A chart, table, or grid's data or items      | What's in both [moves](/docs/objects/chart) to its new place      |
+| An equation's `latex`                        | Parts in both [move](/docs/objects/equation#changing-an-equation) |
+| A path's `path`, or a polygon's `points`     | Its outline [morphs](/docs/animation/morph) into the new one      |
+| Anything else, like an `anchor`              | Right away, when the animation starts                             |
 
-An [interpolator](/docs/animation/interpolators) can change the last kind smoothly too.
+An [interpolator](/docs/animation/interpolators) can customize these animations too.
 Your [own kinds of objects](/docs/extensions/define-object#animating) choose what they do
 with their properties.
 

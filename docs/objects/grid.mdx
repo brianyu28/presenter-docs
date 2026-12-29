@@ -46,8 +46,9 @@ Grid({ items, cols: 3, cellWidth: (row, col) => (col === 0 ? 1200 : 600) });
 Grid.cells(props): { grid: SizedGroup, objects: (SlideObject | null)[][] }
 ```
 
-This is how `Grid` worked before Presenter.js 0.15, for older presentations. It makes a
-[`Group`](/docs/objects/group) from a function that returns the object for each cell:
+The legacy Presenter.js grid that doesn't lay out automatically based on item
+sizes. It makes a [`Group`](/docs/objects/group) from a function that returns
+the object for each cell:
 
 | Property          | Type                                                | Default           | Description                                                |
 | ----------------- | --------------------------------------------------- | ----------------- | ---------------------------------------------------------- |

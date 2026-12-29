@@ -31,12 +31,12 @@ what they're changing to.
 
 <Example module={chartKinds} code={chartKindsCode} />
 
-| Property     | Type                   | Default | Description                                                                                           |
-| ------------ | ---------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| `kind`       | `ChartKind`            | `"bar"` | What to draw the data as: `"bar"`, `"line"`, `"area"`, `"scatter"`, `"pie"`, or `"donut"`.            |
-| `stacked`    | `boolean \| "percent"` | `false` | Whether series are stacked, instead of side by side. `"percent"` shows each one's share of the total. |
-| `horizontal` | `boolean`              | `false` | Whether bars go across, with their names down the side.                                               |
-| `curve`      | `number`               | `0`     | How much lines bend between points, from 0 for straight lines to 1 for smooth curves.                 |
+| Property     | Type                   | Default         | Description                                                                                                                                |
+| ------------ | ---------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `kind`       | `ChartKind`            | `ChartKind.BAR` | What to draw the data as: `ChartKind.BAR`, `ChartKind.LINE`, `ChartKind.AREA`, `ChartKind.SCATTER`, `ChartKind.PIE`, or `ChartKind.DONUT`. |
+| `stacked`    | `boolean \| "percent"` | `false`         | Whether series are stacked, instead of side by side. `"percent"` shows each one's share of the total.                                      |
+| `horizontal` | `boolean`              | `false`         | Whether bars go across, with their names down the side.                                                                                    |
+| `curve`      | `number`               | `0`             | How much lines bend between points, from 0 for straight lines to 1 for smooth curves.                                                      |
 
 ## Data
 
@@ -74,14 +74,14 @@ object. If that's not what you want, use a list instead.
 
 <Example module={chartSeries} code={chartSeriesCode} />
 
-| Property      | Type              | Default              | Description                                                                                                     |
-| ------------- | ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `name`        | `string`          | Required             | The series' name in the legend, which also matches it up with itself when the chart changes.                    |
-| `data`        | `ChartData`       | Required             | The series' data, in any of the forms above.                                                                    |
-| `color`       | `Color`           | The next of `colors` | The color of the series.                                                                                        |
-| `kind`        | `ChartSeriesKind` | The chart's          | `"bar"`, `"line"`, `"area"`, or `"scatter"`, to draw it as something else than the rest, like a line over bars. |
-| `lineWidth`   | `number`          | The chart's          | The width of its line.                                                                                          |
-| `pointRadius` | `number`          | The chart's          | The radius of its points.                                                                                       |
+| Property      | Type              | Default              | Description                                                                                                    |
+| ------------- | ----------------- | -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `name`        | `string`          | Required             | The series' name in the legend, which also matches it up with itself when the chart changes.                   |
+| `data`        | `ChartData`       | Required             | The series' data, in any of the forms above.                                                                   |
+| `color`       | `Color`           | The next of `colors` | The color of the series.                                                                                       |
+| `kind`        | `ChartSeriesKind` | The chart's          | A `ChartKind` other than `PIE` and `DONUT`, to draw it as something else than the rest, like a line over bars. |
+| `lineWidth`   | `number`          | The chart's          | The width of its line.                                                                                         |
+| `pointRadius` | `number`          | The chart's          | The radius of its points.                                                                                      |
 
 ## Emphasis
 
@@ -143,11 +143,11 @@ In a horizontal chart, `x` goes from top to bottom, and `y` goes from left to ri
 
 ## Values and legend
 
-| Property      | Type                                                                        | Default  | Description                                                                                                                                                                   |
-| ------------- | --------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `showValues`  | `boolean`                                                                   | `false`  | Whether to write the value of each bar, point, or slice. Stacks show their totals.                                                                                            |
-| `valueFormat` | `NumberFormat \| ((value: number, info: ChartValueInfo) => string) \| null` | `null`   | How to write those values. With `null`, it's the same as `yFormat`, or percentages for pies. A function also gets the value's [`series`, `x`, and `share`](#value-functions). |
-| `legend`      | `"auto" \| "top" \| "bottom" \| "right" \| "inline" \| "none"`              | `"auto"` | Where the legend goes: `"top"`, `"bottom"`, `"right"`, `"inline"` to name lines at their ends, or `"none"`. `"auto"` shows one at the top if there are several series.        |
+| Property      | Type                                                                        | Default            | Description                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `showValues`  | `boolean`                                                                   | `false`            | Whether to write the value of each bar, point, or slice. Stacks show their totals.                                                                                            |
+| `valueFormat` | `NumberFormat \| ((value: number, info: ChartValueInfo) => string) \| null` | `null`             | How to write those values. With `null`, it's the same as `yFormat`, or percentages for pies. A function also gets the value's [`series`, `x`, and `share`](#value-functions). |
+| `legend`      | `ChartLegend`                                                               | `ChartLegend.AUTO` | Where the legend goes: `TOP`, `BOTTOM`, `RIGHT`, `INLINE` to name lines at their ends, or `NONE`. `AUTO` shows one at the top if there are several series.                    |
 
 ### Value functions
 
@@ -168,19 +168,19 @@ valueFormat: (value, { share }) => `${value} (${Math.round(share * 100)}%)`;
 The x axis is always the one with the categories, and the y axis the one with the
 values, even in a horizontal chart.
 
-| Property                     | Type                                                | Default    | Description                                                                                                                                                   |
-| ---------------------------- | --------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `xTitle`, `yTitle`           | `string`                                            | `""`       | The title of each axis.                                                                                                                                       |
-| `xMin`, `xMax`               | `number \| Date \| null`                            | `null`     | Where a number or time axis starts and ends. `null` fits the data.                                                                                            |
-| `yMin`, `yMax`               | `number \| null`                                    | `null`     | Where the values' axis starts and ends. `null` fits the data.                                                                                                 |
-| `yZero`                      | `boolean \| null`                                   | `null`     | Whether an axis that fits the data starts from zero. Bars and areas always do. With `null`, lines and points do too, unless their x axis is numbers or dates. |
-| `xScale`, `yScale`           | `"linear" \| "log"`                                 | `"linear"` | How values are spaced. `"log"` goes up by powers of ten.                                                                                                      |
-| `xStep`, `yStep`             | `number \| null`                                    | `null`     | The step between labels. With `null`, it's chosen to fit. On a time axis, it's in milliseconds.                                                               |
-| `xFormat`                    | `ChartFormat \| Intl.DateTimeFormatOptions \| null` | `null`     | How to write the x axis's labels: a [number format](/docs/objects/number-formats), a date format for a time axis, or a function.                              |
-| `yFormat`                    | `ChartFormat \| null`                               | `null`     | How to write the y axis's labels.                                                                                                                             |
-| `showXGrid`                  | `boolean \| null`                                   | `null`     | Whether to draw a line at each step of the x axis. With `null`, only scatter charts do.                                                                       |
-| `showYGrid`                  | `boolean`                                           | `true`     | Whether to draw a line at each step of the y axis.                                                                                                            |
-| `showXLabels`, `showYLabels` | `boolean`                                           | `true`     | Whether to write each axis's labels.                                                                                                                          |
+| Property                     | Type                                                | Default             | Description                                                                                                                                                   |
+| ---------------------------- | --------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xTitle`, `yTitle`           | `string`                                            | `""`                | The title of each axis.                                                                                                                                       |
+| `xMin`, `xMax`               | `number \| Date \| null`                            | `null`              | Where a number or time axis starts and ends. `null` fits the data.                                                                                            |
+| `yMin`, `yMax`               | `number \| null`                                    | `null`              | Where the values' axis starts and ends. `null` fits the data.                                                                                                 |
+| `yZero`                      | `boolean \| null`                                   | `null`              | Whether an axis that fits the data starts from zero. Bars and areas always do. With `null`, lines and points do too, unless their x axis is numbers or dates. |
+| `xScale`, `yScale`           | `ChartScale`                                        | `ChartScale.LINEAR` | How values are spaced. `ChartScale.LOG` goes up by powers of ten.                                                                                             |
+| `xStep`, `yStep`             | `number \| null`                                    | `null`              | The step between labels. With `null`, it's chosen to fit. On a time axis, it's in milliseconds.                                                               |
+| `xFormat`                    | `ChartFormat \| Intl.DateTimeFormatOptions \| null` | `null`              | How to write the x axis's labels: a [number format](/docs/objects/number-formats), a date format for a time axis, or a function.                              |
+| `yFormat`                    | `ChartFormat \| null`                               | `null`              | How to write the y axis's labels.                                                                                                                             |
+| `showXGrid`                  | `boolean \| null`                                   | `null`              | Whether to draw a line at each step of the x axis. With `null`, only scatter charts do.                                                                       |
+| `showYGrid`                  | `boolean`                                           | `true`              | Whether to draw a line at each step of the y axis.                                                                                                            |
+| `showXLabels`, `showYLabels` | `boolean`                                           | `true`              | Whether to write each axis's labels.                                                                                                                          |
 
 <Example module={chartScatter} code={chartScatterCode} />
 

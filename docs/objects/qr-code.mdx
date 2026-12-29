@@ -20,14 +20,14 @@ audience can scan to join a live presentation, use
 
 `QRCode` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property          | Type                | Default           | Description                                                                                                                                     |
-| ----------------- | ------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `text`            | `string`            | `""`              | What the code holds, which is usually a link.                                                                                                   |
-| `x`, `y`          | `number`            | `0`               | Where the code's `anchor` goes.                                                                                                                 |
-| `size`            | `number`            | `600`             | The width and height of the code, including its margin.                                                                                         |
-| `anchor`          | `Anchor`            | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the code that sits at `x` and `y`.                                                        |
-| `color`           | `Color`             | `Color.BLACK`     | The color of the dark squares.                                                                                                                  |
-| `backgroundColor` | `Color`             | `Color.WHITE`     | The color behind the code, which has to be lighter than `color` to scan.                                                                        |
-| `errorCorrection` | `QRErrorCorrection` | `"M"`             | How much of the code can be covered and still scan: `"L"` is 7%, `"M"` is 15%, `"Q"` is 25%, and `"H"` is 30%. Higher levels have more squares. |
-| `margin`          | `number`            | `2`               | Space around the code, in squares. Codes are easier to scan with 2 or more.                                                                     |
-| `cornerRadius`    | `number`            | `0`               | How round the background's corners are, in pixels.                                                                                              |
+| Property          | Type                | Default                    | Description                                                                                                                                              |
+| ----------------- | ------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`            | `string`            | `""`                       | What the code holds, which is usually a link.                                                                                                            |
+| `x`, `y`          | `number`            | `0`                        | Where the code's `anchor` goes.                                                                                                                          |
+| `size`            | `number`            | `600`                      | The width and height of the code, including its margin.                                                                                                  |
+| `anchor`          | `Anchor`            | `Anchor.TOP_LEFT`          | The [point](/docs/core/position-and-anchor#anchor) of the code that sits at `x` and `y`.                                                                 |
+| `color`           | `Color`             | `Color.BLACK`              | The color of the dark squares.                                                                                                                           |
+| `backgroundColor` | `Color`             | `Color.WHITE`              | The color behind the code, which has to be lighter than `color` to scan.                                                                                 |
+| `errorCorrection` | `QRErrorCorrection` | `QRErrorCorrection.MEDIUM` | How much of the code can be covered and still scan: `LOW` is 7%, `MEDIUM` is 15%, `QUARTILE` is 25%, and `HIGH` is 30%. Higher levels have more squares. |
+| `margin`          | `number`            | `2`                        | Space around the code, in squares. Codes are easier to scan with 2 or more.                                                                              |
+| `cornerRadius`    | `number`            | `0`                        | How round the background's corners are, in pixels.                                                                                                       |

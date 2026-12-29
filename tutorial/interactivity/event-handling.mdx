@@ -1,8 +1,10 @@
 import buttonCode from "!!raw-loader!@site/src/examples/interactivity/Button.ts";
 import dragPlanetCode from "!!raw-loader!@site/src/examples/interactivity/DragPlanet.ts";
+import linksCode from "!!raw-loader!@site/src/examples/interactivity/Links.ts";
 import Example from "@site/src/components/Example";
 import * as button from "@site/src/examples/interactivity/Button";
 import * as dragPlanet from "@site/src/examples/interactivity/DragPlanet";
+import * as links from "@site/src/examples/interactivity/Links";
 
 # Event Handling
 
@@ -24,10 +26,17 @@ the object's center should go to follow the pointer:
 
 <Example module={dragPlanet} code={dragPlanetCode} />
 
+## Links
+
+Set an object's `link` to go to a web page or another slide when it's clicked. Parts of
+some text can be links too:
+
+<Example module={links} code={linksCode} />
+
 ## Changing slides
 
-A click event can also trigger going to another slide. The function can call
-`next`, `previous`, and `goTo`:
+An `onClick` function can change slides too, for when it does something else as well. It
+can call `next`, `previous`, and `goTo`:
 
 ```typescript
 const MarsButton = Circle({
@@ -36,10 +45,14 @@ const MarsButton = Circle({
   radius: 300,
   fillColor: Color("#dc2626"),
   description: "Go to the slide about Mars",
-  onClick: ({ goTo }) => goTo("Mars"),
+  onClick: ({ goTo }) => {
+    visits.set((n) => n + 1);
+    goTo("Mars");
+  },
 });
 ```
 
 ## Learn more
 
-- See [Event Handling](/docs/interactivity/event-handling) in the reference.
+- See [Event Handling](/docs/interactivity/event-handling) and
+  [Links](/docs/interactivity/links) in the reference.

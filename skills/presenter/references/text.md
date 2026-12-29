@@ -14,7 +14,7 @@ Each row is an array of strings and `TextUnit`s. Even one row needs both bracket
 Text([["This is ", TextUnit("important", { color: theme.accent, fontWeight: FontWeight.BOLD })]]);
 ```
 
-Units can also set `subscript` or `superscript`.
+Units can also set `subscript`, `superscript`, `underline`, `strikethrough`, or `link` (the last three are 0.20.0+). See [Links](objects.md#links).
 
 ## Wrapping and boxes
 
@@ -34,8 +34,7 @@ const label = Text("Step 1", {
 
 // A fixed size, with centered text
 const card = Text("Batched requests", {
-  ...position(0.5, 0.5),
-  anchor: Anchor.CENTER,
+  ...centered,
   width: 1200,
   height: 700,
   alignment: Alignment.CENTER,
@@ -46,9 +45,9 @@ const card = Text("Batched requests", {
 });
 ```
 
-`width` and `height` include padding. Text that doesn't fit spills out. For a box that fits its text but wraps at a limit, like a speech bubble, use `maxWidth` instead of `width` (0.15.2+).
+`width` and `height` include padding. Text that doesn't fit spills out. For a box that fits its text but wraps at a limit, like a speech bubble, use `maxWidth` instead of `width`.
 
-## Numbers and changing text (0.15.0+)
+## Numbers and changing text
 
 ```typescript
 const revenue = Text(0, { format: { style: "currency", currency: "USD", maximumFractionDigits: 0 } });
@@ -89,9 +88,9 @@ const notes = Markdown("- Requests are **batched**\n- Results are cached for `60
 });
 ```
 
-Returns a `Text`. It supports headings, lists, quotes, links, inline styles, and code blocks without highlighting, but not tables, images, or HTML. Theme keys are `h1`–`h6`, `paragraph`, `codeBlock`, `list`, `marker`, `quote`, `strong`, `emphasis`, `code`, and `link`.
+Returns a `Text`. It supports headings, lists, quotes, links, inline styles, and code blocks without highlighting, but not tables, images, or HTML. Theme keys are `h1`–`h6`, `paragraph`, `codeBlock`, `list`, `marker`, `quote`, `strong`, `emphasis`, `strikethrough`, `code`, and `link`.
 
-## Highlighting a phrase (0.18.0+)
+## Highlighting a phrase
 
 ```typescript
 const highlight = TextHighlight({ text: quote, match: "great" });
@@ -99,7 +98,7 @@ const highlight = TextHighlight({ text: quote, match: "great" });
 
 Put it before the text in `objects`, to be behind it. Animate `match` to move it to another phrase. If a phrase appears more than once, use `{ text: "great", nth: 2 }`. It also has `color`, `cornerRadius`, `paddingX`, and `paddingY`.
 
-## Markdown slides (0.16.0+)
+## Markdown slides
 
 `import slides from "./slides.md"` gives an array of slides, to use alone or among TypeScript ones: `slides: [TitleSlide, ...slides]`. Use TypeScript for diagrams and custom animation.
 
@@ -123,14 +122,15 @@ layout: two-columns
 ![Description](./photo.png)
 ```
 
-- `---` starts a slide, optionally with options: `layout` (`default`, `title`, `section`, `two-columns`, `image`, `blank`), `builds: items` (one list item at a time), `transition: match`, `export: all`, `title`, `shortcut`, `description`, and `duration`.
+- `---` starts a slide, optionally with options: `layout` (`default`, `title`, `section`, `two-columns`, `image`, `blank`), `builds: items` (one list item at a time), `transition: match`, `export: all`, `title`, `shortcut`, `description`, `duration`, and `background: none` or `foreground: none` to leave out the presentation's.
 - Tables, `$$ LaTeX $$` on lines of its own, and code work too. Code needs `presenter-code`, `shiki`, and a language on the fence. `<!-- change -->` between two code blocks or equations animates one into the other.
 - Images are local files, each in its own paragraph.
+- `[text](https://example.com)` is a link, and `[text](#key-results)` goes to the slide called "Key Results" (0.20.0+).
 - Set colors, fonts, and custom layouts with `defineSlideTheme` in `src/theme.ts`. See https://presenter.js.org/docs/markdown/themes.
 
 ## Code
 
-For code or a terminal, use `presenter-code`, a separate package. Version 0.3 needs Presenter.js 0.18.0+. It highlights syntax, types and edits code, moves what moved between two versions, focuses on parts of the code, and runs commands in a terminal. Run `npm install presenter-code shiki` (`shiki` is only for highlighting).
+For code or a terminal, use `presenter-code`, a separate package. It highlights syntax, types and edits code, moves what moved between two versions, focuses on parts of the code, and runs commands in a terminal. Run `npm install presenter-code shiki` (`shiki` is only for highlighting).
 
 ```typescript
 import { Code, Terminal } from "presenter-code";

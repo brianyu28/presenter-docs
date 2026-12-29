@@ -1,6 +1,6 @@
-import { Chart, type ChartKind, Slide } from "presenter";
+import { Chart, ChartKind, Slide } from "presenter";
 
-const kinds: ChartKind[] = ["bar", "line", "area", "scatter", "pie", "donut"];
+const kinds = Object.values(ChartKind);
 
 const charts = kinds.map((kind, i) =>
   Chart({

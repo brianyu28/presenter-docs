@@ -84,7 +84,7 @@ Code that's already colored works too, as a list of lines that are each a list o
 | `padding`             | `number`                            | `0.6 × fontSize`        | Space around the code                                              |
 | `isBackgroundVisible` | `boolean`                           | `true`                  | Whether to draw the background                                     |
 | `backgroundColor`     | `Color \| null`                     | The theme's             | Color of the background                                            |
-| `backgroundRounding`  | `number`                            | `0.3 × fontSize`        | Radius of the background's corners                                 |
+| `cornerRadius`        | `number`                            | `0.3 × fontSize`        | Radius of the background's corners                                 |
 | `lineNumbers`         | `boolean`                           | `false`                 | Whether to show line numbers                                       |
 | `firstLineNumber`     | `number`                            | `1`                     | Number of the first line                                           |
 | `lineNumberColor`     | `Color`                             | The theme's             | Color of line numbers                                              |
@@ -162,17 +162,17 @@ both in one build, with the edit first:
 
 ### Focus options {/* #focus-options */}
 
-| Option      | Type             | Default           | Description                                                           |
-| ----------- | ---------------- | ----------------- | --------------------------------------------------------------------- |
-| `shape`     | `"hug" \| "box"` | `"hug"`           | `"hug"` follows the outline of the code, and `"box"` is one rectangle |
-| `dim`       | `number`         | `0.4`             | Opacity of the rest of the code. `1` doesn't dim it.                  |
-| `highlight` | `boolean`        | `true`            | Whether to draw a highlight behind the code                           |
-| `color`     | `Color`          | The theme's       | Color of the highlight                                                |
-| `paddingX`  | `number`         | `0.18 × fontSize` | Space on each side of the code                                        |
-| `paddingY`  | `number`         | `0.04 × fontSize` | Space above and below the code                                        |
-| `rounding`  | `number`         | `0.14 × fontSize` | Radius of the highlight's corners                                     |
-| `duration`  | `number`         | `600`             | Milliseconds that the change takes                                    |
-| `easing`    | `EasingFunction` | `Easing.CUBIC`    | [Easing](/docs/animation/easing) of the change                        |
+| Option         | Type             | Default           | Description                                                           |
+| -------------- | ---------------- | ----------------- | --------------------------------------------------------------------- |
+| `shape`        | `"hug" \| "box"` | `"hug"`           | `"hug"` follows the outline of the code, and `"box"` is one rectangle |
+| `dim`          | `number`         | `0.4`             | Opacity of the rest of the code. `1` doesn't dim it.                  |
+| `highlight`    | `boolean`        | `true`            | Whether to draw a highlight behind the code                           |
+| `color`        | `Color`          | The theme's       | Color of the highlight                                                |
+| `paddingX`     | `number`         | `0.18 × fontSize` | Space on each side of the code                                        |
+| `paddingY`     | `number`         | `0.04 × fontSize` | Space above and below the code                                        |
+| `cornerRadius` | `number`         | `0.14 × fontSize` | Radius of the highlight's corners                                     |
+| `duration`     | `number`         | `600`             | Milliseconds that the change takes                                    |
+| `easing`       | `EasingFunction` | `Easing.CUBIC`    | [Easing](/docs/animation/easing) of the change                        |
 
 ## Targets
 
@@ -241,7 +241,7 @@ block's colors:
 ];
 ```
 
-`padding`, `backgroundRounding`, and `caretWidth` can be animated too, if you gave them
+`padding`, `cornerRadius`, and `caretWidth` can be animated too, if you gave them
 a number to start from. Leave `text`, `focus`, `caret`, `lines`, `cols`, and `scrollTop`
 to the methods above.
 

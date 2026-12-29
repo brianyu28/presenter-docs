@@ -25,11 +25,11 @@ await new PDFRenderer({
 The first four run in Node.js, where [3D scenes](/docs/3d/scene#exporting) are drawn as
 their fallback images. Each takes these properties:
 
-| Property             | Type                             | Default  | Description                                                                             |
-| -------------------- | -------------------------------- | -------- | --------------------------------------------------------------------------------------- |
-| `presentation`       | `Presentation`                   | Required | The presentation to export                                                              |
-| `resourcePathPrefix` | `string`                         | `""`     | Directory that image paths start from, which is usually `public`                        |
-| `objectRenderers`    | `Record<string, ObjectRenderer>` | `{}`     | [Object renderers](/docs/core/browser-canvas-renderer#object-renderers), by object type |
+| Property             | Type                                               | Default  | Description                                                                             |
+| -------------------- | -------------------------------------------------- | -------- | --------------------------------------------------------------------------------------- |
+| `presentation`       | `Presentation`                                     | Required | The presentation to export                                                              |
+| `resourcePathPrefix` | `string`                                           | `""`     | Directory that image paths start from, which is usually `public`                        |
+| `objectRenderers`    | `Record<string, BrowserCanvasObjectRenderer<any>>` | `{}`     | [Object renderers](/docs/core/browser-canvas-renderer#object-renderers), by object type |
 
 ## PDFRenderer
 
@@ -39,6 +39,7 @@ their fallback images. Each takes these properties:
 | Property | Type             | Default | Description                                                     |
 | -------- | ---------------- | ------- | --------------------------------------------------------------- |
 | `author` | `string \| null` | `null`  | Author to include in the file. Its title is the presentation's. |
+| `links`  | `boolean`        | `true`  | Whether [links](/docs/interactivity/links) can be clicked       |
 
 ## PowerPointRenderer
 
@@ -49,6 +50,7 @@ notes.
 | ----------------------- | -------------------------------------------------- | ------- | ---------------------------------------------------------------------------------- |
 | `objectRenderers`       | `Record<string, PowerPointObjectRenderer<any>>`    | `{}`    | [PowerPoint renderers](/docs/tools/export-config#object-renderers), by object type |
 | `canvasObjectRenderers` | `Record<string, BrowserCanvasObjectRenderer<any>>` | `{}`    | Object renderers for drawing other objects as images                               |
+| `links`                 | `boolean`                                          | `true`  | Whether [links](/docs/interactivity/links) can be clicked                          |
 | `pixelsPerInch`         | `number`                                           | `384`   | How many of the presentation's pixels are an inch in PowerPoint                    |
 
 ## ImageRenderer

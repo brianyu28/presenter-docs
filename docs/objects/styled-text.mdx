@@ -1,10 +1,12 @@
 import bulletsCode from "!!raw-loader!@site/src/examples/code/Bullets.ts";
 import styledTextCode from "!!raw-loader!@site/src/examples/code/StyledText.ts";
 import subscriptsCode from "!!raw-loader!@site/src/examples/reference/Subscripts.ts";
+import textLinesCode from "!!raw-loader!@site/src/examples/reference/TextLines.ts";
 import Example from "@site/src/components/Example";
 import * as bullets from "@site/src/examples/code/Bullets";
 import * as styledText from "@site/src/examples/code/StyledText";
 import * as subscripts from "@site/src/examples/reference/Subscripts";
+import * as textLines from "@site/src/examples/reference/TextLines";
 
 # Styled Text
 
@@ -27,20 +29,25 @@ TextUnit(text: string, props?): TextUnit
 
 A part of a line. Anything that it doesn't set comes from the text that it's in.
 
-| Property        | Type                   | Description                                                     |
-| --------------- | ---------------------- | --------------------------------------------------------------- |
-| `text`          | `string`               | The part's text, which is the first argument.                   |
-| `color`         | `Color`                | The color of the text.                                          |
-| `fontFamily`    | `string`               | One or more fonts, like in CSS.                                 |
-| `fontSize`      | `number`               | The size of the font, in pixels.                                |
-| `fontWeight`    | `FontWeight \| number` | How bold the text is.                                           |
-| `fontStyle`     | `FontStyle`            | `FontStyle.NORMAL`, `FontStyle.ITALIC`, or `FontStyle.OBLIQUE`. |
-| `letterSpacing` | `number`               | Space between letters, where `1` is normal.                     |
-| `ligatures`     | `boolean`              | Whether letters like “fi” can join together.                    |
-| `subscript`     | `boolean`              | Whether the text is smaller and lower.                          |
-| `superscript`   | `boolean`              | Whether the text is smaller and higher.                         |
+| Property        | Type                   | Description                                                                                 |
+| --------------- | ---------------------- | ------------------------------------------------------------------------------------------- |
+| `text`          | `string`               | The part's text, which is the first argument.                                               |
+| `color`         | `Color`                | The color of the text.                                                                      |
+| `fontFamily`    | `string`               | One or more fonts, like in CSS.                                                             |
+| `fontSize`      | `number`               | The size of the font, in pixels.                                                            |
+| `fontWeight`    | `FontWeight \| number` | How bold the text is.                                                                       |
+| `fontStyle`     | `FontStyle`            | `FontStyle.NORMAL`, `FontStyle.ITALIC`, or `FontStyle.OBLIQUE`.                             |
+| `letterSpacing` | `number`               | Space between letters, where `1` is normal.                                                 |
+| `ligatures`     | `boolean`              | Whether letters like “fi” can join together.                                                |
+| `subscript`     | `boolean`              | Whether the text is smaller and lower.                                                      |
+| `superscript`   | `boolean`              | Whether the text is smaller and higher.                                                     |
+| `underline`     | `boolean`              | Whether there's a line under the text.                                                      |
+| `strikethrough` | `boolean`              | Whether there's a line through the text.                                                    |
+| `link`          | `Link \| null`         | A web page or slide that clicking the text goes to. See [Links](/docs/interactivity/links). |
 
 <Example module={subscripts} code={subscriptsCode} />
+
+<Example module={textLines} code={textLinesCode} />
 
 ## TextParagraph
 

@@ -6,7 +6,12 @@ import {
   ThreeToneMapping,
 } from "presenter/3d";
 
-const box = ThreeBox({ x: -1, y: 0.5, radius: 0.05, color: Color("#f59e0b") });
+const box = ThreeBox({
+  x: -1,
+  y: 0.5,
+  cornerRadius: 0.05,
+  color: Color("#f59e0b"),
+});
 const ball = ThreeSphere({
   x: 1,
   y: 0.6,

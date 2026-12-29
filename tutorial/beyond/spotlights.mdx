@@ -1,10 +1,12 @@
 import highlightTextCode from "!!raw-loader!@site/src/examples/beyond/HighlightText.ts";
 import spotlightBasicsCode from "!!raw-loader!@site/src/examples/beyond/SpotlightBasics.ts";
+import outlineBasicsCode from "!!raw-loader!@site/src/examples/beyond/OutlineBasics.ts";
 import Example from "@site/src/components/Example";
 import * as highlightText from "@site/src/examples/beyond/HighlightText";
 import * as spotlightBasics from "@site/src/examples/beyond/SpotlightBasics";
+import * as outlineBasics from "@site/src/examples/beyond/OutlineBasics";
 
-# Spotlights and Highlights
+# Spotlights, Outlines, and Highlights
 
 ## Spotlights
 
@@ -13,8 +15,18 @@ your audience's attention on a particular object or area of the slide.
 
 <Example module={spotlightBasics} code={spotlightBasicsCode} />
 
+Set `around` to an object or a list of objects, and animate it to move the spotlight.
+For an area that isn't an object, set `x`, `y`, `width`, and `height` instead.
+
 A spotlight should usually be last in the `objects` list so that it's in front
 of all of the dimmed content.
+
+## Outlines
+
+An `Outline` is a box around an object. It works like a spotlight, without dimming the
+rest of the slide:
+
+<Example module={outlineBasics} code={outlineBasicsCode} />
 
 ## Highlights
 
@@ -31,4 +43,5 @@ one to use, as via `match: { text: "planet", nth: 2 }`.
 
 ## Learn more
 
-- See [Spotlight](/docs/objects/spotlight) in the reference.
+- See [Spotlight](/docs/objects/spotlight) and [Outline](/docs/objects/outline) in the
+  reference.

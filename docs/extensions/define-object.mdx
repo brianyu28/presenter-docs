@@ -1,8 +1,8 @@
 import meterCode from "!!raw-loader!@site/src/examples/beyond/Meter.ts";
-import underlineCode from "!!raw-loader!@site/src/examples/beyond/Underline.ts";
+import captionCode from "!!raw-loader!@site/src/examples/beyond/Caption.ts";
 import Example from "@site/src/components/Example";
 import * as meter from "@site/src/examples/beyond/Meter";
-import * as underline from "@site/src/examples/beyond/Underline";
+import * as caption from "@site/src/examples/beyond/Caption";
 
 # defineObject
 
@@ -30,7 +30,9 @@ These objects work everywhere that built-in ones do: in groups and grids, with e
 properties, and in every kind of [export](/docs/tools/cli#export).
 
 `draw` places everything itself, so properties like `x`, `y`, and `anchor` only do
-something if `draw` uses them.
+something if `draw` uses them. `rotation`, `scale`, and
+[`link`](/docs/interactivity/links) work for every object without any help from `draw`. To
+have `draw` handle `rotation` or `scale` instead, add it to `defaults`.
 
 ## Definition
 
@@ -103,7 +105,7 @@ A property can hold another object. By default, that object is part of this one,
 the objects in a group, and `draw` should return it. If it's somewhere else on the slide
 instead, list the property in `references`:
 
-<Example module={underline} code={underlineCode} />
+<Example module={caption} code={captionCode} />
 
 ## Descriptions
 
@@ -155,6 +157,6 @@ function that `defineObject` returns has the `definition` it was made from.
 
 ## Direct canvas drawing
 
-`defineObject` is best for almost all kinds of custom objects. If you need the
-canvas itself, like for a gradient, add an [object
+`defineObject` is best for almost all kinds of custom objects. If you need the canvas
+itself, like for a blur, add an [object
 renderer](/docs/core/browser-canvas-renderer#object-renderers) instead.

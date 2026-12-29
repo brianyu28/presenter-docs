@@ -1,10 +1,10 @@
 import meterCode from "!!raw-loader!@site/src/examples/beyond/Meter.ts";
 import orbitCode from "!!raw-loader!@site/src/examples/beyond/Orbit.ts";
-import underlineCode from "!!raw-loader!@site/src/examples/beyond/Underline.ts";
+import captionCode from "!!raw-loader!@site/src/examples/beyond/Caption.ts";
 import Example from "@site/src/components/Example";
 import * as meter from "@site/src/examples/beyond/Meter";
 import * as orbit from "@site/src/examples/beyond/Orbit";
-import * as underline from "@site/src/examples/beyond/Underline";
+import * as caption from "@site/src/examples/beyond/Caption";
 
 # Computed Objects
 
@@ -33,10 +33,10 @@ get information about other slide-related data.
 
 ## Tracking other objects
 
-Use `boundsOf` inside `draw` to find where another object is. `references` lists
+Use `boundsAround` inside `draw` to find where another object is. `references` lists
 the properties that are objects elsewhere on the slide.
 
-<Example module={underline} code={underlineCode} />
+<Example module={caption} code={captionCode} />
 
 ## Learn more
 

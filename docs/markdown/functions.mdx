@@ -81,10 +81,10 @@ that the Markdown uses other than text and tables:
 createMarkdownSlides(source, {
   Code,
   Equation,
-  images: { "./map.png": { url: "/map.png", width: 800, height: 600 } },
+  images: { "./map.png": { src: "/map.png", width: 800, height: 600 } },
 });
 ```
 
-Each image has a `url` to load it from, along with a `width` and a `height`, whose units
+Each image has a `src` to load it from, along with a `width` and a `height`, whose units
 don't matter. Code isn't highlighted unless the theme's
 [`Code`](/docs/markdown/themes#code) gives it a `language`.

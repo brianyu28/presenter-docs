@@ -19,11 +19,11 @@ when the slide goes away.
 ## Properties
 
 It returns a [`WebView`](/docs/objects/web-view#properties), and takes the same
-properties except for `url` and `mount`. These two are different:
+properties except for `src` and `mount`. These two are different:
 
-| Property    | Type        | Default          | Description                                                            |
-| ----------- | ----------- | ---------------- | ---------------------------------------------------------------------- |
-| `scale`     | `number`    | `1`              | How much to enlarge the video from its own size                        |
-| `alignment` | `Alignment` | `Alignment.LEFT` | Which side of the box the video is enlarged from, if there's a `scale` |
+| Property    | Type        | Default          | Description                                                                   |
+| ----------- | ----------- | ---------------- | ----------------------------------------------------------------------------- |
+| `zoom`      | `number`    | `1`              | How much to enlarge the video from its own size. The box stays the same size. |
+| `alignment` | `Alignment` | `Alignment.LEFT` | Which side of the box the video is enlarged from, if there's a `zoom`         |
 
 Set `poster` to an image to show in [exports](/docs/tools/cli#export).

@@ -1,8 +1,8 @@
-import { Animate, Chart, Slide } from "presenter";
+import { Animate, Chart, ChartKind, ChartScale, Slide } from "presenter";
 
 // Each planet's distance from the Sun, and the length of its year
 const chart = Chart({
-  kind: "scatter",
+  kind: ChartKind.SCATTER,
   data: [
     [0.4, 0.2],
     [0.7, 0.6],
@@ -25,5 +25,7 @@ const chart = Chart({
 
 export const slide = Slide({
   objects: [chart],
-  animations: [Animate(chart, { xScale: "log", yScale: "log" })],
+  animations: [
+    Animate(chart, { xScale: ChartScale.LOG, yScale: ChartScale.LOG }),
+  ],
 });

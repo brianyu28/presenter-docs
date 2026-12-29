@@ -1,7 +1,16 @@
-import { Anchor, Animate, Chart, Circle, Color, Slide, Text } from "presenter";
+import {
+  Anchor,
+  Animate,
+  Chart,
+  ChartKind,
+  Circle,
+  Color,
+  Slide,
+  Text,
+} from "presenter";
 
 const chart = Chart({
-  kind: "line",
+  kind: ChartKind.LINE,
   data: [3, 5, 4, 8, 12, 9],
   categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
   overlay: (plot) => [

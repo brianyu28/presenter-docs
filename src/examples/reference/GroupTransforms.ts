@@ -12,11 +12,6 @@ const group = Group([square], {
   width: 700,
   height: 700,
   anchor: Anchor.CENTER,
-  // Turn and slant around the middle, instead of the top left
-  rotateOriginX: 350,
-  rotateOriginY: 350,
-  skewOriginX: 350,
-  skewOriginY: 350,
 });
 
 export const slide = Slide({

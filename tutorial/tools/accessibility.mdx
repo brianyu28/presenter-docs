@@ -9,7 +9,7 @@ Set a `description` on an image, chart, or anything else that has information in
 
 ```typescript
 const photo = Image({
-  imagePath: "/earth.jpg",
+  src: "/earth.jpg",
   width: 2000,
   description: "The Earth, seen from the Moon",
 });
@@ -33,9 +33,9 @@ export const OrbitSlide = Slide({
 
 ## Clicks and drags
 
-If an object has an [`onClick` or
-`onDrag`](/tutorial/interactivity/event-handling), provide a description to
-describe what the actions do.
+If an object has a `link`, or an [`onClick` or
+`onDrag`](/tutorial/interactivity/event-handling), provide a description to describe
+what the actions do.
 
 ## Designing for everyone
 

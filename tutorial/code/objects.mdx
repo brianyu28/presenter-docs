@@ -2,11 +2,13 @@ import anchorsCode from "!!raw-loader!@site/src/examples/code/Anchors.ts";
 import firstObjectsCode from "!!raw-loader!@site/src/examples/code/FirstObjects.ts";
 import layersCode from "!!raw-loader!@site/src/examples/code/Layers.ts";
 import objectLoopCode from "!!raw-loader!@site/src/examples/code/ObjectLoop.ts";
+import rotationAndScaleCode from "!!raw-loader!@site/src/examples/reference/RotationAndScale.ts";
 import Example from "@site/src/components/Example";
 import * as anchors from "@site/src/examples/code/Anchors";
 import * as firstObjects from "@site/src/examples/code/FirstObjects";
 import * as layers from "@site/src/examples/code/Layers";
 import * as objectLoop from "@site/src/examples/code/ObjectLoop";
+import * as rotationAndScale from "@site/src/examples/reference/RotationAndScale";
 
 # Objects
 
@@ -31,9 +33,9 @@ top. The center of the slide is at an `x` of 1920 and a `y` of 1080.
 
 :::tip
 
-Presentations made with `npm create presenter` have a `position` function in
-`src/size.ts`. `position(0.5, 0.5)` is the center of the slide, so you can write
-`...position(0.5, 0.5)` instead of `x: 1920, y: 1080`.
+Presentations made with `npm create presenter` have a `centered` helper in
+`src/size.ts`. Write `...centered` in an object's properties to put it in the middle of
+the slide.
 
 :::
 
@@ -43,6 +45,13 @@ An object's `anchor` is the part of it that goes at its `x` and `y`.
 Most objects use `Anchor.TOP_LEFT` by default unless you set an `anchor`.
 
 <Example module={anchors} code={anchorsCode} />
+
+## Rotation and scale
+
+`rotation` turns an object clockwise, in degrees. `scale` makes it larger or smaller, where
+`2` is twice its size:
+
+<Example module={rotationAndScale} code={rotationAndScaleCode} />
 
 ## Color
 

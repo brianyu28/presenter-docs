@@ -1,3 +1,7 @@
+import everySlideCode from "!!raw-loader!@site/src/examples/beyond/EverySlide.ts";
+import Example from "@site/src/components/Example";
+import * as everySlide from "@site/src/examples/beyond/EverySlide";
+
 # Presentation Settings
 
 `Presentation` offers several settings that affect the entire presentation:
@@ -15,12 +19,24 @@ export const presentation = Presentation({
 ```
 
 - `title` is the name of the presentation.
-- `backgroundColor` is the background color for each size.
+- `backgroundColor` is the background color for each slide.
 - `size` is how large slides are, 3840x2160 pixels by default. Change the size
   in `src/size.ts` to change this value.
 - `transition` defines how slides change from one to the next. By default, the
   next slide appears right away. See [Slide
   Transitions](/tutorial/beyond/slide-transitions).
+
+## Objects on every slide
+
+Use `background` and `foreground` for objects that belong on every slide, behind or in
+front of the slide's own objects:
+
+<Example module={everySlide} code={everySlideCode} />
+
+Each one is a list of objects, or a function that uses the slide's number to return them.
+
+A slide can set its own `background`, `foreground`, and `backgroundColor` to use instead.
+Set `foreground: null` to leave one out, like on a title slide.
 
 ## Overriding default styles
 

@@ -12,13 +12,14 @@ A slide starts at build 0, its starting state.
 
 | Function | What it does | Default |
 | --- | --- | --- |
-| `Animate(object, props, options)` | Changes properties over time | 1000 ms, cubic (linear before 0.18.0) |
+| `Animate(object, props, options)` | Changes properties over time | 1000 ms, cubic |
 | `FadeIn(object, options)`, `FadeOut` | Animates `opacity` | 500 ms, cubic |
-| `Draw(object, options)` (0.18.0+) | Animates `drawn` to `1` | 1000 ms, cubic |
+| `Draw(object, options)` | Animates `drawn` to `1` | 1000 ms, cubic |
 | `Morph(from, to, options)` (0.19.0+) | Turns any objects into any others, like a circle into text. Lists match in order. Put all in `objects`; `to` starts hidden | 1000 ms, cubic |
-| `Sequence(steps)` (0.18.0+) | Plays steps one after another in a build | |
+| `Sequence(steps)` | Plays steps one after another in a build | |
 | `Update(object, props, options)` | Changes properties immediately | |
-| `Show(object)`, `Hide(object)` | Sets `opacity` immediately. `Show` hides the object until then (0.18.2+) | |
+| `Show(object)`, `Hide(object)` | Sets `opacity` immediately. `Show` hides the object until then | |
+| `PlayVideo(video, options)`, `PauseVideo(video)` (0.20.0+) | Plays a video from wherever it is. With `{ from: 2000, to: 5000 }`, it plays only that part, in milliseconds | |
 | `Pause(duration)` | Delays what's after it in a build | 1000 ms |
 
 Options are `duration`, `delay`, `easing`, `block`, `interpolators`, `isKey`, `notes`, and `shortcut`. A number by itself is a `duration`. Easings are `Easing.LINEAR`, `CUBIC`, `CUBIC_IN`, `CUBIC_OUT`, and `BACK_IN_OUT`, or any function of `0`–`1`.
@@ -28,14 +29,14 @@ Options are `duration`, `delay`, `easing`, `block`, `interpolators`, `isKey`, `n
 - `block: true` makes everything after it wait until it's finished.
 - `Pause` counts from when the previous animations *started*, unless they block.
 - `delay` only affects its own animation.
-- To stagger, use `FadeIn(items, { stagger: 100 })`. `Animate`, `FadeOut`, and `Draw` take lists too (0.18.0+). Before that, use `items.map((item, i) => FadeIn(item, { delay: i * 100 }))`.
+- To stagger, use `FadeIn(items, { stagger: 100 })`. `Animate`, `FadeOut`, and `Draw` take lists too.
 - `Sequence([FadeIn(box), Draw(arrow), [FadeIn(circle), FadeIn(label)]])` starts each step when the last one ends. A step can be a list that plays together.
 - Don't animate the same property of an object twice at once.
 - `[Update(pointer, { x: 900 }), FadeIn(pointer)]` moves something while it's hidden.
 
 ## Speaker notes
 
-`notes` on a slide are for its starting state, and `notes` on any one animation are for its build. A build without notes keeps showing the previous ones.
+`notes` on a slide are for its starting state, and `notes` on any one animation are for its build. A build without notes keeps showing the previous ones. Notes can have Markdown, where a single newline is a space (0.20.0+).
 
 ## Step-by-step diagrams
 
@@ -58,7 +59,7 @@ animations: [
 
 Plan every state before coding, and check that each build leaves things ready for the next. New projects type array items as possibly `undefined`, so `cells[0]` needs a `!` or a check.
 
-## Moving objects between slides (0.15.0+)
+## Moving objects between slides
 
 Give objects the same `key` on both slides, and set the second slide's `transition`:
 

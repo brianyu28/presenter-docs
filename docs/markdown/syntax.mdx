@@ -37,24 +37,26 @@ of `---`.
 
 ## Text
 
-| Markdown                              | What it makes                           |
-| ------------------------------------- | --------------------------------------- |
-| `# Title`                             | The slide's title                       |
-| `## Heading` through `###### Heading` | Smaller headings                        |
-| `**bold**`                            | Bold text                               |
-| `*italic*` or `_italic_`              | Italic text                             |
-| `` `code` ``                          | Monospace text                          |
-| `[text](https://example.com)`         | The link's text, which can't be clicked |
-| `- Item`                              | A bulleted list                         |
-| `1. Item`                             | A numbered list                         |
-| `- [x] Item` and `- [ ] Item`         | A list with checkmarks and empty boxes  |
-| `> Quote`                             | An indented quote                       |
-| `<br>`                                | A new line                              |
+| Markdown                              | What it makes                                     |
+| ------------------------------------- | ------------------------------------------------- |
+| `# Title`                             | The slide's title                                 |
+| `## Heading` through `###### Heading` | Smaller headings                                  |
+| `**bold**`                            | Bold text                                         |
+| `*italic*` or `_italic_`              | Italic text                                       |
+| `~~crossed out~~`                     | Text with a line through it                       |
+| `` `code` ``                          | Monospace text                                    |
+| `[text](https://example.com)`         | A [link](/docs/interactivity/links) to a web page |
+| `[text](#key-results)`                | A link to the slide called “Key Results”          |
+| `- Item`                              | A bulleted list                                   |
+| `1. Item`                             | A numbered list                                   |
+| `- [x] Item` and `- [ ] Item`         | A list with checkmarks and empty boxes            |
+| `> Quote`                             | An indented quote                                 |
+| `<br>`                                | A new line                                        |
 
 Indent an item to put it in a list inside another. A single newline within a paragraph
 is the same as a space, so leave a blank line between paragraphs.
 
-Other HTML and strikethrough are shown as plain text.
+Other HTML is shown as plain text.
 
 ## Tables
 
@@ -123,8 +125,8 @@ There can be more than one change in a row. Each one is a build.
 
 ## Notes
 
-Any other comment is a note, which you can see in the navigator as you present. A note
-after a `pause` or a `change` is for that build:
+Any other comment is a note, which you can see in the navigator as you present. Notes
+can have Markdown too. A note after a `pause` or a `change` is for that build:
 
 <MarkdownExample code={comments} />
 

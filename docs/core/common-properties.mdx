@@ -1,3 +1,7 @@
+import rotationAndScaleCode from "!!raw-loader!@site/src/examples/reference/RotationAndScale.ts";
+import Example from "@site/src/components/Example";
+import * as rotationAndScale from "@site/src/examples/reference/RotationAndScale";
+
 # Common Object Properties
 
 Every [object](/docs/objects) has these properties, along with its own
@@ -6,6 +10,9 @@ object-specific properties.
 | Property      | Type                         | Default | Description                                                                                                                                                                      |
 | ------------- | ---------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `opacity`     | `number`                     | `1`     | How visible the object is, from 0 to 1.                                                                                                                                          |
+| `rotation`    | `number`                     | `0`     | How far the object is turned, in degrees clockwise. See [Rotation and scale](#rotation-and-scale).                                                                               |
+| `scale`       | `number`                     | `1`     | How large the object is, where `1` is its own size.                                                                                                                              |
+| `link`        | `Link \| null`               | —       | A web page or slide that clicking the object goes to. See [Links](/docs/interactivity/links).                                                                                    |
 | `description` | `string \| null`             | `null`  | A [description](#descriptions) for screen readers, while the object is visible.                                                                                                  |
 | `key`         | `string \| null`             | —       | A name that matches the object to the same one on the next slide, for a [`MatchTransition`](/docs/animation/match-transition). Use each key once on a slide, or once in a group. |
 | `onClick`     | `ObjectEventHandler \| null` | —       | Called when the object is clicked or tapped. See [Event Handling](/docs/interactivity/event-handling).                                                                           |
@@ -13,6 +20,17 @@ object-specific properties.
 
 Most objects also have an `x`, a `y`, and an `anchor`. See
 [Position and Anchor](/docs/core/position-and-anchor).
+
+## Rotation and scale
+
+<Example module={rotationAndScale} code={rotationAndScaleCode} />
+
+Objects turn around their center. They're enlarged from their `anchor`, or from their
+center if they don't have one.
+
+To turn an object around another point, put it in a [`Group`](/docs/objects/group) and
+set the group's `rotateOriginX` and `rotateOriginY`. Objects in
+[3D scenes](/docs/3d/shapes#every-mesh) have a rotation for each axis instead.
 
 ## Objects are plain data
 
@@ -58,7 +76,7 @@ Slide({
   description: "The planets, from the closest to the Sun to the farthest.",
   objects: [
     Image({
-      imagePath: "/mars.jpg",
+      src: "/mars.jpg",
       description: "Mars, with a large canyon across its middle.",
     }),
   ],

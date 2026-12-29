@@ -28,7 +28,7 @@ Models have all of the [properties of a mesh](/docs/3d/shapes#every-mesh), like 
 | `materialColor` | `Color \| null`        | `null`   | One color for the whole model, in place of its materials' own                    |
 | `clip`          | `string \| null`       | `null`   | Name of the model's animation to pose it with                                    |
 | `clipTime`      | `number`               | `0`      | How far into the clip the model is posed, in milliseconds                        |
-| `clipLoop`      | `boolean`              | `false`  | Whether the clip starts again when it ends, rather than staying at its last pose |
+| `isLooped`      | `boolean`              | `false`  | Whether the clip starts again when it ends, rather than staying at its last pose |
 | `debugNames`    | `boolean`              | `false`  | Whether to log the names of the model's parts and materials to the console       |
 
 ## Parts
@@ -117,7 +117,7 @@ const robot = ThreeModel({ src: "/models/robot.glb", clip: "Wave" });
 Animate(robot, { clipTime: 2000 }, { duration: 2000, easing: Easing.LINEAR });
 ```
 
-Set `clipLoop` to repeat the clip when `clipTime` goes past its end. Changes to the
+Set `isLooped` to repeat the clip when `clipTime` goes past its end. Changes to the
 model's `nodes` are added to the clip's pose.
 
 ## Morphs {/* #morphs */}

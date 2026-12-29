@@ -54,6 +54,8 @@ text.
 | `ligatures`     | `boolean`              | `false`             | Whether letters like “fi” can join together, in fonts that have them.                                                      |
 | `subscript`     | `boolean`              | `false`             | Whether the text is smaller and lower.                                                                                     |
 | `superscript`   | `boolean`              | `false`             | Whether the text is smaller and higher.                                                                                    |
+| `underline`     | `boolean`              | `false`             | Whether there's a line under the text.                                                                                     |
+| `strikethrough` | `boolean`              | `false`             | Whether there's a line through the text.                                                                                   |
 
 ### Lines and size
 
@@ -73,14 +75,14 @@ slide:
 
 ### Box
 
-| Property          | Type     | Default             | Description                                                          |
-| ----------------- | -------- | ------------------- | -------------------------------------------------------------------- |
-| `backgroundColor` | `Color`  | `Color.TRANSPARENT` | The color behind the text.                                           |
-| `paddingX`        | `number` | `0`                 | Space between the text and the left and right sides of its box.      |
-| `paddingY`        | `number` | `0`                 | Space between the text and the top and bottom of its box.            |
-| `cornerRadius`    | `number` | `0`                 | How round the box's corners are, in pixels.                          |
-| `borderColor`     | `Color`  | `Color.BLACK`       | The color of the line around the box.                                |
-| `borderWidth`     | `number` | `0`                 | The width of the line around the box, which is centered on its edge. |
+| Property          | Type                      | Default             | Description                                                               |
+| ----------------- | ------------------------- | ------------------- | ------------------------------------------------------------------------- |
+| `backgroundColor` | `Color \| LinearGradient` | `Color.TRANSPARENT` | The color or [gradient](/docs/core/color#lineargradient) behind the text. |
+| `paddingX`        | `number`                  | `0`                 | Space between the text and the left and right sides of its box.           |
+| `paddingY`        | `number`                  | `0`                 | Space between the text and the top and bottom of its box.                 |
+| `cornerRadius`    | `number`                  | `0`                 | How round the box's corners are, in pixels.                               |
+| `borderColor`     | `Color`                   | `Color.BLACK`       | The color of the line around the box.                                     |
+| `borderWidth`     | `number`                  | `0`                 | The width of the line around the box, which is centered on its edge.      |
 
 <Example module={textBox} code={textBoxCode} />
 

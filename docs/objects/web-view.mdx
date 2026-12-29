@@ -20,24 +20,23 @@ away. It keeps running if the next slide has the same object, or one with the sa
 
 `WebView` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property          | Type                    | Default             | Description                                                                                                                                                               |
-| ----------------- | ----------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `url`             | `string \| null`        | `null`              | The page to show. Some websites don't let other pages show them.                                                                                                          |
-| `mount`           | `WebViewMount \| null`  | `null`              | A function that fills the box with HTML, to use instead of a `url`. See [Making HTML](#making-html).                                                                      |
-| `x`, `y`          | `number`                | `0`                 | Where the box's `anchor` goes.                                                                                                                                            |
-| `width`, `height` | `number`                | `1000`              | The size of the box.                                                                                                                                                      |
-| `anchor`          | `Anchor`                | `Anchor.TOP_LEFT`   | The [point](/docs/core/position-and-anchor#anchor) of the box that sits at `x` and `y`.                                                                                   |
-| `scale`           | `number`                | `1`                 | How much to enlarge what's inside, which leaves the box the same size.                                                                                                    |
-| `rotation`        | `number`                | `0`                 | How far the box is turned around its center, in degrees.                                                                                                                  |
-| `layer`           | `"above" \| "below"`    | `"above"`           | Whether the box is in front of everything on the slide, or behind it. See [Layers](#layers).                                                                              |
-| `poster`          | `string \| null`        | `null`              | The path of an image to show in exports, the navigator, and remotes, which can't show live HTML.                                                                          |
-| `backgroundColor` | `Color`                 | `Color.TRANSPARENT` | The color behind the HTML.                                                                                                                                                |
-| `cornerRadius`    | `number`                | `0`                 | How round the box's corners are, in pixels.                                                                                                                               |
-| `strokeColor`     | `Color`                 | `Color.BLACK`       | The color of the box's border.                                                                                                                                            |
-| `strokeWidth`     | `number`                | `0`                 | The width of a border inside the box's edges.                                                                                                                             |
-| `overflow`        | `"hidden" \| "visible"` | `"hidden"`          | Whether what's inside can spill out of the box, like shadows.                                                                                                             |
-| `pointerEvents`   | `string`                | `"auto"`            | Whether the box can be clicked, as in CSS. Use `"none"` to let clicks through.                                                                                            |
-| `releaseKeyboard` | `boolean`               | `false`             | Whether a page gives the keyboard back to the presentation when the pointer leaves it. Otherwise, a page that was clicked keeps it until something outside it is clicked. |
+| Property          | Type                   | Default                  | Description                                                                                                                                                               |
+| ----------------- | ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src`             | `string \| null`       | `null`                   | The page's URL, or its path in the `public` directory. Some websites don't let other pages show them.                                                                     |
+| `mount`           | `WebViewMount \| null` | `null`                   | A function that fills the box with HTML, to use instead of a `src`. See [Making HTML](#making-html).                                                                      |
+| `x`, `y`          | `number`               | `0`                      | Where the box's `anchor` goes.                                                                                                                                            |
+| `width`, `height` | `number`               | `1000`                   | The size of the box.                                                                                                                                                      |
+| `anchor`          | `Anchor`               | `Anchor.TOP_LEFT`        | The [point](/docs/core/position-and-anchor#anchor) of the box that sits at `x` and `y`.                                                                                   |
+| `zoom`            | `number`               | `1`                      | How much to enlarge what's inside, like a browser's zoom. The box stays the same size. To enlarge the box too, use `scale`.                                               |
+| `layer`           | `WebViewLayer`         | `WebViewLayer.ABOVE`     | Whether the box is in front of everything on the slide, or behind it. See [Layers](#layers).                                                                              |
+| `poster`          | `string \| null`       | `null`                   | The path of an image to show in exports, the navigator, and remotes, which can't show live HTML.                                                                          |
+| `backgroundColor` | `Color`                | `Color.TRANSPARENT`      | The color behind the HTML.                                                                                                                                                |
+| `cornerRadius`    | `number`               | `0`                      | How round the box's corners are, in pixels.                                                                                                                               |
+| `strokeColor`     | `Color`                | `Color.BLACK`            | The color of the box's border.                                                                                                                                            |
+| `strokeWidth`     | `number`               | `0`                      | The width of a border inside the box's edges.                                                                                                                             |
+| `overflow`        | `WebViewOverflow`      | `WebViewOverflow.HIDDEN` | Whether what's inside can spill out of the box, like shadows: `WebViewOverflow.HIDDEN` or `WebViewOverflow.VISIBLE`.                                                      |
+| `pointerEvents`   | `string`               | `"auto"`                 | Whether the box can be clicked, as in CSS. Use `"none"` to let clicks through.                                                                                            |
+| `releaseKeyboard` | `boolean`              | `false`                  | Whether a page gives the keyboard back to the presentation when the pointer leaves it. Otherwise, a page that was clicked keeps it until something outside it is clicked. |
 
 ## Making HTML
 
@@ -71,9 +70,10 @@ The second argument follows and controls the presentation:
 
 ## Layers
 
-With a `layer` of `"above"`, a web view is in front of everything on the slide. With
-`"below"`, it's behind the slide, and shows through a hole in it. Objects that are later
-in the slide's `objects` are drawn over it, like an arrow that points at part of a page.
+With a `layer` of `WebViewLayer.ABOVE`, a web view is in front of everything on the
+slide. With `WebViewLayer.BELOW`, it's behind the slide, and shows through a hole in it.
+Objects that are later in the slide's `objects` are drawn over it, like an arrow that
+points at part of a page.
 
-The hole goes through the slide's background too, so `"below"` is best for pages that
+The hole goes through the slide's background too, so `BELOW` is best for pages that
 aren't transparent.

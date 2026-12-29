@@ -1,4 +1,4 @@
-# Charts and tables (0.15.0+)
+# Charts and tables
 
 Every property can be animated, including `data` and `rows`, which move to their new values. Set `color` for the text on a dark background, and leave out what the defaults already do well.
 
@@ -6,7 +6,7 @@ Every property can be animated, including `data` and `rows`, which move to their
 
 ```typescript
 const chart = Chart({
-  kind: "bar", // Or "line", "area", "scatter", "pie", "donut"
+  kind: ChartKind.BAR, // Or LINE, AREA, SCATTER, PIE, DONUT
   data: { Mon: 120, Tue: 150, Wed: 90 },
   x: 240,
   y: 560,
@@ -17,7 +17,7 @@ const chart = Chart({
 });
 
 animations: [
-  Draw(chart), // Before 0.18.0, set drawn: 0 and animate it to 1
+  Draw(chart),
   Animate(chart, { highlight: "Tue" }, 400),
   Animate(chart, { annotations: [{ y: 100, label: "Goal" }] }, 400),
 ];
@@ -26,8 +26,8 @@ animations: [
 - **Data** is a record, a list of numbers with `categories`, a list of `[x, y]`, or a list of `{ x, y, error?, color? }`. An `x` can be a `Date`.
 - **Several series:** `series: [{ name, data, color?, kind? }]` in place of `data`, with `stacked: true` or `"percent"` if needed.
 - **Values:** `showValues`, `valueFormat`, and `yFormat`, which take the same formats as `Text`, like `{ suffix: "%" }`.
-- **Axes:** `xTitle`, `yTitle`, `yMin`, `yMax`, `yStep`, `yScale: "log"`, `horizontal`, `showYGrid`.
-- **Look:** `colors` (a list, or a record by name), `legend` (`"inline"` labels the lines themselves), `fontSize`, `barRadius`, `lineWidth`, `curve`.
+- **Axes:** `xTitle`, `yTitle`, `yMin`, `yMax`, `yStep`, `yScale: ChartScale.LOG`, `horizontal`, `showYGrid`.
+- **Look:** `colors` (a list, or a record by name), `legend` (`ChartLegend.INLINE` labels the lines themselves), `fontSize`, `barRadius`, `lineWidth`, `curve`.
 - **Annotations** have an `x`, a `y`, or both. A `[from, to]` range makes a band.
 - `overlay: (plot) => [...]` draws any objects at `plot.at(x, y)`.
 - `histogram(values)` makes a chart's data from raw numbers.
@@ -55,4 +55,4 @@ animations: [
 ];
 ```
 
-Cells can be text, numbers, objects, or `null`. Style it with `highlightColor`, `headerBackgroundColor`, `stripeColor`, `gridColor`, `showColumnLines`, `borderWidth`, `cornerRadius`, `paddingX`, and `paddingY`. Since 0.15.2, also `headerFontSize`, `headerFontWeight`, `lineWidth`, `headerLineWidth`, and `showColumnLines: "body"`, which leaves the header without column lines.
+Cells can be text, numbers, objects, or `null`. A row can be `{ cells, backgroundColor?, color? }`, and a column can have the same two colors (0.20.0+), which rows' colors cover. Style it with `highlightColor`, `headerBackgroundColor`, `stripeColor`, `gridColor`, `showColumnLines`, `borderWidth`, `cornerRadius`, `paddingX`, and `paddingY`. There's also `headerFontSize`, `headerFontWeight`, `lineWidth`, `headerLineWidth`, and `showColumnLines: "body"`, which leaves the header without column lines.

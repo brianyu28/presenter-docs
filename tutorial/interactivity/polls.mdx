@@ -61,7 +61,12 @@ object:
 ```typescript
 import { LiveQRCode } from "presenter/live";
 
-const code = LiveQRCode({ x: 1920, y: 1080, size: 1200 anchor: Anchor.CENTER });
+const code = LiveQRCode({
+  x: 1920,
+  y: 1080,
+  size: 1200,
+  anchor: Anchor.CENTER,
+});
 ```
 
 ## Other kinds of questions
@@ -76,7 +81,7 @@ const code = LiveQRCode({ x: 1920, y: 1080, size: 1200 anchor: Anchor.CENTER });
 ## Managing answers
 
 In the [navigator](/tutorial/code/presenting#the-navigator), choose **Audience**
-to see each the live answers to each question. You can also use this page to
+to see the live answers to each question. You can also use this page to
 open or close polls, or to clear answers.
 
 ## Learn more
