@@ -7,37 +7,37 @@ you can control your slides. Turn it on with `live` in `src/main.ts`:
 new BrowserCanvasRenderer({ presentation, live: true }).present();
 ```
 
-Devices connect through a [relay](/docs/audience/relay). While `npm run serve` is
-running, there's one on your computer, for devices on the same network.
+Devices connect through a [relay](/docs/audience/relay). While `npm run serve` is running,
+there's a relay on your computer, for devices on the same network.
 
-`live` can also be an object with these:
+`live` can also be an object with these options:
 
-| Property       | Type                | Default                       | Description                                                                                                                                                                                            |
-| -------------- | ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `inputs`       | `LiveInput[]`       | `[]`                          | [Inputs](#inputs) that are open for the whole presentation, like questions and reactions. They don't need to be on a slide.                                                                            |
-| `names`        | `LiveNames`         | `LiveNames.OFF`               | Whether to ask for your audience's names: `LiveNames.OFF`, `LiveNames.OPTIONAL`, or `LiveNames.REQUIRED`.                                                                                              |
-| `sampleData`   | `boolean`           | `false`                       | Whether to show each input's `sample` instead of real answers, to try out your slides.                                                                                                                 |
-| `room`         | `string`            | From the presentation's title | The name of the presentation's room on the relay, which is part of the address that your audience visits.                                                                                              |
-| `url`          | `string`            | The relay on your computer    | The address of a [relay](/docs/audience/relay#using-a-hosted-relay). `PRESENTER_LIVE_URL` sets it too.                                                                                                 |
-| `credential`   | `LiveCredential`    | From the environment          | The relay's `{ secret }`, or an `{ invite }`. Rather than writing one in your code, set `PRESENTER_RELAY_SECRET` or `PRESENTER_RELAY_INVITE`. A presentation without one asks for it in the navigator. |
-| `startEnabled` | `boolean`           | `true`                        | Whether the presentation connects as soon as it opens. With `false`, turn it on in the navigator.                                                                                                      |
-| `maxResponses` | `number`            | `10000`                       | The most answers that the relay keeps, up to its own limit of 50,000. Votes for questions count too.                                                                                                   |
-| `joinScreen`   | `JoinScreenOptions` | `{}`                          | How the [join screen](/docs/audience/join-codes#the-join-screen) looks.                                                                                                                                |
+| Property       | Type                | Default                       | Description                                                                                                                         |
+| -------------- | ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `inputs`       | `LiveInput[]`       | `[]`                          | [Inputs](#inputs) that are open for the whole presentation, like questions and reactions. They don't need to be on a slide.         |
+| `names`        | `LiveNames`         | `LiveNames.OFF`               | Whether to ask for your audience's names: `LiveNames.OFF`, `LiveNames.OPTIONAL`, or `LiveNames.REQUIRED`.                           |
+| `sampleData`   | `boolean`           | `false`                       | Whether to show each input's `sample` instead of real answers, to try out your slides.                                              |
+| `room`         | `string`            | From the presentation's title | The name of the presentation's room on the relay, which is part of the address that your audience visits.                           |
+| `url`          | `string`            | The relay on your computer    | The address of a [relay](/docs/audience/relay#using-a-hosted-relay). `PRESENTER_LIVE_URL` sets it too.                              |
+| `credential`   | `LiveCredential`    | From the environment          | The relay's `{ secret }` or an `{ invite }`. To keep it out of your code, set `PRESENTER_RELAY_SECRET` or `PRESENTER_RELAY_INVITE`. |
+| `startEnabled` | `boolean`           | `true`                        | Whether the presentation connects as soon as it opens. With `false`, turn on live mode in the navigator.                            |
+| `maxResponses` | `number`            | `10000`                       | The most answers that the relay keeps, up to its own limit of 50,000. Votes for questions count too.                                |
+| `joinScreen`   | `JoinScreenOptions` | `{}`                          | How the [join screen](/docs/audience/join-codes#the-join-screen) looks.                                                             |
 
 ## Inputs
 
 An input is something that your audience does on their own devices:
 
-| Input                                        | What your audience does               |
-| -------------------------------------------- | ------------------------------------- |
-| [`Choice`](/docs/audience/choice)            | Picks one or more options             |
-| [`Scale`](/docs/audience/scale)              | Picks a number on a slider            |
-| [`NumberInput`](/docs/audience/number-input) | Types a number                        |
-| [`TextInput`](/docs/audience/text-input)     | Types a short answer                  |
-| [`Questions`](/docs/audience/questions)      | Asks questions, and votes for others' |
-| [`Reactions`](/docs/audience/reactions)      | Taps emoji                            |
+| Input                                        | Audience activity                    |
+| -------------------------------------------- | ------------------------------------ |
+| [`Choice`](/docs/audience/choice)            | Picks one or more options            |
+| [`Scale`](/docs/audience/scale)              | Picks a number on a slider           |
+| [`NumberInput`](/docs/audience/number-input) | Types a number                       |
+| [`TextInput`](/docs/audience/text-input)     | Types a short answer                 |
+| [`Questions`](/docs/audience/questions)      | Asks questions and votes for others' |
+| [`Reactions`](/docs/audience/reactions)      | Taps emoji                           |
 
-Each one takes an ID and its options:
+Each input takes an ID and its options:
 
 ```typescript
 import { Choice } from "presenter/live";
@@ -45,11 +45,11 @@ import { Choice } from "presenter/live";
 const poll = Choice("planet", { options: ["Venus", "Mars", "Saturn"] });
 ```
 
-The ID is the name that the input's answers are kept under. Every input in a
-presentation needs a different one, and changing it starts over without any answers.
+The ID is the name that the input's answers are kept under. Every input in a presentation
+needs a different ID, and changing an input's ID starts over without any answers.
 
-An input isn't something you can see, but it does need to be in the slide's `objects`.
-It's closed until an [`Open`](/docs/audience/open-and-close) animation lets your
+An input isn't something you can see, but it does need to be in the slide's `objects`. An
+input is closed until an [`Open`](/docs/audience/open-and-close) animation lets your
 audience answer.
 
 ### Common options
@@ -65,31 +65,31 @@ Every input supports these options in addition to its own:
 
 ### Results
 
-Each input has [live values](/docs/interactivity/live-value), which any object can use
-and which change as people answer. Every input other than `Reactions` has these:
+Each input has [live values](/docs/interactivity/live-value), which any object can use and
+which change as people answer. Every input other than `Reactions` has these results:
 
 | Value       | Type                           | Description                 |
 | ----------- | ------------------------------ | --------------------------- |
 | `count`     | `LiveValue<number>`            | How many answers there are. |
 | `responses` | `LiveValue<LiveResponse<T>[]>` | Every answer, oldest first. |
 
-Each of the `responses` has these:
+Each of the `responses` has these properties:
 
-| Property      | Type              | Description                                                                                         |
-| ------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
-| `value`       | `T`               | What was answered, like an option or a number.                                                      |
-| `name`        | `string \| null`  | Who answered, if you ask for `names`.                                                               |
-| `participant` | `string`          | An ID that's the same for each answer from the same device.                                         |
-| `id`          | `number`          | An ID for the answer.                                                                               |
-| `time`        | `number`          | When it was answered, in milliseconds since 1970.                                                   |
-| `approved`    | `boolean \| null` | Whether you approved it (`true`) or hid it (`false`), or `null` if you haven't done either.         |
-| `featuredAt`  | `number \| null`  | When you [featured](/docs/audience/text-input#featured-answers) it, or `null` if it isn't featured. |
-| `answered`    | `boolean`         | For questions, whether it's marked as answered.                                                     |
-| `votes`       | `number`          | For questions, how many people voted for it.                                                        |
+| Property      | Type              | Description                                                                                                 |
+| ------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `value`       | `T`               | What was answered, like an option or a number.                                                              |
+| `name`        | `string \| null`  | Who answered, if you ask for `names`.                                                                       |
+| `participant` | `string`          | An ID that's the same for each answer from the same device.                                                 |
+| `id`          | `number`          | An ID for the answer.                                                                                       |
+| `time`        | `number`          | When the answer was given, in milliseconds since 1970.                                                      |
+| `approved`    | `boolean \| null` | Whether you approved the answer (`true`) or hid it (`false`), or `null` if you haven't done either.         |
+| `featuredAt`  | `number \| null`  | When you [featured](/docs/audience/text-input#featured-answers) the answer, or `null` if it isn't featured. |
+| `answered`    | `boolean`         | For questions, whether the question is marked as answered.                                                  |
+| `votes`       | `number`          | For questions, how many people voted for the question.                                                      |
 
 ### Sample answers
 
-Each input's `sample` is made-up answers. Slides show them in exports, and when the
+Each input's `sample` is made-up answers. Slides show them in exports and when the
 presentation isn't live. A live presentation shows real answers, so its charts start out
 empty, unless `sampleData` is `true`.
 

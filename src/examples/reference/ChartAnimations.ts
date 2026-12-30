@@ -15,7 +15,7 @@ export const slide = Slide({
   animations: [
     Draw(chart),
     Animate(chart, { highlight: "Saturn" }),
-    // Changes the data, and moves the bars and axis to fit it
+    // Changes the data and moves the bars and axis to fit it
     Animate(chart, { highlight: null, data: { Venus: 0, Earth: 1, Mars: 2 } }),
     Animate(chart, { horizontal: true }),
   ],

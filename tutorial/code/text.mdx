@@ -20,22 +20,21 @@ Create text with `Text`, followed by its properties:
 
 <Example module={textBasics} code={textBasicsCode} />
 
-`fontFamily` can be any font on your computer. List alternative options after a
-comma in case the first font isn't available.
+`fontFamily` can be any font on your computer, or a comma-separated list of fonts to
+provide alternatives if one isn't available.
 
-## Wrapping
+## Wrapping text
 
-Text stays on one line until you set a `width` to wrap it to. Use `alignment` to
-define how to line up multi-line text, and use `lineSpacing` to define how far
-apart the lines are.
+Text stays on one line until you set a `width` to wrap it to. Use `alignment` to define
+how to line up multi-line text and use `lineSpacing` to define how far apart the lines
+are.
 
 <Example module={wrapping} code={wrappingCode} />
 
 ## Styling text
 
-Text properties apply to the entire text object. To apply style to only part of
-text, use a `TextUnit`. Text can be a list of lines, where each line is a list
-of what's on it:
+Text properties apply to the entire text object. To style only part of the text, use a
+`TextUnit`. Text can be a list of lines, where each line is a list of what's on it:
 
 <Example module={styledText} code={styledTextCode} />
 
@@ -59,8 +58,8 @@ The `format` property specifies how a number is written, including allowing a
 
 ## Changing text
 
-There are a few ways to change what text says. `Text.writeOn` types it and
-animating `text` fades from one to the other:
+There are a few ways to change what text says. `Text.writeOn` types it, and animating
+`text` fades from one to the other:
 
 <Example module={changingText} code={changingTextCode} />
 
@@ -73,6 +72,6 @@ space around it:
 
 ## Learn more
 
-- [Text](/docs/objects/text) in the reference covers additional text properties.
-- [Spotlights, Outlines, and Highlights](/tutorial/beyond/spotlights) shows how to highlight a
-  phrase.
+- See the reference for more information about [Text](/docs/objects/text).
+- See [Focused Regions](/tutorial/beyond/spotlights) for more information about
+  highlighting a phrase.

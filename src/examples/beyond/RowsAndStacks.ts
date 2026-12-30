@@ -1,13 +1,4 @@
-import {
-  Anchor,
-  Animate,
-  Circle,
-  Color,
-  Row,
-  Slide,
-  Stack,
-  Text,
-} from "presenter";
+import { Anchor, Animate, Circle, Color, Row, Slide, Stack, Text } from "presenter";
 
 const Planet = (name: string, radius: number, color: string) =>
   Stack(

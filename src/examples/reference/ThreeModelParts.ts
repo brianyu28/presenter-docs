@@ -1,10 +1,5 @@
 import { Animate, Color, Slide } from "presenter";
-import {
-  ThreeModel,
-  ThreeModelMaterial,
-  ThreeModelNode,
-  ThreeScene,
-} from "presenter/3d";
+import { ThreeModel, ThreeModelMaterial, ThreeModelNode, ThreeScene } from "presenter/3d";
 
 const chimney = ThreeModelNode({ name: "Chimney" });
 const roof = ThreeModelMaterial({ name: "Red Roof" });

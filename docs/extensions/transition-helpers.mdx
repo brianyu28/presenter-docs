@@ -16,8 +16,8 @@ both lists move, new ones fade in, and old ones fade out:
 
 <Example module={planetRow} code={planetRowCode} />
 
-1. [`ctx.layouts`](/docs/extensions/drawing-context#layouts) works out where everything
-   goes before and after the change.
+1. [`ctx.layouts`](/docs/extensions/drawing-context#layouts) calculates the position of
+   each circle before and after the change.
 2. `matchParts` pairs up each circle with itself in the other layout.
 3. `blend` finds a number between those of the two layouts.
 4. `getPresence` is how much of a circle there is, for fading it in or out.
@@ -32,8 +32,8 @@ both lists move, new ones fade in, and old ones fade out:
 | `getParts` | `(layout: T) => P[]`   | Returns the parts of a layout                                           |
 | `getKey`   | `(part: P) => unknown` | Returns what identifies a part. Parts with the same key match in order. |
 
-It returns `Weighted<P>[][]`, which has a list for each part, with where it is in each
-layout that has it.
+It returns `Weighted<P>[][]`, which has a list for each part, with the part as it is in
+each layout that has it.
 
 ## blend
 
@@ -46,23 +46,23 @@ const x = blend(sides, (circle) => circle.x);
 
 ## getPresence
 
-`getPresence(sides)` returns how much of a part there is, from 0 to 1. It's 1 for a part
-that's in every layout, and goes up from 0 for a part that's new.
+`getPresence(sides)` returns how much of a part there is, from 0 to 1. The result is 1 for
+a part that's in every layout and goes up from 0 for a part that's new.
 
 ## Weighted
 
-Both of those take a list of `Weighted` values, which `matchParts` and `ctx.layouts`
-return:
+`blend` and `getPresence` take a list of `Weighted` values, which `matchParts` and
+`ctx.layouts` return:
 
-| Property | Type     | Description                                                              |
-| -------- | -------- | ------------------------------------------------------------------------ |
-| `value`  | `T`      | A layout, or a part of one                                               |
-| `weight` | `number` | How much of it there is. The weights of an object's layouts add up to 1. |
+| Property | Type     | Description                                                                     |
+| -------- | -------- | ------------------------------------------------------------------------------- |
+| `value`  | `T`      | A layout or a part of one                                                       |
+| `weight` | `number` | How much of the value there is. The weights of an object's layouts add up to 1. |
 
 ## progressBetween
 
 `progressBetween(progress, start, end, easing?)` turns part of a change into a change of
-its own, from 0 to 1. It's 0 before `start` and 1 after `end`.
+its own, from 0 to 1. The result is 0 before `start` and 1 after `end`.
 
 <Example module={swapLabel} code={swapLabelCode} />
 

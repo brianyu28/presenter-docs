@@ -15,7 +15,7 @@ show on the slide.
 `draw` runs again whenever a property changes, so one animation can update everything
 that the object draws.
 
-## Using the object
+## Creating objects
 
 `defineObject` returns a function that makes objects, like `Rectangle` or `Text` do. It
 takes the properties in `defaults` along with those that
@@ -53,8 +53,8 @@ time.
 
 ### TypeScript
 
-A property's type comes from its default. For one that needs a wider type, say what it
-is:
+A property's type comes from its default. For a property that needs a wider type, specify
+the type:
 
 ```ts
 defaults: {
@@ -63,8 +63,8 @@ defaults: {
 },
 ```
 
-To use the object's type elsewhere, like in a function's parameters, get it from the
-function that makes it:
+To use the object's type elsewhere, like in a function's parameters, get the type from the
+function that makes the object:
 
 ```ts
 const Meter = defineObject({/* ... */});
@@ -77,12 +77,12 @@ While an object animates, its number and color properties are blended, so `draw`
 every value in between. Every other property, like a string or an array, is already at
 its new value.
 
-To animate those as well, [`ctx.transition`](/docs/extensions/drawing-context#transition)
-says what a property is changing from and to.
-[Transition helpers](/docs/extensions/transition-helpers) does the work for objects with
-several parts.
+To animate those properties as well,
+[`ctx.transition`](/docs/extensions/drawing-context#transition) says what a property is
+changing from and to. [Transition helpers](/docs/extensions/transition-helpers) do the
+work for objects with several parts.
 
-### Numbers that only make sense whole {/* #discrete */}
+### Discrete properties {/* #discrete */}
 
 Some numbers shouldn't be blended, like how many things there are. List them in
 `discrete`, and `draw` sees their new value right away:
@@ -101,9 +101,9 @@ const Moons = defineObject({
 
 ## References to other objects {/* #references */}
 
-A property can hold another object. By default, that object is part of this one, like
-the objects in a group, and `draw` should return it. If it's somewhere else on the slide
-instead, list the property in `references`:
+A property can hold another object. By default, that object is part of this one, like the
+objects in a group, and `draw` should return it. If the object is somewhere else on the
+slide instead, list the property in `references`:
 
 <Example module={caption} code={captionCode} />
 
@@ -118,16 +118,16 @@ const Meter = defineObject({
 });
 ```
 
-Without it, text that `draw` returns isn't read out. With it, objects that are passed in
-as properties aren't described on their own, so mention them too. An object's own
-`description` is used instead if it has one.
+Without `describe`, text that `draw` returns isn't read out. With `describe`, objects that
+are passed in as properties aren't described on their own, so mention those objects too.
+An object's own `description` is used instead if it has one.
 
 ## Loading
 
-If an object needs something that takes time to load, like a package that's only
-imported when it's used, give its definition a `loader`. `load` starts loading and
-returns a promise, which presentations wait for before they start. `subscribe` calls a
-function when it's time to draw again, and returns a function that stops it.
+If an object needs something that takes time to load, like a package that's only imported
+when it's used, give its definition a `loader`. `load` starts loading and returns a
+promise, which presentations wait for before they start. `subscribe` calls a function when
+it's time to draw again and returns a function that unsubscribes.
 
 ```ts
 let encode: ((text: string) => boolean[][]) | null = null;

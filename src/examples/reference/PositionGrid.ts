@@ -1,11 +1,4 @@
-import {
-  Circle,
-  Color,
-  getSizingFunctions,
-  Size,
-  Slide,
-  Text,
-} from "presenter";
+import { Circle, Color, getSizingFunctions, Size, Slide, Text } from "presenter";
 
 const { centeredAt, scaleX } = getSizingFunctions(
   Size({ width: 3840, height: 2160 }),

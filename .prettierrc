@@ -1,0 +1,9 @@
+{
+  "plugins": ["./plugins/oneLineImports.mjs"],
+  "overrides": [
+    {
+      "files": ["src/examples/**", "docs/**", "tutorial/**"],
+      "options": { "oneLineImports": true }
+    }
+  ]
+}

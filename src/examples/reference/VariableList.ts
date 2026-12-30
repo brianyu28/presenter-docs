@@ -1,12 +1,4 @@
-import {
-  Anchor,
-  Circle,
-  Color,
-  FadeIn,
-  Slide,
-  Text,
-  Variable,
-} from "presenter";
+import { Anchor, Circle, Color, FadeIn, Slide, Text, Variable } from "presenter";
 
 const PLANETS = ["Venus", "Earth", "Mars"] as const;
 const COLORS = { Venus: "#d97706", Earth: "#2563eb", Mars: "#dc2626" };

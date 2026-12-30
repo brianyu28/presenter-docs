@@ -37,12 +37,11 @@ export default defineSlideTheme({
   theme={warmTheme}
 />
 
-Font sizes are in pixels, on a slide that's 3840 pixels wide by default.
-
 ## Background color
 
 The background color is part of the presentation, rather than the Markdown
-theme. Edit it by setting your presentation's `backgroundColor`.
+theme, so that the background is shared by non-Markdown slides too. Edit it by
+setting your presentation's `backgroundColor`.
 
 ```typescript title="src/presentation.ts"
 import { Color, Presentation } from "presenter";
@@ -97,7 +96,5 @@ options that affect a slide's appearance:
 
 ## Learn more
 
-- [Themes](/docs/markdown/themes) in the reference lists everything that a
-  theme can change.
-- [Layouts](/docs/markdown/layouts#your-own-layouts) covers how to make your own
-  layouts.
+- See the reference for more information about [Themes](/docs/markdown/themes)
+  and [custom layouts](/docs/markdown/layouts#custom-layouts).

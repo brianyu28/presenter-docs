@@ -15,9 +15,9 @@ Any object can do something when it's clicked, with `onClick`, or dragged, with
 
 <Example module={dragPlanet} code={dragPlanetCode} />
 
-Handlers don't change the object themselves. They change a
-[`Variable`](/docs/interactivity/variable) that the object uses, or go to another slide. To
-only go to a slide or a web page, use a [link](/docs/interactivity/links) instead.
+Handlers don't change the object themselves. Instead, handlers change a
+[`Variable`](/docs/interactivity/variable) that the object uses or go to another slide. To
+only go to a slide or a webpage, use a [link](/docs/interactivity/links) instead.
 
 ## onClick
 
@@ -36,8 +36,8 @@ onDrag: (event: ObjectEvent) => void
 Called each time the pointer moves while it's dragging the object. The object only
 follows the pointer if you change its position.
 
-An object can have both. Moving the pointer by a few pixels makes it a drag instead of a
-click.
+An object can have both `onClick` and `onDrag`. Moving the pointer by a few pixels makes
+it a drag instead of a click.
 
 ## ObjectEvent
 
@@ -53,7 +53,7 @@ click.
 
 `goTo` needs a slide's exact `title`.
 
-## When they work
+## Event limitations
 
 - Objects respond while they're visible, even if they're partly transparent.
 - Clicks and drags are ignored while a build is playing.
@@ -66,7 +66,7 @@ Each object with a handler is a button on the page. Tab selects it, Enter clicks
 the arrow keys drag it, or farther with Shift. Escape goes back to the slide.
 
 A button is called by its object's
-[`description`](/docs/core/common-properties#descriptions), or its text, so describe
-shapes and images that can be clicked. If something else on the slide does the same
-thing, give one of them a `description` of `""`, which leaves it out for keyboards and
-screen readers.
+[`description`](/docs/core/common-properties#descriptions) or its text, so describe shapes
+and images that can be clicked. If something else on the slide does the same thing, give
+one of them a `description` of `""`, which leaves that object out for keyboards and screen
+readers.

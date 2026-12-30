@@ -16,8 +16,8 @@ Sequence(steps: SlideAnimation[]): UnitSlideAnimation[]
 
 <Example module={stepByStep} code={stepByStepCode} />
 
-Each step is an animation, or a list of animations that play together. The next step
-starts when everything in the one before it has ended:
+Each step is an animation or a list of animations that play together. The next step starts
+when everything in the previous step has ended:
 
 ```typescript
 Sequence([
@@ -27,8 +27,8 @@ Sequence([
 ]);
 ```
 
-A sequence can be a step of another. In a list with other animations, a sequence plays
-alongside them:
+A sequence can be a step of another sequence. In a list with other animations, a sequence
+plays alongside them:
 
 ```typescript
 animations: [
@@ -49,19 +49,19 @@ Pause(duration?: number, options?): Pause
 
 <Example module={sequencePauses} code={sequencePausesCode} />
 
-`duration` is in milliseconds, and is 1000 by default. In a sequence, a negative one
-starts the next step before the last one ends.
+`duration` is in milliseconds and is 1000 by default. In a sequence, a negative duration
+starts the next step before the previous step ends.
 
-In a list that isn't a sequence, animations before the pause start right away, and the
-ones after it wait:
+In a list that isn't a sequence, animations before the pause start right away, and
+animations after the pause wait:
 
 ```typescript
 [FadeIn(sun), Pause(2000), FadeIn(earth)];
 ```
 
 A pause that's a build by itself, like `Pause(0)`, doesn't change anything on the slide.
-It can be useful for its `notes`, or to go with a
-[`WebView`](/docs/objects/web-view#making-html) that follows the slide's builds.
+This kind of pause can be useful for its `notes` or to go with a
+[`WebView`](/docs/objects/web-view#custom-html) that follows the slide's builds.
 
 ### Options
 

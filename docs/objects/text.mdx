@@ -28,15 +28,15 @@ For text written in Markdown, see [`Markdown`](/docs/markdown/functions#markdown
 
 `Text` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property     | Type                 | Default           | Description                                                                                                                                                             |
-| ------------ | -------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `text`       | `TextContent`        | `""`              | What the text says, which is the first argument of `Text()`. See [Styled Text](/docs/objects/styled-text).                                                              |
-| `value`      | `number \| null`     | `null`            | A number to show instead of `text`. Animating it counts from one number to the other.                                                                                   |
-| `format`     | `TextFormat \| null` | `null`            | How to write `value`. See [Number Formats](/docs/objects/number-formats).                                                                                               |
-| `x`, `y`     | `number`             | `0`               | Where the text's `anchor` goes.                                                                                                                                         |
-| `anchor`     | `Anchor`             | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the text's box that sits at `x` and `y`.                                                                          |
-| `length`     | `number \| null`     | `null`            | How many characters to show, or `null` for all of them. Animate it to [type text](#typing).                                                                             |
-| `paragraphs` | `number \| null`     | `null`            | How many paragraphs to show, or `null` for all of them. Each line of a string is a paragraph, and one that's partly shown, like the third when this is `2.5`, fades in. |
+| Property     | Type                 | Default           | Description                                                                                                      |
+| ------------ | -------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `text`       | `TextContent`        | `""`              | What the text says, which is the first argument of `Text()`. See [Styled Text](/docs/objects/styled-text).       |
+| `value`      | `number \| null`     | `null`            | A number to show instead of `text`. Animating it counts from one number to the other.                            |
+| `format`     | `TextFormat \| null` | `null`            | How to write `value`. See [Number Formats](/docs/objects/number-formats).                                        |
+| `x`, `y`     | `number`             | `0`               | Where the text's `anchor` is positioned.                                                                         |
+| `anchor`     | `Anchor`             | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the text's box that is positioned at `x` and `y`.          |
+| `length`     | `number \| null`     | `null`            | How many characters to show, or `null` for all of them. Animate it to [type text](#typing).                      |
+| `paragraphs` | `number \| null`     | `null`            | How many paragraphs (or lines of a string) to show, or `null` for all. With `2.5`, the third is partly faded in. |
 
 ### Style
 
@@ -90,10 +90,10 @@ slide:
 
 There are three ways to change what text says:
 
-| Animation                                                         | What it does                                                           |
+| Animation                                                         | Behavior                                                               |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `Animate(text, { text: "New" })`                                  | Fades out the old text, and then fades in the new text                 |
-| `Text.retype(text, "New")`                                        | Deletes back to where the two differ, and types the rest               |
+| `Animate(text, { text: "New" })`                                  | Fades out the old text and then fades in the new text                  |
+| `Text.retype(text, "New")`                                        | Deletes back to where the two differ and types the rest                |
 | `Animate(text, { text: "New" }, { interpolators: [switchText] })` | Switches right away, while other properties, like `x`, change smoothly |
 
 To switch without anything else changing, use
@@ -107,8 +107,8 @@ To switch without anything else changing, use
 Text.retype(text: Text, content: TextContent | number, options?): Animate<Text>
 ```
 
-Takes the [options of `Animate`](/docs/animation/animate#options), or just a duration.
-Its speed is constant, with an `easing` of `Easing.LINEAR`.
+Takes the [options of `Animate`](/docs/animation/animate#options) or just a duration. The
+typing speed is constant, with an `easing` of `Easing.LINEAR`.
 
 `retypeText` does the same thing as one of an animation's
 [`interpolators`](/docs/animation/interpolators), to use it with other changes:
@@ -152,5 +152,5 @@ breaks and markers aren't counted.
 getTextContent(text: Text): TextContent
 ```
 
-Returns what a text object shows, which is its `text`, or its `value` written with its
+Returns what a text object shows, which is its `text` or its `value` written with its
 `format`. It's useful in [objects of your own](/docs/extensions/define-object).

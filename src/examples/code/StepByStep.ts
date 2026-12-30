@@ -1,14 +1,4 @@
-import {
-  Anchor,
-  Arrow,
-  Circle,
-  Color,
-  Draw,
-  FadeIn,
-  Sequence,
-  Slide,
-  Text,
-} from "presenter";
+import { Anchor, Arrow, Circle, Color, Draw, FadeIn, Sequence, Slide, Text } from "presenter";
 
 const sun = Circle({
   x: 700,

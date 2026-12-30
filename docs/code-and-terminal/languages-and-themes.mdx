@@ -89,9 +89,9 @@ const theme = codeTheme({
 });
 ```
 
-A scope is what a grammar calls a kind of code. It matches every scope that starts with
-it, so `string` matches `string.quoted`. To see the scopes in some code, list its tokens
-with `codeTokens(code, language, theme?)`:
+A scope is what a grammar calls a kind of code. A rule's `scope` matches every scope that
+starts with it, so `string` matches `string.quoted`. To see the scopes in some code, list
+its tokens with `codeTokens(code, language, theme?)`:
 
 ```ts
 import { codeTokens } from "presenter-code/shiki";

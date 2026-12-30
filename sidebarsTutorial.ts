@@ -37,7 +37,7 @@ const sidebars: SidebarsConfig = {
         type: "generated-index",
         slug: "/code",
         description:
-          "Create slides in code, to choose exactly what's on each one and how it moves.",
+          "Create slides in code to choose exactly what's on each one and how it moves.",
       },
       items: [
         "code/slides",
@@ -74,12 +74,12 @@ const sidebars: SidebarsConfig = {
         ]),
         group(
           "Layout and Focus",
-          "Arrange objects, and point out what matters",
+          "Arrange objects and point out what matters",
           ["beyond/grids", "beyond/masks", "beyond/spotlights"],
         ),
         group(
           "Motion",
-          "More kinds of animation, and transitions between slides",
+          "More kinds of animation and transitions between slides",
           ["beyond/advanced-animation", "beyond/slide-transitions"],
         ),
         group("Your Own Objects", "Make new kinds of objects from other ones", [
@@ -94,7 +94,7 @@ const sidebars: SidebarsConfig = {
         type: "generated-index",
         slug: "/interactivity",
         description:
-          "Change slides as you present, and let your audience take part.",
+          "Change slides as you present and let your audience take part.",
       },
       items: [
         "interactivity/variables",

@@ -1,19 +1,20 @@
 # Hosting a Relay
 
-A **relay** passes messages between your presentation and other devices (like
-audience members' phones or laptops). Presenter.js includes a built in relay that runs when
-`npm run serve` runs that is accessible to devices on the same network as your
+A **relay** passes messages between your presentation and other devices (like audience
+members' phones or laptops). Presenter.js includes a built-in relay that runs while
+`npm run serve` is running and is accessible to devices on the same network as your
 computer. You only need a separate relay if you want to:
 
-- Reach devices on other networks, like at a conference; or
+- Reach devices on other networks, like at a conference
 - Use polls in a presentation that you've put online
 
 ## Opening to the internet
 
-The quickest way to reach other networks is to open the relay on your computer to the internet.
-Install
-[`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/),
-and then turn on **Open to internet** in the **Live** section of the Presenter.js navigator.
+The quickest way to reach other networks is to open the relay on your computer to the
+internet. Install
+[`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/)
+and then turn on **Open to internet** in the **Live** section of the Presenter.js
+navigator.
 
 The address of this relay changes each time your presentation runs, so share the QR code
 during your talk rather than ahead of time.
@@ -45,5 +46,5 @@ Anyone with the secret can use your relay, so don't commit this file to Git.
 
 ## Learn more
 
-- [Relay](/docs/audience/relay#hosting-a-relay) in the reference covers hosting,
-  invites, and settings.
+- See the reference for more information about [hosting a
+  relay](/docs/audience/relay#hosting-a-relay).

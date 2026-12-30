@@ -16,8 +16,8 @@ import quoteTheme from "@site/src/examples/markdown/quoteTheme";
 
 # Layouts
 
-A layout decides where a slide's title and content go. Set one with the `layout`
-[option](/docs/markdown/slide-options).
+A layout decides where a slide's title and content appear. Set one with the
+`layout` [option](/docs/markdown/slide-options).
 
 ## Built-in layouts
 
@@ -41,7 +41,7 @@ The title is large and on the left, to start a new part of the presentation:
 
 ### two-columns
 
-There are two columns of the same width. A line of `::right::` starts the second:
+There are two columns of the same width. A line of `::right::` starts the second column:
 
 <MarkdownExample code={twoColumns} />
 
@@ -60,15 +60,15 @@ There's only content. A `#` heading is part of the text, rather than the title.
 
 <MarkdownExample code={blankLayout} />
 
-## Your own layouts
+## Custom layouts
 
 A layout is a function in a [theme](/docs/markdown/themes). It returns the slide's
 `objects`:
 
 <PresenterDemo code={quoteThemeCode} />
 
-Use it by its name. Options that Presenter.js doesn't know, like `author`, go to the
-layout:
+Use the layout by its name. Options that Presenter.js doesn't know, like `author`, are
+passed to the layout:
 
 <MarkdownExample code={quote} theme={quoteTheme} />
 
@@ -78,7 +78,7 @@ A layout can return any other properties of a [`Slide`](/docs/core/slide) too, l
 `transition`. The slide's `title` and `notes` always come from the Markdown, and the
 layout's `animations` play before the Markdown's builds.
 
-A layout is called with an object that has these:
+A layout is called with an object that has these properties:
 
 | Property  | Type                               | Description                                                                      |
 | --------- | ---------------------------------- | -------------------------------------------------------------------------------- |
@@ -98,14 +98,14 @@ slide has them, so use `?.` to call them:
 
 <MarkdownExample code={footer} theme={footerTheme} />
 
-Regions are called with these:
+Regions are called with these options:
 
-| Property      | Type     | Default            | Description                                                                                |
-| ------------- | -------- | ------------------ | ------------------------------------------------------------------------------------------ |
-| `width`       | `number` | Required           | How wide the region is, which its text wraps to fit.                                       |
-| `x`, `y`      | `number` | `0`                | Where the region's `anchor` goes.                                                          |
-| `anchor`      | `Anchor` | `Anchor.TOP_LEFT`  | The [point](/docs/core/position-and-anchor#anchor) of the region that sits at `x` and `y`. |
-| `imageHeight` | `number` | 55% of the slide's | The tallest that images can be. They're otherwise as wide as the region.                   |
+| Property      | Type     | Default            | Description                                                                                         |
+| ------------- | -------- | ------------------ | --------------------------------------------------------------------------------------------------- |
+| `width`       | `number` | Required           | How wide the region is, which its text wraps to fit.                                                |
+| `x`, `y`      | `number` | `0`                | Where the region's `anchor` is positioned.                                                          |
+| `anchor`      | `Anchor` | `Anchor.TOP_LEFT`  | The [point](/docs/core/position-and-anchor#anchor) of the region that is positioned at `x` and `y`. |
+| `imageHeight` | `number` | 55% of the slide's | The tallest that images can be. They're otherwise as wide as the region.                            |
 
-They can also have any of the [styles](/docs/objects/text#style) of text, like
-`fontSize`, `color`, and `alignment`, to use instead of the theme's.
+Regions can also be called with any of the [styles](/docs/objects/text#style) of
+text, like `fontSize`, `color`, and `alignment`, to use instead of the theme's.

@@ -1,10 +1,5 @@
 import { Animate, Color, Slide } from "presenter";
-import {
-  ThreeBox,
-  ThreeScene,
-  ThreeSphere,
-  ThreeToneMapping,
-} from "presenter/3d";
+import { ThreeBox, ThreeScene, ThreeSphere, ThreeToneMapping } from "presenter/3d";
 
 const box = ThreeBox({
   x: -1,

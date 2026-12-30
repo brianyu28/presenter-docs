@@ -17,8 +17,6 @@ content:
 
 <MarkdownExample code={planets} />
 
-Text wraps automatically to fit the slide.
-
 ## Adding more slides
 
 A line of `---` starts a new slide. Slides support Markdown features including
@@ -28,8 +26,9 @@ lists, text formatting (**bold**, _italic_, `code`), and tables.
 
 ## Links
 
-Link to a web page, or to another slide by starting the link with a `#`. Write the slide's
-title in lowercase, with hyphens instead of spaces:
+Slides can link to webpages. Slides can also link to another slide by starting
+the link with a `#`. Write the slide's title in lowercase, with hyphens
+separating words in the title:
 
 ```markdown
 See [the data](https://example.com) or [the results](#key-results).
@@ -75,7 +74,7 @@ print("Hello, world!")
 ```
 ````
 
-## Combining Markdown with code
+## Adding code slides
 
 A Markdown file is imported into Presenter.js as a list of slides. Include other
 slides in a presentation's slides list to mix Markdown slides with slides that
@@ -92,11 +91,11 @@ export const presentation = Presentation({
 });
 ```
 
-You can also split a long presentation into several Markdown files, and import
+You can also split a long presentation into several Markdown files and import
 each one.
 
 ## Learn more
 
-See the reference for [Markdown Syntax](/docs/markdown/syntax) and [Slide
-Options](/docs/markdown/slide-options) for more information about writing
-Markdown slides.
+See the reference for more information about [Markdown
+Syntax](/docs/markdown/syntax) and [Slide
+Options](/docs/markdown/slide-options).

@@ -3,7 +3,7 @@
 The `presenter` command comes with Presenter.js. Run it with `npx` from your
 presentation's directory.
 
-| Command                                                       | What it does                                   |
+| Command                                                       | Description                                    |
 | ------------------------------------------------------------- | ---------------------------------------------- |
 | [`npx presenter export <type>`](#export)                      | Exports the presentation                       |
 | [`npx presenter check`](#check)                               | Looks for mistakes                             |
@@ -11,7 +11,7 @@ presentation's directory.
 | [`npx presenter relay`](/docs/audience/relay#presenter-relay) | Runs or manages a relay for live presentations |
 | `npx presenter --help`                                        | Lists commands and options                     |
 
-## Installing what it needs {/* #install */}
+## Dependencies {/* #install */}
 
 `check` and `export` need [skia-canvas](https://skia-canvas.org) to draw slides:
 
@@ -19,7 +19,7 @@ presentation's directory.
 npm install skia-canvas
 ```
 
-| To export          | You also need                                                                                                |
+| Export             | Requirements                                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------ |
 | PowerPoint files   | [PptxGenJS](https://gitbrent.github.io/PptxGenJS/): `npm install pptxgenjs`                                  |
 | Exported videos    | [ffmpeg](https://ffmpeg.org). If it isn't found, set the `FFMPEG_PATH` environment variable to its location. |
@@ -29,7 +29,7 @@ npm install skia-canvas
 
 ## export {/* #export */}
 
-| Command                       | What it saves                                      |
+| Command                       | Output                                             |
 | ----------------------------- | -------------------------------------------------- |
 | `presenter export pdf`        | A PDF with a page for each key build               |
 | `presenter export powerpoint` | A PowerPoint file with a slide for each key build  |
@@ -42,13 +42,14 @@ Exports are saved to an `exports` directory, unless you choose another place wit
 `--output`. Notes are a directory with a PDF, its Typst file, and its images. If
 `--output` ends in `.pdf`, the PDF is saved there instead, next to that directory.
 
-Exporting all of a presentation's images or frames again replaces the earlier ones, and
-removes any that are left over from when it was longer.
+Exporting all of a presentation's images or frames again replaces the earlier ones and
+removes any that are left over from when the presentation was longer.
 
-A key build is one that's worth exporting. By default, it's only the end of each slide.
-To choose others, see the [key builds](/docs/core/slide#key-builds) of a slide.
+A key build is one that's worth exporting. By default, the only key build is the end of
+each slide. To choose others, see the [key builds](/docs/core/slide#key-builds) of a
+slide.
 
-| Option                  | For                         | What it does                                                 |
+| Option                  | Applies to                  | Description                                                  |
 | ----------------------- | --------------------------- | ------------------------------------------------------------ |
 | `-o`, `--output <path>` | Every export                | File or directory to save to                                 |
 | `--author <name>`       | `pdf`, `notes`              | Author to include                                            |
@@ -68,7 +69,7 @@ PowerPoint can't show in the same way is added as an image.
 
 ### Frames and video {/* #frames-and-video */}
 
-| Option            | What it does                                                         |
+| Option            | Description                                                          |
 | ----------------- | -------------------------------------------------------------------- |
 | `--fps <rate>`    | Frames per second, like `30` (the default), `29.97`, or `30000/1001` |
 | `--slides <list>` | Slides to include, like `3` or `2,5-7`                               |
@@ -85,7 +86,7 @@ npx presenter export video --width 1920 --from 1:30 --to 2:00
   builds play one after another, and `--hold` sets how long to stay on each.
 - `--from` and `--to` only work in presentations with a `duration` or soundtrack.
 - With `--slides`, a video's slides need to be next to each other. Frames can be from
-  any slides, and keep the numbers they'd have in a full export, so that you can replace
+  any slides and keep the numbers they'd have in a full export, so that you can replace
   some of an earlier one.
 - Videos are MP4 files, encoded as HEVC on a Mac and as H.264 elsewhere.
 - Press Ctrl-C to stop and keep the frames that are done. Press it again to quit right
@@ -93,15 +94,16 @@ npx presenter export video --width 1920 --from 1:30 --to 2:00
 
 ## check {/* #check */}
 
-`presenter check` draws every build without showing it, and lists likely mistakes:
+`presenter check` draws every build without showing it and lists likely mistakes:
 
-- Text that doesn't fit in its box, or goes past the edge of the slide
-- Objects that are never visible, or that can't be drawn
+- Text that doesn't fit in its box or goes past the edge of the slide
+- Objects that are never visible or that can't be drawn
 - Animations of objects that aren't on the slide
-- Images and videos that can't be found, and fonts that aren't installed
-- [Links](/docs/interactivity/links) to slides that don't exist, and web addresses without `https://`
-- Groups with an `anchor` but no size, which it needs
-- Objects on one slide that share a `key`, and shortcuts that are used twice
+- Images and videos that can't be found and fonts that aren't installed
+- [Links](/docs/interactivity/links) to slides that don't exist and web addresses
+  without `https://`
+- Groups with an `anchor` but no size, which an `anchor` needs
+- Objects on one slide that share a `key` and shortcuts that are used twice
 - Builds that take longer than their slide's `duration`
 - Web views without a `poster`, which are blank in exports
 - Problems in [Markdown](/docs/markdown/syntax)
@@ -113,8 +115,8 @@ Slide 2 (Mars)
 1 problem on 12 slides
 ```
 
-It has no options. If there are any problems, its exit code is 1, so you can use it to
-check a presentation automatically.
+The `check` command has no options. If there are any problems, the command's exit code is
+1, so you can use it to check a presentation automatically.
 
 3D scenes aren't checked, apart from where they are on the slide.
 

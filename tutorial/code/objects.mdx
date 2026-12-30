@@ -18,7 +18,7 @@ charts, and more.
 ## Creating objects
 
 To create an object, call a function like `Circle` or `Text` with its
-**properties**, and then add it to the slide's `objects`:
+**properties** and then add it to the slide's `objects`:
 
 <Example module={firstObjects} code={firstObjectsCode} />
 
@@ -41,15 +41,15 @@ the slide.
 
 ## Anchor
 
-An object's `anchor` is the part of it that goes at its `x` and `y`.
-Most objects use `Anchor.TOP_LEFT` by default unless you set an `anchor`.
+An object's `anchor` is the part of the object that is positioned at its `x` and
+`y`. Most objects use `Anchor.TOP_LEFT` by default unless you set an `anchor`.
 
 <Example module={anchors} code={anchorsCode} />
 
 ## Rotation and scale
 
-`rotation` turns an object clockwise, in degrees. `scale` makes it larger or smaller, where
-`2` is twice its size:
+`rotation` turns an object clockwise, in degrees. `scale` makes it larger or
+smaller, where `2` is twice its default size:
 
 <Example module={rotationAndScale} code={rotationAndScaleCode} />
 
@@ -62,7 +62,7 @@ some built-in named colors like `Color.WHITE` and `Color.BLACK`.
 ## Layers
 
 Later objects in the list are drawn on top of earlier ones. `opacity` makes an object
-partly see-through, from `0` for invisible to `1` for solid:
+partly transparent, from `0` for invisible to `1` for solid:
 
 <Example module={layers} code={layersCode} />
 
@@ -74,6 +74,6 @@ Use a loop to create several objects at once:
 
 ## Learn more
 
-- [Common Object Properties](/docs/core/common-properties) and [Position and
-  Anchor](/docs/core/position-and-anchor) in the reference cover objects and
-  their properties.
+- See the reference for more information about [Common Object
+  Properties](/docs/core/common-properties) and [Position and
+  Anchor](/docs/core/position-and-anchor).

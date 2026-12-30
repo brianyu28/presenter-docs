@@ -6,17 +6,17 @@ import * as threeModelParts from "@site/src/examples/reference/ThreeModelParts";
 
 # 3D Models
 
-`ThreeModel` shows a model from a glTF file, which ends in `.glb` or `.gltf`. Blender
-and most other 3D programs can export them.
+`ThreeModel` shows a model from a glTF file, which ends in `.glb` or `.gltf`. Blender and
+most other 3D programs can export glTF files.
 
 <Example module={threeHouse} code={threeHouseCode} />
 
-Put the file in the presentation's `public` directory, and set `src` to its path from
+Put the file in the presentation's `public` directory and set `src` to its path from
 there.
 
 ## Properties
 
-Models have all of the [properties of a mesh](/docs/3d/shapes#every-mesh), like `x`,
+Models have all of the [properties of a mesh](/docs/3d/shapes#mesh-properties), like `x`,
 `rotationY`, `scale`, and `parent`, as well as:
 
 | Property        | Type                   | Default  | Description                                                                      |
@@ -33,9 +33,9 @@ Models have all of the [properties of a mesh](/docs/3d/shapes#every-mesh), like 
 
 ## Parts
 
-A `ThreeModelNode` controls one part of a model. Make it, add it to the model's `nodes`,
-and then animate it. A `ThreeModelMaterial` controls a material everywhere that the
-model uses it.
+A `ThreeModelNode` controls one part of a model. Create a node, add it to the model's
+`nodes`, and then animate the node. A `ThreeModelMaterial` controls a material everywhere
+that the model uses it.
 
 <Example module={threeModelParts} code={threeModelPartsCode} />
 
@@ -68,11 +68,11 @@ needed. If more than one is set, `path` is used first, and then `presenterId`.
 
 Set `debugNames: true` on a model to list its parts and materials in the browser's
 console. Use the names listed there: Three.js replaces spaces in a part's name with
-underscores, and takes out `[`, `]`, `.`, `:`, and `/`, so "Front Step" in Blender is
+underscores and takes out `[`, `]`, `.`, `:`, and `/`, so "Front Step" in Blender is
 `"Front_Step"`. Materials keep their spaces.
 
 `inspectThreeModel(src)` returns the same lists, and `logThreeModelParts(src)` logs them
-too. Both return a promise, and only work in a browser:
+too. Both return a promise and only work in a browser:
 
 ```ts
 import { inspectThreeModel } from "presenter/3d";
@@ -80,35 +80,36 @@ import { inspectThreeModel } from "presenter/3d";
 const { nodes, materials } = await inspectThreeModel("/models/house.glb");
 ```
 
-| Node               | Type             | Description                                       |
-| ------------------ | ---------------- | ------------------------------------------------- |
-| `name`             | `string`         | The part's name                                   |
-| `path`             | `string[]`       | Names of the parts it's in, ending with its own   |
-| `pathString`       | `string`         | The same path, joined with slashes                |
-| `type`             | `string`         | What kind of Three.js object it is, like `"Mesh"` |
-| `isMesh`, `isBone` | `boolean`        | Whether it's a mesh, or a bone of a rigged model  |
-| `presenterId`      | `string \| null` | Its `presenterId` custom property                 |
-| `materialNames`    | `string[]`       | Names of the materials that it uses               |
+| Node               | Type             | Description                                                             |
+| ------------------ | ---------------- | ----------------------------------------------------------------------- |
+| `name`             | `string`         | The part's name                                                         |
+| `path`             | `string[]`       | Names of the parts that the node is in, ending with the node's own name |
+| `pathString`       | `string`         | The same path, joined with slashes                                      |
+| `type`             | `string`         | What kind of Three.js object the node is, like `"Mesh"`                 |
+| `isMesh`, `isBone` | `boolean`        | Whether the node is a mesh or a bone of a rigged model                  |
+| `presenterId`      | `string \| null` | Its `presenterId` custom property                                       |
+| `materialNames`    | `string[]`       | Names of the materials that the node uses                               |
 
-| Material      | Type             | Description                       |
-| ------------- | ---------------- | --------------------------------- |
-| `name`        | `string`         | The material's name               |
-| `presenterId` | `string \| null` | Its `presenterId` custom property |
-| `meshPaths`   | `string[]`       | Paths of the parts that use it    |
+| Material      | Type             | Description                              |
+| ------------- | ---------------- | ---------------------------------------- |
+| `name`        | `string`         | The material's name                      |
+| `presenterId` | `string \| null` | Its `presenterId` custom property        |
+| `meshPaths`   | `string[]`       | Paths of the parts that use the material |
 
-If a name doesn't match anything, or a node's matches several parts, a warning in the
-console says so.
+If a name doesn't match anything, or if a node's name matches several parts, a warning
+appears in the browser's console.
 
-### In Blender
+### Setting IDs in Blender
 
-To use `presenterId`, add a custom property with that name to an object or material, and
-turn on **Include → Custom Properties** when exporting. It keeps working when you rename
-things.
+To use `presenterId`, add a custom property with that name to an object or material and
+turn on **Include → Custom Properties** when exporting. The ID keeps working when you
+rename the object or material.
 
 ## Animations {/* #clips */}
 
-To play an animation that was made in Blender, choose it as the model's `clip` and
-animate `clipTime`, in milliseconds. `Easing.LINEAR` plays it at its own speed:
+To play an animation that was made in Blender, set the model's `clip` to the animation's
+name and animate `clipTime`, in milliseconds. `Easing.LINEAR` plays the animation at its
+original speed:
 
 ```ts
 const robot = ThreeModel({ src: "/models/robot.glb", clip: "Wave" });
@@ -123,7 +124,7 @@ model's `nodes` are added to the clip's pose.
 ## Morphs {/* #morphs */}
 
 A `ThreeModelMorph` blends a model into another shape that it was exported with. These
-are called shape keys in Blender, and morph targets in glTF.
+shapes are called shape keys in Blender and morph targets in glTF.
 
 ```ts
 const smile = ThreeModelMorph({ name: "Smile" });
@@ -132,7 +133,7 @@ const face = ThreeModel({ src: "/models/face.glb", morphs: [smile] });
 Animate(smile, { weight: 1 });
 ```
 
-| Property | Type             | Default | Description                                                                                                                                     |
-| -------- | ---------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`   | `string \| null` | `null`  | The shape key's name                                                                                                                            |
-| `weight` | `number`         | `0`     | How much of the shape to use. `0` is the model as it was exported, and `1` is all of the shape key. Values outside of that range exaggerate it. |
+| Property | Type             | Default | Description                                                                                                          |
+| -------- | ---------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `name`   | `string \| null` | `null`  | The shape key's name                                                                                                 |
+| `weight` | `number`         | `0`     | How much of the shape to use, where `0` is the original model and `1` is the full shape. Other values exaggerate it. |

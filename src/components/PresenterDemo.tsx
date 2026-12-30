@@ -9,6 +9,8 @@ import { Highlight } from "prism-react-renderer";
 import {
   useCallback,
   useEffect,
+  useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -26,6 +28,8 @@ interface PresenterDemoProps {
   readonly backgroundColor?: Color;
   readonly images?: Readonly<Record<string, string>>;
   readonly code?: string;
+  /** All of the slide's code, which can be shown in place of `code` if that's simplified. */
+  readonly fullCode?: string;
   readonly codeLanguage?: string;
   readonly showControls?: boolean;
   readonly slideWidthPercent?: number;
@@ -52,6 +56,7 @@ export default function PresenterDemo({
   backgroundColor = DEFAULT_BACKGROUND_COLOR,
   images = NO_IMAGES,
   code,
+  fullCode,
   codeLanguage = "tsx",
   showControls = false,
   slideWidthPercent = 50,
@@ -174,28 +179,99 @@ export default function PresenterDemo({
           )}
         </div>
       )}
-      {hasCode && (
+      {hasCode &&
+        (fullCode === undefined ? (
+          <CodeBlock
+            className={hasSlide ? styles.codeColumn : styles.codeOnly}
+            code={code}
+            height={codeHeight}
+            language={codeLanguage}
+          />
+        ) : (
+          <ExpandableCode code={code} fullCode={fullCode} language={codeLanguage} />
+        ))}
+    </div>
+  );
+}
+
+/** Shows simplified code, with a button that expands it into all of the code. */
+function ExpandableCode({
+  code,
+  fullCode,
+  language,
+}: {
+  readonly code: string;
+  readonly fullCode: string;
+  readonly language: string;
+}): ReactNode {
+  const id = useId();
+  const frameRef = useRef<HTMLDivElement>(null);
+  /** The code's height before it was last toggled, or `null` if it hasn't been. */
+  const previousHeightRef = useRef<number | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggle = () => {
+    // Partway through an animation, this is the height so far, so the next one starts from there
+    previousHeightRef.current = frameRef.current?.offsetHeight ?? null;
+    setIsExpanded(!isExpanded);
+  };
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const previousHeight = previousHeightRef.current;
+    if (
+      frame === null ||
+      previousHeight === null ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timing = { duration: 350, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
+    const animations = [
+      frame.animate(
+        [{ height: `${previousHeight}px` }, { height: `${frame.offsetHeight}px` }],
+        timing,
+      ),
+      frame.querySelector("code")?.animate([{ opacity: 0 }, { opacity: 1 }], timing),
+    ];
+    return () => animations.forEach((animation) => animation?.cancel());
+  }, [isExpanded]);
+
+  return (
+    <div className={styles.expandableCode}>
+      <div className={styles.codeFrame} id={id} ref={frameRef}>
         <CodeBlock
-          code={code}
-          height={codeHeight}
-          language={codeLanguage}
-          isPairedWithSlide={hasSlide}
+          // Starts from the top of the code each time
+          key={String(isExpanded)}
+          className={styles.expandableCodeBlock}
+          code={isExpanded ? fullCode : code}
+          language={language}
         />
-      )}
+      </div>
+      <button
+        aria-controls={id}
+        aria-expanded={isExpanded}
+        className={styles.expandButton}
+        onClick={toggle}
+        type="button"
+      >
+        {isExpanded ? "Show less code" : "Show full code"}
+        <ExpandIcon />
+      </button>
     </div>
   );
 }
 
 function CodeBlock({
+  className: blockClassName,
   code,
   height,
   language,
-  isPairedWithSlide,
 }: {
+  readonly className: string;
   readonly code: string;
   readonly height?: string;
   readonly language: string;
-  readonly isPairedWithSlide: boolean;
 }): ReactNode {
   const prismTheme = usePrismTheme();
 
@@ -203,9 +279,7 @@ function CodeBlock({
     <Highlight code={code.trim()} language={language} theme={prismTheme}>
       {({ className, getLineProps, getTokenProps, style, tokens }) => (
         <pre
-          className={`${className} ${
-            isPairedWithSlide ? styles.codeColumn : styles.codeOnly
-          }`}
+          className={`${className} ${blockClassName}`}
           style={{
             ...style,
             height,
@@ -280,6 +354,14 @@ function NextIcon(): ReactNode {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="m9 18 6-6-6-6" />
+    </svg>
+  );
+}
+
+function ExpandIcon(): ReactNode {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }

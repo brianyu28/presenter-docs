@@ -5,13 +5,12 @@ import * as twoVariables from "@site/src/examples/interactivity/TwoVariables";
 # LiveValue
 
 A `LiveValue` is computed from something that can change, like a
-[`Variable`](/docs/interactivity/variable) or your
-[audience's answers](/docs/audience/live-options). Any property of any object can be
-one:
+[`Variable`](/docs/interactivity/variable) or your [audience's
+answers](/docs/audience/live-options). Any property of any object can be a live value:
 
 <Example module={twoVariables} code={twoVariablesCode} />
 
-There are three ways to make one.
+There are three ways to make a live value.
 
 ## map
 
@@ -19,8 +18,8 @@ There are three ways to make one.
 value.map(transform: (value: T) => U): LiveValue<U>
 ```
 
-Computes a value from one other. Variables, live values, and the results of an audience
-input all have it:
+Computes a value from one other value. Variables, live values, and the results of an
+audience input all have `map`:
 
 ```typescript
 const bar = Rectangle({ width: speed.map((speed) => speed * 20) });
@@ -32,7 +31,8 @@ const bar = Rectangle({ width: speed.map((speed) => speed * 20) });
 LiveValue.combine(values, transform: (...values) => U): LiveValue<U>
 ```
 
-Computes a value from several others, which can include ones that never change:
+Computes a value from several other values, which can include values that never
+change:
 
 ```typescript
 const share = LiveValue.combine(
@@ -53,15 +53,13 @@ Computes a value with a function that can `get` any variables that it needs:
 const distance = LiveValue(() => speed.get() * time.get());
 ```
 
-The function runs again when one of those variables changes, or when the audience's
-answers do. What it returns should only depend on those, and not on something like the
-time of day.
-
-## How they change
+The function runs again when one of those variables changes or when the audience's answers
+do. The function's result should only depend on variables and answers and not on something
+like the time of day.
 
 When a live value changes, objects move to it smoothly, in the same way as an
-[animation](/docs/animation/animate#what-can-be-animated). While a slider or an object
-is dragged, they follow it right away.
+[animation](/docs/animation/animate#animatable-properties). While a slider or an object is
+dragged, objects follow it right away.
 
 ## isLiveValue
 
@@ -73,12 +71,12 @@ Returns whether something is a live value, which includes variables.
 
 ## Types
 
-| Type           | What it is                                              |
+| Type           | Description                                             |
 | -------------- | ------------------------------------------------------- |
-| `Live<T>`      | A `T`, or a live value that becomes one                 |
+| `Live<T>`      | A `T` or a live value that becomes one                  |
 | `LiveProps<T>` | An object's properties, any of which can be live values |
 
-They're useful for functions of your own that make objects:
+These types are useful for functions of your own that make objects:
 
 ```typescript
 const Planet = (radius: Live<number>) => Circle({ radius });

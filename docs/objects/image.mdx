@@ -19,9 +19,9 @@ Image(props?): Image
 | Property          | Type             | Default           | Description                                                                                                                                   |
 | ----------------- | ---------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src`             | `string \| null` | `null`            | The image's path in the `public` directory, its URL, or its ID in the presentation's [`resources`](/docs/core/resources-and-fonts#image-ids). |
-| `x`, `y`          | `number`         | `0`               | Where the image's `anchor` goes.                                                                                                              |
+| `x`, `y`          | `number`         | `0`               | Where the image's `anchor` is positioned.                                                                                                     |
 | `width`, `height` | `number \| null` | `null`            | The size to draw the image at. See below.                                                                                                     |
-| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the image that sits at `x` and `y`.                                                     |
+| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the image that is positioned at `x` and `y`.                                            |
 | `cornerRadius`    | `number`         | `0`               | How round the image's corners are, in pixels.                                                                                                 |
 | `smooth`          | `boolean`        | `true`            | Whether to smooth the image when it's drawn larger than its file. Use `false` for pixel art.                                                  |
 

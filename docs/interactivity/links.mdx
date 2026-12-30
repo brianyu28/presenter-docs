@@ -4,14 +4,14 @@ import * as links from "@site/src/examples/interactivity/Links";
 
 # Links
 
-A `link` on an object, or on a [`TextUnit`](/docs/objects/styled-text#textunit), goes to a
-web page or another slide when it's clicked.
+A `link` on an object or on a [`TextUnit`](/docs/objects/styled-text#textunit) goes to a
+webpage or another slide when it's clicked.
 
 <Example module={links} code={linksCode} />
 
-| Link                          | Where it goes                                           |
+| Link                          | Destination                                             |
 | ----------------------------- | ------------------------------------------------------- |
-| `"https://example.com"`       | A web page, in a new tab                                |
+| `"https://example.com"`       | A webpage, in a new tab                                 |
 | `"mailto:me@example.com"`     | A new email                                             |
 | `"/data.csv"`                 | A file in the `public` directory, only while presenting |
 | `{ slide: "Mars" }`           | The slide with that title                               |
@@ -31,10 +31,10 @@ A link counts slides from 0, but the `slideNumber` of a
 
 Text with a link looks the same as other text, unless you set its `color` or `underline`.
 
-## In Markdown
+## Markdown links
 
-[Markdown](/docs/markdown/syntax#text) links work too. Start one with `#` to go to a slide,
-with its title in lowercase and with hyphens:
+[Markdown](/docs/markdown/syntax#text) links work too. Start a link with `#` to go to a
+slide, with its title in lowercase and with hyphens:
 
 ```markdown
 See [the data](https://example.com) or [the results](#key-results).
@@ -42,9 +42,10 @@ See [the data](https://example.com) or [the results](#key-results).
 
 ## Exporting
 
-PDFs and PowerPoint files keep links. One to a slide goes to its page in the file.
+PDFs and PowerPoint files keep links. A link to a slide goes to that slide's page in the
+file.
 
 [`presenter check`](/docs/tools/cli#check) lists links to slides that don't exist. To
 turn links off, set `links: false` in
-[`BrowserCanvasRenderer`](/docs/core/browser-canvas-renderer#properties), and in
+[`BrowserCanvasRenderer`](/docs/core/browser-canvas-renderer#properties) and in
 [`presenter.config.ts`](/docs/tools/export-config) for exports.

@@ -37,21 +37,21 @@ of `---`.
 
 ## Text
 
-| Markdown                              | What it makes                                     |
-| ------------------------------------- | ------------------------------------------------- |
-| `# Title`                             | The slide's title                                 |
-| `## Heading` through `###### Heading` | Smaller headings                                  |
-| `**bold**`                            | Bold text                                         |
-| `*italic*` or `_italic_`              | Italic text                                       |
-| `~~crossed out~~`                     | Text with a line through it                       |
-| `` `code` ``                          | Monospace text                                    |
-| `[text](https://example.com)`         | A [link](/docs/interactivity/links) to a web page |
-| `[text](#key-results)`                | A link to the slide called “Key Results”          |
-| `- Item`                              | A bulleted list                                   |
-| `1. Item`                             | A numbered list                                   |
-| `- [x] Item` and `- [ ] Item`         | A list with checkmarks and empty boxes            |
-| `> Quote`                             | An indented quote                                 |
-| `<br>`                                | A new line                                        |
+| Markdown                              | Result                                           |
+| ------------------------------------- | ------------------------------------------------ |
+| `# Title`                             | The slide's title                                |
+| `## Heading` through `###### Heading` | Smaller headings                                 |
+| `**bold**`                            | Bold text                                        |
+| `*italic*` or `_italic_`              | Italic text                                      |
+| `~~crossed out~~`                     | Text with a line through it                      |
+| `` `code` ``                          | Monospace text                                   |
+| `[text](https://example.com)`         | A [link](/docs/interactivity/links) to a webpage |
+| `[text](#key-results)`                | A link to the slide called “Key Results”         |
+| `- Item`                              | A bulleted list                                  |
+| `1. Item`                             | A numbered list                                  |
+| `- [x] Item` and `- [ ] Item`         | A list with checkmarks and empty boxes           |
+| `> Quote`                             | An indented quote                                |
+| `<br>`                                | A new line                                       |
 
 Indent an item to put it in a list inside another. A single newline within a paragraph
 is the same as a space, so leave a blank line between paragraphs.
@@ -79,7 +79,7 @@ Put an image in a paragraph of its own. The text in brackets is its
 ![A map of the solar system](./images/map.png)
 ```
 
-A path is relative to the Markdown file, or to the `public` directory if it starts with
+A path is relative to the Markdown file or to the `public` directory if it starts with
 `/`.
 
 ## Code
@@ -133,15 +133,15 @@ can have Markdown too. A note after a `pause` or a `change` is for that build:
 ## Regions
 
 A line like `::right::` puts what's after it in another part of the slide's
-[layout](/docs/markdown/layouts). Everything before the first one is in the `main`
-region.
+[layout](/docs/markdown/layouts). Everything before the first of these lines is in the
+`main` region.
 
 <MarkdownExample code={twoColumns} />
 
-## Mistakes
+## Warnings and errors
 
 A slide whose content is too wide or too tall to fit has a warning in the browser's
-console, with the file and line that it starts on. `presenter check`
-[finds them](/docs/tools/cli#check) too.
+console, with the file and line that it starts on. `presenter check` [finds these
+slides](/docs/tools/cli#check) too.
 
 Options and layouts that don't exist are errors, so that a typo doesn't go unnoticed.

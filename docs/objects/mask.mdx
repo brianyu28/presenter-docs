@@ -12,17 +12,17 @@ Mask(objects: SlideObject[], props?): Mask
 
 <Example module={eclipse} code={eclipseCode} />
 
-The positions of the objects in a mask are the slide's, rather than relative to the
-mask. Add only the mask to the slide's `objects`, since it draws what's in it.
+The positions of the objects in a mask are the slide's, rather than relative to the mask.
+Add only the mask to the slide's `objects`, since the mask draws its own objects.
 
 ## Properties
 
 `Mask` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property          | Type            | Default           | Description                                                                                   |
-| ----------------- | --------------- | ----------------- | --------------------------------------------------------------------------------------------- |
-| `objects`         | `SlideObject[]` | Required          | The objects to show part of, which are the first argument.                                    |
-| `x`, `y`          | `number`        | `0`               | Where the rectangle's `anchor` goes.                                                          |
-| `width`, `height` | `number`        | `100`             | The size of the rectangle.                                                                    |
-| `anchor`          | `Anchor`        | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the rectangle that sits at `x` and `y`. |
-| `preview`         | `boolean`       | `false`           | Whether to draw the rectangle too, to see where it is while you work.                         |
+| Property          | Type            | Default           | Description                                                                                            |
+| ----------------- | --------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `objects`         | `SlideObject[]` | Required          | The objects to show part of, which are the first argument.                                             |
+| `x`, `y`          | `number`        | `0`               | Where the rectangle's `anchor` is positioned.                                                          |
+| `width`, `height` | `number`        | `100`             | The size of the rectangle.                                                                             |
+| `anchor`          | `Anchor`        | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the rectangle that is positioned at `x` and `y`. |
+| `preview`         | `boolean`       | `false`           | Whether to draw the rectangle too, to see where it is while you work.                                  |

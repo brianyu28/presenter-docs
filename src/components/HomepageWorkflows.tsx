@@ -11,18 +11,19 @@ export default function HomepageWorkflows(): ReactNode {
     <section className={styles.workflows}>
       <div className="container">
         <div className={styles.header}>
-          <Heading as="h2">Work the way you want</Heading>
+          <Heading as="h2">Create any way you want</Heading>
           <p>
-            Write code, prompt an AI agent, or use the visual editor. They all
-            work on the same source files, so you can switch between them at any
-            time.
+            Write code, prompt an AI agent, or use the visual editor.
+            Presentations are defined by source files that you can read and edit
+            however you like.
           </p>
         </div>
         <div className={styles.cards}>
           <div className={styles.card}>
             <Heading as="h3">Write code</Heading>
             <p>
-              Use your favorite text editor to create and edit slides in code.
+              Use a text editor to create and edit slides in code. Write
+              Markdown files, JavaScript/TypeScript files, or a mix of both.
             </p>
             <div className={styles.actions}>
               <CommandBlock command="npm create presenter" variant="surface" />
@@ -47,7 +48,7 @@ export default function HomepageWorkflows(): ReactNode {
             <div>
               <Heading as="h3">Use the visual editor</Heading>
               <p>
-                Design slides by moving and animating objects directly. You can
+                Design slides by moving and animating objects visually. You can
                 also edit the code or prompt AI from the visual editor.
               </p>
               <div className={styles.actions}>

@@ -12,8 +12,8 @@ Reactions(id: string, options?): Reactions
 
 <Example module={reactionTotals} code={reactionTotalsCode} />
 
-To let people react at any time, put it in the
-[`live` option's `inputs`](/docs/audience/live-options):
+To let people react at any time, put `Reactions` in the [`live` option's
+`inputs`](/docs/audience/live-options):
 
 ```typescript title="src/main.ts"
 live: { inputs: [Reactions("reactions")] },

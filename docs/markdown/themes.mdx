@@ -6,7 +6,7 @@ import warmTheme from "@site/src/examples/markdown/warmTheme";
 
 # Themes
 
-A theme decides how Markdown slides look. It's the default export of a file, like
+A theme decides how Markdown slides look. The theme is the default export of a file, like
 `src/theme.ts`:
 
 <PresenterDemo code={warmThemeCode} />
@@ -21,10 +21,11 @@ To use a theme for every Markdown file, name it in `vite.config.ts`:
 plugins: [presenter({ markdown: { theme: "./src/theme.ts" } })],
 ```
 
-Presentations made with `npm create presenter -- --markdown` have one already.
+Presentations made with `npm create presenter -- --markdown` have a theme
+already.
 
-To use it for only one file, name it in the
-[first slide's options](/docs/markdown/slide-options#theme).
+To use a theme for only one file, name it in the [first slide's
+options](/docs/markdown/slide-options#theme).
 
 A slide's background comes from the
 [presentation's `backgroundColor`](/docs/core/presentation#properties), rather than the
@@ -36,7 +37,7 @@ theme.
 defineSlideTheme(theme: SlideTheme): SlideTheme
 ```
 
-Returns the same theme, and has your editor check it and fill in its properties.
+Returns the same theme and has your editor check it and fill in its properties.
 
 | Property   | Type                                       | Default      | Description                                                                                                                             |
 | ---------- | ------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +46,7 @@ Returns the same theme, and has your editor check it and fill in its properties.
 | `markdown` | `PartialMarkdownTheme`                     |              | Styles for [each kind of Markdown](#elements), like headings and links.                                                                 |
 | `table`    | `Partial<TableProps>`                      |              | Properties for [tables](/docs/objects/table#style), like `headerColor`.                                                                 |
 | `Code`     | `MarkdownCodeFactory`                      |              | A function that makes [blocks of code](#code).                                                                                          |
-| `layouts`  | `Readonly<Record<string, MarkdownLayout>>` |              | [Layouts of your own](/docs/markdown/layouts#your-own-layouts), by name.                                                                |
+| `layouts`  | `Readonly<Record<string, MarkdownLayout>>` |              | [Custom layouts](/docs/markdown/layouts#custom-layouts), by name.                                                                       |
 | `size`     | `Size`                                     | 3840 by 2160 | The size of the presentation, if it's different.                                                                                        |
 
 ## Elements
@@ -54,7 +55,7 @@ The `markdown` part of a theme has a style for each kind of element. The
 [`Markdown`](/docs/markdown/functions#markdown) function takes the same thing as its
 `theme`. Anything that you leave out keeps its default:
 
-| Element          | What it's for             | Default                                                           |
+| Element          | Content                   | Default                                                           |
 | ---------------- | ------------------------- | ----------------------------------------------------------------- |
 | `h1`             | `#` headings              | `{ fontWeight: FontWeight.BOLD, scale: 2, spaceBefore: 0.75 }`    |
 | `h2`             | `##` headings             | `{ fontWeight: FontWeight.BOLD, scale: 1.5, spaceBefore: 0.75 }`  |
@@ -74,7 +75,7 @@ The `markdown` part of a theme has a style for each kind of element. The
 A style can have any of the [styles of text](/docs/objects/text#style), like `color` and
 `fontWeight`, along with these:
 
-| Property      | For                                   | Description                                                                                     |
+| Property      | Applies to                            | Description                                                                                     |
 | ------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `scale`       | Everything                            | The size of the text, relative to the text around it. `2` is twice as large                     |
 | `spaceBefore` | Headings, paragraphs, code, and lists | Space above it, as a multiple of the text's `fontSize`. For lists, it's the space between items |
@@ -103,4 +104,5 @@ export default defineSlideTheme({
 });
 ```
 
-Keep the `props` that it's called with, since they size the code to fit the slide.
+Keep the `props` that the function is called with, since they size the code to fit the
+slide.

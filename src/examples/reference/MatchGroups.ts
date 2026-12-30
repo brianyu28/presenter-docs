@@ -1,11 +1,4 @@
-import {
-  Color,
-  Group,
-  MatchTransition,
-  Rectangle,
-  Slide,
-  Text,
-} from "presenter";
+import { Color, Group, MatchTransition, Rectangle, Slide, Text } from "presenter";
 
 /** A card with a planet's name, whose size can be different on each slide */
 const Card = (name: string, color: string, props: Partial<Group>) =>

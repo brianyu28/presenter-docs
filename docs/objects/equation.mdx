@@ -32,26 +32,26 @@ npm install @mathjax/src @mathjax/mathjax-newcm-font
 
 `Equation` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property   | Type      | Default           | Description                                                                                                                                                                |
-| ---------- | --------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `latex`    | `string`  | Required          | The equation, in LaTeX's math mode, which is the first argument.                                                                                                           |
-| `x`, `y`   | `number`  | `0`               | Where the equation's `anchor` goes.                                                                                                                                        |
-| `anchor`   | `Anchor`  | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the equation that sits at `x` and `y`.                                                                               |
-| `fontSize` | `number`  | `100`             | The size of the equation's font, as for text.                                                                                                                              |
-| `color`    | `Color`   | `Color.BLACK`     | The color of the equation.                                                                                                                                                 |
-| `display`  | `boolean` | `true`            | Whether the equation is on a line of its own, with full-size fractions, and limits above and below sums. With `false`, it's compact, as it would be within a line of text. |
+| Property   | Type      | Default           | Description                                                                                                       |
+| ---------- | --------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `latex`    | `string`  | Required          | The equation, in LaTeX's math mode, which is the first argument.                                                  |
+| `x`, `y`   | `number`  | `0`               | Where the equation's `anchor` is positioned.                                                                      |
+| `anchor`   | `Anchor`  | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the equation that is positioned at `x` and `y`.             |
+| `fontSize` | `number`  | `100`             | The size of the equation's font, as for text.                                                                     |
+| `color`    | `Color`   | `Color.BLACK`     | The color of the equation.                                                                                        |
+| `display`  | `boolean` | `true`            | Whether to use full-size layout, for an equation on its own line. With `false`, it's compact, for a line of text. |
 
 ## Changing an equation
 
-Animate `latex` to turn one equation into another. Parts that are in both move to their
-new places, and the rest fade:
+Animate `latex` to turn one equation into another. Parts that are in both equations move
+to their new places, and the rest fade:
 
 <Example module={equationSteps} code={equationStepsCode} />
 
 ### Matching parts
 
 To choose which parts match, give them the same name with `\key{name}{...}`. A key can
-also split one part into several, or join several into one, and parts with the same key
+also split one part into several or join several into one, and parts with the same key
 but different contents morph into each other:
 
 <Example module={equationKeys} code={equationKeysCode} />

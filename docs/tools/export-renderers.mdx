@@ -14,16 +14,16 @@ await new PDFRenderer({
 }).save("dist/slides.pdf");
 ```
 
-| Renderer                                        | What it saves                                          | Needs                      |
-| ----------------------------------------------- | ------------------------------------------------------ | -------------------------- |
-| [`PDFRenderer`](#pdfrenderer)                   | A PDF                                                  | `skia-canvas`              |
-| [`PowerPointRenderer`](#powerpointrenderer)     | A PowerPoint file                                      | `skia-canvas`, `pptxgenjs` |
-| [`ImageRenderer`](#imagerenderer)               | Images of key builds, or of every frame                | `skia-canvas`              |
-| [`NotesRenderer`](#notesrenderer)               | Images, and a [Typst](https://typst.app) file of notes | `skia-canvas`              |
-| [`BrowserImageRenderer`](#browserimagerenderer) | Images, made in a browser                              | A browser                  |
+| Renderer                                        | Output                                                | Requirements               |
+| ----------------------------------------------- | ----------------------------------------------------- | -------------------------- |
+| [`PDFRenderer`](#pdfrenderer)                   | A PDF                                                 | `skia-canvas`              |
+| [`PowerPointRenderer`](#powerpointrenderer)     | A PowerPoint file                                     | `skia-canvas`, `pptxgenjs` |
+| [`ImageRenderer`](#imagerenderer)               | Images of key builds or of every frame                | `skia-canvas`              |
+| [`NotesRenderer`](#notesrenderer)               | Images and a [Typst](https://typst.app) file of notes | `skia-canvas`              |
+| [`BrowserImageRenderer`](#browserimagerenderer) | Images, made in a browser                             | A browser                  |
 
-The first four run in Node.js, where [3D scenes](/docs/3d/scene#exporting) are drawn as
-their fallback images. Each takes these properties:
+The first four renderers run in Node.js, where [3D scenes](/docs/3d/scene#exporting) are
+drawn as their fallback images. Each takes these properties:
 
 | Property             | Type                                               | Default  | Description                                                                             |
 | -------------------- | -------------------------------------------------- | -------- | --------------------------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ notes.
 
 ## ImageRenderer
 
-`save(directory, startImageIndex?)` saves an image of each key build, or of every frame.
+`save(directory, startImageIndex?)` saves an image of each key build or of every frame.
 
 ```ts
 import { ImageRenderer } from "presenter/export";
@@ -83,11 +83,11 @@ await new ImageRenderer({
 `startImageIndex` skips the images before it, to continue an export that stopped
 partway.
 
-Saving a whole presentation also removes images that are left over from when it was
-longer, unless you set `getFilenameForImage`.
+Saving a whole presentation also removes images that are left over from when the
+presentation was longer, unless you set `getFilenameForImage`.
 
-To use the images without saving them, call `renderEach` instead. It passes each one to
-a function, in order:
+To use the images without saving them, call `renderEach` instead. `renderEach` passes each
+image to a function, in order:
 
 ```ts
 await renderer.renderEach(async (frame, image) => {
@@ -116,8 +116,8 @@ soundtrack.
 
 ## NotesRenderer
 
-`save(directory)` saves an image of each key build, and a Typst file with the notes for
-each. Compile it with `typst compile notes.typ` to get a PDF.
+`save(directory)` saves an image of each key build and a Typst file with the notes for
+each. Compile the Typst file with `typst compile notes.typ` to get a PDF.
 
 | Property              | Type             | Default       | Description                                              |
 | --------------------- | ---------------- | ------------- | -------------------------------------------------------- |
@@ -127,13 +127,13 @@ each. Compile it with `typst compile notes.typ` to get a PDF.
 | `imagesDirectoryName` | `string`         | `"images"`    | Name of the directory that images are saved in           |
 | `notesFilename`       | `string`         | `"notes.typ"` | Name of the Typst file                                   |
 
-It also takes `ImageRenderer`'s `imageFormat`, `resolution`, `concurrency`,
-`getFilenameForImage`, `logFrequency`, and `selection`.
+`NotesRenderer` also takes `ImageRenderer`'s `imageFormat`, `resolution`,
+`concurrency`, `getFilenameForImage`, `logFrequency`, and `selection`.
 
 ## BrowserImageRenderer
 
-`BrowserImageRenderer` makes images on a web page. It can draw everything that a browser
-can, including 3D scenes. Import it from `presenter/export/browser`:
+`BrowserImageRenderer` makes images on a webpage. The renderer can draw everything that a
+browser can, including 3D scenes. Import it from `presenter/export/browser`:
 
 ```ts
 import { BrowserImageRenderer } from "presenter/export/browser";
@@ -161,6 +161,6 @@ await new BrowserImageRenderer({
 | `resolution`    | `number`                                                      | `1`           | Size of the images, as a multiple of the presentation's                           |
 | `renderScale`   | `number`                                                      | `1`           | Scale to draw slides at before they're made into images                           |
 
-It also takes `ImageRenderer`'s `isAnimatedExport`, `framesPerSecond`,
-`animationHoldFrames`, `selection`, `getFilenameForImage`, `logFrequency`,
-`resourcePathPrefix`, and `objectRenderers`.
+`BrowserImageRenderer` also takes `ImageRenderer`'s `isAnimatedExport`,
+`framesPerSecond`, `animationHoldFrames`, `selection`, `getFilenameForImage`,
+`logFrequency`, `resourcePathPrefix`, and `objectRenderers`.

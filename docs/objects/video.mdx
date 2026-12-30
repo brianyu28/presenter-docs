@@ -21,10 +21,10 @@ GIF, convert it to an MP4 first.
 
 | Property          | Type             | Default           | Description                                                                                            |
 | ----------------- | ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
-| `src`             | `string \| null` | `null`            | The video's path in the `public` directory, or its URL.                                                |
-| `x`, `y`          | `number`         | `0`               | Where the video's `anchor` goes.                                                                       |
+| `src`             | `string \| null` | `null`            | The video's path in the `public` directory or its URL.                                                 |
+| `x`, `y`          | `number`         | `0`               | Where the video's `anchor` is positioned.                                                              |
 | `width`, `height` | `number \| null` | `null`            | The size to draw the video at, which works like an [image's](/docs/objects/image#size).                |
-| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the video that sits at `x` and `y`.              |
+| `anchor`          | `Anchor`         | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the video that is positioned at `x` and `y`.     |
 | `cornerRadius`    | `number`         | `0`               | How round the video's corners are, in pixels.                                                          |
 | `poster`          | `string \| null` | `null`            | An image to show until the video plays, instead of its first frame.                                    |
 | `isPlaying`       | `boolean`        | `false`           | Whether the video is playing. Use `true` to play it when its slide opens.                              |
@@ -41,20 +41,21 @@ then is silent at first.
 PlayVideo(video | videos[], options?): Update | Animate
 ```
 
-Plays a video from wherever it is. It keeps playing during later builds.
+Plays a video from wherever it is. The video keeps playing during later builds.
 
 | Option | Type     | Description                                                     |
 | ------ | -------- | --------------------------------------------------------------- |
 | `from` | `number` | Where to play from, in milliseconds. `0` starts the video over. |
 | `to`   | `number` | Where to stop, in milliseconds. It needs a `from`.              |
 
-With a `to`, it's an animation that lasts as long as that part of the video does:
+With a `to`, `PlayVideo` is an animation that lasts as long as that part of the video
+does:
 
 ```typescript
 PlayVideo(orbits, { from: 2000, to: 5000 });
 ```
 
-It also takes the `delay`, `block`, `isKey`, `notes`, and `shortcut` of
+`PlayVideo` also takes the `delay`, `block`, `isKey`, `notes`, and `shortcut` of
 [`Animate`](/docs/animation/animate#options).
 
 ## PauseVideo
@@ -63,17 +64,17 @@ It also takes the `delay`, `block`, `isKey`, `notes`, and `shortcut` of
 PauseVideo(video | videos[], options?): Update
 ```
 
-Pauses a video. `PlayVideo` continues it from there. It takes
+Pauses a video. `PlayVideo` continues the video from there. `PauseVideo` takes
 [`Update`'s options](/docs/animation/presets#update).
 
 ## Playing across slides
 
-A video stops when its slide goes away. To keep it playing, put the same object on the
-next slide, or one with the same `key`, and set `isPlaying: true` on it.
+A video stops when its slide is no longer shown. To keep it playing, put the same object
+on the next slide, or one with the same `key`, and set `isPlaying: true` on it.
 
-## Playing faster or slower
+## Playback speed
 
-Animate `time` to play a video without sound at any speed, or backward:
+Animate `time` to play a video without sound at any speed or backward:
 
 ```typescript
 Animate(orbits, { time: 6000 }, { duration: 3000, easing: Easing.LINEAR });

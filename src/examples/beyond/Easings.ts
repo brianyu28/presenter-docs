@@ -19,7 +19,7 @@ const springy = Circle({
   fillColor: Color("#dc2626"),
 });
 
-// Goes past the end, and then settles
+// Goes past the end and then settles
 const spring = (t: number) =>
   t === 1 ? 1 : 1 - Math.exp(-6 * t) * Math.cos(12 * t);
 

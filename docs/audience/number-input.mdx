@@ -27,13 +27,13 @@ NumberInput(id: string, options?): NumberInput
 
 `NumberInput` has these results in addition to the [common results](/docs/audience/live-options#results):
 
-| Value            | Type                                                                                | Description                                                                   |
-| ---------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `values`         | `LiveValue<number[]>`                                                               | Every number, oldest first.                                                   |
-| `mean`, `median` | `LiveValue<number \| null>`                                                         | The average number, and the middle one. They're `null` until someone answers. |
-| `min`, `max`     | `LiveValue<number \| null>`                                                         | The least and the greatest number, or `null` until someone answers.           |
-| `stats`          | `LiveValue<NumberStats>`                                                            | The `count`, `mean`, `median`, `min`, and `max`, as one value.                |
-| `histogram`      | `(bins: number, range?: { min: number; max: number }) => LiveValue<HistogramBin[]>` | Counts the numbers in some ranges of the same size. See below.                |
+| Value            | Type                                                                                | Description                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `values`         | `LiveValue<number[]>`                                                               | Every number, oldest first.                                                      |
+| `mean`, `median` | `LiveValue<number \| null>`                                                         | The average number and the middle number. Both are `null` until someone answers. |
+| `min`, `max`     | `LiveValue<number \| null>`                                                         | The least and the greatest number, or `null` until someone answers.              |
+| `stats`          | `LiveValue<NumberStats>`                                                            | The `count`, `mean`, `median`, `min`, and `max`, as one value.                   |
+| `histogram`      | `(bins: number, range?: { min: number; max: number }) => LiveValue<HistogramBin[]>` | Counts the numbers in some ranges of the same size. See below.                   |
 
 ### histogram
 
@@ -41,9 +41,9 @@ NumberInput(id: string, options?): NumberInput
 input.histogram(bins: number, range?: { min: number, max: number }): LiveValue<HistogramBin[]>
 ```
 
-Each of the `bins` has a `start`, an `end`, and a `count`. They go from the input's
-`min` to its `max`, or fit the answers if it doesn't have them, unless there's a
-`range`.
+Each of the `bins` has a `start`, an `end`, and a `count`. The bins go from the input's
+`min` to its `max` or fit the answers if the input doesn't have a `min` and a `max`,
+unless there's a `range`.
 
 ## getStats
 

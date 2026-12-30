@@ -4,8 +4,8 @@ import * as threeShapes from "@site/src/examples/beyond/ThreeShapes";
 
 # ThreeScene
 
-`ThreeScene(meshes, props)` is a view of a 3D world, drawn in a rectangle on a slide.
-It's made of [boxes and spheres](/docs/3d/shapes), [models](/docs/3d/models), and
+`ThreeScene(meshes, props)` is a view of a 3D world, drawn in a rectangle on a slide. A
+scene is made of [boxes and spheres](/docs/3d/shapes), [models](/docs/3d/models), and
 [flat panels of slide objects](/docs/3d/shapes#threepresentergroup).
 
 <Example module={threeShapes} code={threeShapesCode} />
@@ -64,7 +64,8 @@ Animate(scene, { cameraY: 5, cameraZ: 3 });
 
 ### Lighting
 
-[Lighting](/docs/3d/lighting) lists the scene's options for lights, shadows, and tone.
+See [3D Lighting](/docs/3d/lighting) for more information about lights, shadows, and
+tone.
 
 ### Fallback image
 
@@ -81,11 +82,12 @@ An image can stand in for the scene anywhere that 3D can't be drawn. See
 
 3D is drawn with WebGL, which only browsers have.
 [`presenter export`](/docs/tools/cli#export) draws each scene in Chrome or a similar
-browser in the background, so one has to be installed. If it isn't found, set the
-`CHROME_PATH` environment variable to its location.
+browser in the background, so one of these browsers has to be installed. If the browser
+isn't found, set the `CHROME_PATH` environment variable to its location.
 
 Scripts of your own that use the [export renderers](/docs/tools/export-renderers) in
-Node.js draw each scene's fallback image instead, or nothing if it has none.
+Node.js draw each scene's fallback image instead, or nothing if the scene doesn't have
+one.
 
 ### Saving a fallback image
 

@@ -7,12 +7,12 @@ npm create presenter my-presentation
 ```
 
 It also works as `pnpm create presenter`, `yarn create presenter`, and
-`bun create presenter`. The project uses whichever one you run. If you leave out the
-name, you're asked for it.
+`bun create presenter`. The project uses whichever package manager you run. If you leave
+out the name, you're asked for it.
 
 ## Options
 
-| Option               | What it does                                                                                     |
+| Option               | Description                                                                                      |
 | -------------------- | ------------------------------------------------------------------------------------------------ |
 | `--markdown`         | Writes slides in [Markdown](/docs/markdown/syntax), in `src/slides.md`, instead of in TypeScript |
 | `--theme <package>`  | Starts from a [library](#theme), like `../my-library` or `@scope/my-library`                     |
@@ -30,9 +30,9 @@ With npm, add an extra `--` before any options:
 npm create presenter my-presentation -- --markdown
 ```
 
-## What it creates
+## Project structure
 
-| File                  | What it's for                                                                          |
+| File                  | Purpose                                                                                |
 | --------------------- | -------------------------------------------------------------------------------------- |
 | `src/presentation.ts` | The [presentation](/docs/core/presentation)                                            |
 | `src/slides/`         | The slides                                                                             |
@@ -41,12 +41,12 @@ npm create presenter my-presentation -- --markdown
 | `public/`             | Add this directory yourself, for images and other files                                |
 | `vite.config.ts`      | Settings for [Vite](https://vite.dev), with the [Vite plugin](/docs/tools/vite-plugin) |
 
-| Script               | What it does                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run serve`      | Shows the presentation at `http://localhost:8080`                                          |
-| `npm run build`      | Checks types, and creates a website in `dist`                                              |
-| `npm run editor`     | Opens the [visual editor](/tutorial/tools/editor)                                          |
-| `npm run export:pdf` | Exports a PDF. There's one for each kind of [export](/docs/tools/cli#export) except video. |
+| Script               | Description                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `npm run serve`      | Shows the presentation at `http://localhost:8080`                                               |
+| `npm run build`      | Checks types and creates a website in `dist`                                                    |
+| `npm run editor`     | Opens the [visual editor](/tutorial/tools/editor)                                               |
+| `npm run export:pdf` | Exports a PDF. There's a script for each kind of [export](/docs/tools/cli#export) except video. |
 
 ## Libraries
 
@@ -56,12 +56,12 @@ A library shares themes, objects, and slides between presentations:
 npm create presenter my-library -- --lib
 ```
 
-Presentations can use anything that it exports from `src/index.ts`. Run `npm run build`
-to build it, or `npm run watch` to build it again whenever it changes. With `--source`,
-there's nothing to build, but only projects that compile TypeScript from their
+Presentations can use anything that the library exports from `src/index.ts`. Run
+`npm run build` to build it or `npm run watch` to build it again whenever it changes. With
+`--source`, there's nothing to build, but only projects that compile TypeScript from their
 dependencies can use it, like those made with `create-presenter`.
 
-Install a library from its directory, and then import from it by name:
+Install a library from its directory and then import from it by name:
 
 ```bash
 cd my-presentation
@@ -73,8 +73,8 @@ import { TitleText } from "my-library";
 ```
 
 If your presentation wasn't made with `create-presenter`, add
-`resolve: { dedupe: ["presenter"] }` to its Vite config. Otherwise, it and the library
-could each have their own copy of Presenter.js.
+`resolve: { dedupe: ["presenter"] }` to its Vite config. Otherwise, the presentation and
+the library could each have their own copy of Presenter.js.
 
 ### Starting from a library {/* #theme */}
 
@@ -87,10 +87,10 @@ npm create presenter my-presentation -- --theme ../my-library
 The library's `starter` directory has the files that new presentations begin with, in
 place of the usual ones.
 
-- It needs a `src/presentation.ts` that exports `presentation`. Everything else is
-  optional.
-- A `package.json` in it is combined with the presentation's own, so it only needs the
-  scripts and dependencies to add.
+- The directory needs a `src/presentation.ts` that exports `presentation`. Everything else
+  is optional.
+- A `package.json` in the directory is combined with the presentation's own, so it only
+  needs the scripts and dependencies to add.
 - `{{ projectTitle }}` and `{{ projectName }}` in its files are replaced with the
   presentation's title and name.
 - The library's peer dependencies are installed too, apart from optional ones.

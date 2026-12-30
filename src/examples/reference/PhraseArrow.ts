@@ -1,12 +1,4 @@
-import {
-  Animate,
-  Anchor,
-  Arrow,
-  Color,
-  defineObject,
-  Slide,
-  Text,
-} from "presenter";
+import { Animate, Anchor, Arrow, Color, defineObject, Slide, Text } from "presenter";
 
 const text = Text("Mercury, Venus, Earth, Mars", {
   x: 1920,

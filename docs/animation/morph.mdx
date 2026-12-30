@@ -13,19 +13,18 @@ Morph(from, to, options?): Animate[]
 
 <Example module={morphShapes} code={morphShapesCode} />
 
-- `from` and `to` are objects on the slide, or lists of them. Lists match in order, and
-  where one has more than the other, objects split or join.
-- `options` are [`Animate`'s options](/docs/animation/animate#options), or a number for
+- `from` and `to` are objects on the slide or lists of them. Lists match in order, and
+  where one list has more objects than the other, objects split or join.
+- `options` are [`Animate`'s options](/docs/animation/animate#options) or a number for
   the `duration`, which is 1000 by default.
 
-Put every object in the slide's `objects`. The ones in `to` start out hidden, and the
-ones in `from` are hidden once the morph starts. Colors, strokes, and holes change
-smoothly too.
+Put every object in the slide's `objects`. Objects in `to` start out hidden, and objects
+in `from` are hidden once the morph starts. Colors, strokes, and holes change smoothly
+too.
 
 Objects without outlines, like images, move and fade into the other instead.
 
-Animating a [`Path`](/docs/objects/path)'s `path`, a
-[`Polygon`](/docs/objects/polygon)'s `points`, or an
-[`Equation`](/docs/objects/equation#changing-an-equation)'s `latex` morphs it without
-`Morph`, and so does a [`MatchTransition`](/docs/animation/match-transition) between
-objects with the same `key`.
+Animating a [`Path`](/docs/objects/path)'s `path`, a [`Polygon`](/docs/objects/polygon)'s
+`points`, or an [`Equation`](/docs/objects/equation#changing-an-equation)'s `latex` morphs
+the object without `Morph`, and so does a
+[`MatchTransition`](/docs/animation/match-transition) between objects with the same `key`.

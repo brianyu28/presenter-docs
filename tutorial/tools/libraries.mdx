@@ -5,6 +5,8 @@ slides.
 
 ## Creating a library
 
+Create a library with `npm create presenter`:
+
 ```bash
 npm create presenter my-library -- --lib --source
 ```
@@ -25,7 +27,7 @@ build.
 
 ## Using a library
 
-Install the library from its directory, and then import from it by name:
+Install the library from its directory and then import from it by name:
 
 ```bash
 cd my-presentation
@@ -38,7 +40,7 @@ import { BLUE, Title } from "my-library";
 
 When you change the library, every presentation that uses it changes, too.
 
-## New presentations with a library
+## Starting from a library
 
 To create a presentation that already uses your library, pass it as the `--theme`:
 
@@ -52,5 +54,6 @@ gets included in every new presentation of yours.
 
 ## Learn more
 
-- [create-presenter](/docs/tools/create-presenter#libraries) in the reference covers
-  libraries, workspaces, and starting a presentation from a library.
+- See the reference for more information about
+  [libraries](/docs/tools/create-presenter#libraries) and
+  [workspaces](/docs/tools/create-presenter#workspaces).

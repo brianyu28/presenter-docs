@@ -1,14 +1,13 @@
-import {
-  Anchor,
-  Chart,
-  Color,
-  FontWeight,
-  Slide,
-  Text,
-  Variable,
-} from "presenter";
+import seasonPollCode from "!!raw-loader!@site/src/examples/homepage/SeasonPoll.ts";
+import { Text, Variable } from "presenter";
+import { isLiveInput } from "presenter/live";
 import { useEffect, useRef, type ReactNode } from "react";
 import PresenterDemo from "../components/PresenterDemo";
+import {
+  chart,
+  slide as pollSlide,
+  total,
+} from "../examples/homepage/SeasonPoll";
 
 const SEASONS = ["Spring", "Summer", "Fall", "Winter"] as const;
 type Votes = Readonly<Record<(typeof SEASONS)[number], number>>;
@@ -23,52 +22,22 @@ const getTotal = (votes: Votes) =>
 const counts = Variable<Votes>(FIRST_VOTES);
 const count = counts.map(getTotal);
 
-const slide = Slide({
-  objects: [
-    Text("What is your favorite season?", {
-      x: 240,
-      y: 190,
-      color: Color.WHITE,
-      fontSize: 200,
-      fontWeight: FontWeight.BOLD,
+const { text, value } = Text(count);
+const slide = {
+  ...pollSlide,
+  objects: pollSlide.objects
+    .filter((object) => !isLiveInput(object))
+    .map((object) => {
+      switch (object) {
+        case chart:
+          return { ...chart, data: counts };
+        case total:
+          return { ...total, text, value };
+        default:
+          return object;
+      }
     }),
-    Chart({
-      kind: "donut",
-      data: counts,
-      x: 240,
-      y: 430,
-      // Any wider, and values go beside names instead of under them
-      width: 2030,
-      height: 1700,
-      color: Color.WHITE,
-      fontSize: 130,
-      colors: {
-        Spring: Color(82, 190, 128),
-        Summer: Color(245, 196, 66),
-        Fall: Color(235, 120, 60),
-        Winter: Color(84, 150, 240),
-      },
-      legend: "none",
-      showValues: true,
-      valueFormat: { style: "decimal" },
-    }),
-    Text(count, {
-      x: 2960,
-      y: 1290,
-      anchor: Anchor.BOTTOM,
-      color: Color.WHITE,
-      fontSize: 440,
-      fontWeight: FontWeight.BOLD,
-    }),
-    Text("responses", {
-      x: 2960,
-      y: 1320,
-      anchor: Anchor.TOP,
-      color: Color(180, 180, 180),
-      fontSize: 140,
-    }),
-  ],
-});
+};
 
 const code = `
 const poll = Choice("season", {
@@ -80,7 +49,6 @@ const chart = Chart({
   kind: "donut",
   data: poll.counts,
   showValues: true,
-  valueFormat: { style: "decimal" },
 });
 const total = Text(poll.count);
 
@@ -134,7 +102,7 @@ export default function LivePoll(): ReactNode {
 
   return (
     <div ref={ref}>
-      <PresenterDemo slide={slide} code={code} />
+      <PresenterDemo slide={slide} code={code} fullCode={seasonPollCode} />
     </div>
   );
 }

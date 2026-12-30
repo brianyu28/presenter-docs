@@ -6,31 +6,31 @@ import * as positionGrid from "@site/src/examples/reference/PositionGrid";
 
 # Position and Anchor
 
-Positions are in pixels from the slide's top left corner: `x` goes right, and `y` goes
-down. A slide is 3840 by 2160 unless the
-[presentation's size](/docs/core/presentation#size) says otherwise.
+Positions are in pixels from the slide's top-left corner: `x` goes right, and `y` goes
+down. A slide is 3840 by 2160 unless the [presentation's
+size](/docs/core/presentation#size) says otherwise.
 
 ## Anchor
 
-An object's `anchor` is the point of it that sits at its `x` and `y`. The red dots below
-are at each label's `x` and `y`:
+An object's `anchor` is the point of the object that is positioned at its `x` and `y`. The
+red dots below are at each label's `x` and `y`:
 
 <Example module={allAnchors} code={allAnchorsCode} />
 
-| Value                 | The point at `x` and `y`                                  |
+| Value                 | Anchor point                                              |
 | --------------------- | --------------------------------------------------------- |
-| `Anchor.TOP_LEFT`     | Top left corner. The default for most objects.            |
+| `Anchor.TOP_LEFT`     | Top-left corner. The default for most objects.            |
 | `Anchor.TOP`          | Middle of the top side                                    |
-| `Anchor.TOP_RIGHT`    | Top right corner                                          |
+| `Anchor.TOP_RIGHT`    | Top-right corner                                          |
 | `Anchor.LEFT`         | Middle of the left side                                   |
 | `Anchor.CENTER`       | Center. The default for [`Circle`](/docs/objects/circle). |
 | `Anchor.RIGHT`        | Middle of the right side                                  |
-| `Anchor.BOTTOM_LEFT`  | Bottom left corner                                        |
+| `Anchor.BOTTOM_LEFT`  | Bottom-left corner                                        |
 | `Anchor.BOTTOM`       | Middle of the bottom side                                 |
-| `Anchor.BOTTOM_RIGHT` | Bottom right corner                                       |
+| `Anchor.BOTTOM_RIGHT` | Bottom-right corner                                       |
 
-An anchor also decides which way an object grows. Text that's anchored at its center,
-for example, stays centered as it changes.
+An anchor also determines the direction in which an object grows. Text that's anchored at
+its center, for example, stays centered as it changes.
 
 ## Position
 
@@ -57,11 +57,11 @@ This returns helpers for positions and sizes that are a proportion of the slide'
 
 <Example module={positionGrid} code={positionGridCode} />
 
-| Name               | What it is                                                                                                      |
+| Name               | Description                                                                                                     |
 | ------------------ | --------------------------------------------------------------------------------------------------------------- |
 | `centered`         | An `x`, `y`, and `anchor` that put an object in the middle of the slide, as in `Text("Hello", { ...centered })` |
 | `centeredAt(x, y)` | An `x`, `y`, and `anchor` that put an object's center that far across and down, from 0 to 1                     |
-| `position(x, y)`   | A `Position` that's that far across and down, without an `anchor`                                               |
+| `position(x, y)`   | A `Position` that far across and down the slide, without an `anchor`                                            |
 | `scaleX(portion)`  | A portion of the slide's width, in pixels                                                                       |
 | `scaleY(portion)`  | A portion of the slide's height, in pixels                                                                      |
 
@@ -88,5 +88,5 @@ getBoundingBox(
 
 | Property | Type       | Description                 |
 | -------- | ---------- | --------------------------- |
-| `origin` | `Position` | The box's top left corner.  |
+| `origin` | `Position` | The box's top-left corner.  |
 | `size`   | `Size`     | The box's width and height. |

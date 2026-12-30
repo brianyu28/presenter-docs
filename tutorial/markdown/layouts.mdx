@@ -8,8 +8,8 @@ import { IMAGES } from "@site/src/examples/markdown/images";
 
 # Layouts
 
-A layout decides where content should appear on a slide. To choose one, start
-the slide with its `layout` between two lines of `---`:
+A layout decides where content should appear on a slide. To choose one, give the
+slide a `layout` property:
 
 <MarkdownExample code={titleLayout} />
 
@@ -31,7 +31,8 @@ Use the `two-columns` layout to put content side by side. A line with
 
 ## Image
 
-Use the `image` layout to center what's on the slide and leave room for a larger image:
+Use the `image` layout to center what's on the slide and to leave room for a
+larger image:
 
 <MarkdownExample code={imageLayout} images={IMAGES} />
 
@@ -45,4 +46,5 @@ Use the `blank` layout for a slide without a title:
 
 - You can also create [layouts of your
   own](/tutorial/markdown/themes#custom-layouts) as part of a theme.
-- [Layouts](/docs/markdown/layouts) in the reference covers every layout.
+- See the reference for more information about
+  [Layouts](/docs/markdown/layouts).

@@ -21,17 +21,17 @@ To show a presentation in a browser, provide it to a
 
 ## Properties
 
-| Property          | Type                      | Default          | Description                                                                                                                                                                                       |
-| ----------------- | ------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `slides`          | `Slide[]`                 | `[]`             | The [slides](/docs/core/slide), in order.                                                                                                                                                         |
-| `title`           | `string`                  | `"Presentation"` | The presentation's name. Exports use it for their filenames, and [live presentations](/docs/audience/live-options) for their address.                                                             |
-| `backgroundColor` | `Color \| LinearGradient` | `Color.WHITE`    | The color or [gradient](/docs/core/color#lineargradient) behind every slide.                                                                                                                      |
-| `background`      | `SlideLayer \| null`      | `null`           | Objects behind [every slide](#every-slide)'s own.                                                                                                                                                 |
-| `foreground`      | `SlideLayer \| null`      | `null`           | Objects in front of [every slide](#every-slide)'s own.                                                                                                                                            |
-| `size`            | `Size`                    | `3840 × 2160`    | How large slides are, in pixels. They're scaled to fit the screen.                                                                                                                                |
-| `resources`       | `Resources`               | `{ images: {} }` | Images to refer to by ID. See [Resources and Fonts](/docs/core/resources-and-fonts).                                                                                                              |
-| `transition`      | `SlideTransition \| null` | `null`           | How each slide leads to the next, like a [`MatchTransition()`](/docs/animation/match-transition), for slides without a `transition` of their own. With `null`, the next slide appears right away. |
-| `soundtrack`      | `Soundtrack \| null`      | `null`           | Audio that plays alongside the presentation, which makes it a [video](#soundtrack).                                                                                                               |
+| Property          | Type                      | Default          | Description                                                                                                                                   |
+| ----------------- | ------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `slides`          | `Slide[]`                 | `[]`             | The [slides](/docs/core/slide), in order.                                                                                                     |
+| `title`           | `string`                  | `"Presentation"` | The presentation's name. Exports use it for their filenames, and [live presentations](/docs/audience/live-options) for their address.         |
+| `backgroundColor` | `Color \| LinearGradient` | `Color.WHITE`    | The color or [gradient](/docs/core/color#lineargradient) behind every slide.                                                                  |
+| `background`      | `SlideLayer \| null`      | `null`           | Objects behind [every slide](#every-slide)'s own.                                                                                             |
+| `foreground`      | `SlideLayer \| null`      | `null`           | Objects in front of [every slide](#every-slide)'s own.                                                                                        |
+| `size`            | `Size`                    | `3840 × 2160`    | How large slides are, in pixels. They're scaled to fit the screen.                                                                            |
+| `resources`       | `Resources`               | `{ images: {} }` | Images to refer to by ID. See [Resources and Fonts](/docs/core/resources-and-fonts).                                                          |
+| `transition`      | `SlideTransition \| null` | `null`           | The default transition between slides, like a [`MatchTransition()`](/docs/animation/match-transition). With `null`, slides appear right away. |
+| `soundtrack`      | `Soundtrack \| null`      | `null`           | Audio that plays alongside the presentation, which makes it a [video](#soundtrack).                                                           |
 
 ## Objects on every slide {/* #every-slide */}
 
@@ -39,8 +39,8 @@ To show a presentation in a browser, provide it to a
 
 <Example module={everySlide} code={everySlideCode} />
 
-Each is a list of objects, or a function that returns one for each slide. The function is
-given:
+Each is a list of objects or a function that returns a list for each slide. The function
+is given:
 
 | Property      | Type     | Description                               |
 | ------------- | -------- | ----------------------------------------- |
@@ -76,12 +76,11 @@ Soundtrack({ src: "/narration.mp3", start: 0 });
 | `src`    | `string` | Required | The audio file's path or URL. Paths are in the `public` directory.              |
 | `start`  | `number` | `0`      | Where in the audio the first slide starts, in milliseconds. Must be at least 0. |
 
-A presentation with a soundtrack, or with a `duration` on any of its slides,
-plays in real time when it's [exported as a
-video](/docs/tools/cli#frames-and-video): each slide lasts as long as its
-`duration`, and its builds play one after another without waiting. To start the
-audio after the first slide does, add silence to the start of the soundtrack
+A presentation with a soundtrack or with a `duration` on any of its slides plays in real
+time when it's [exported as a video](/docs/tools/cli#frames-and-video): each slide lasts
+as long as its `duration`, and its builds play one after another without waiting. To
+start the audio after the first slide does, add silence to the start of the soundtrack
 file.
 
-The soundtrack is only heard in videos and in the
-[editor](/tutorial/tools/editor), not while presenting normally.
+The soundtrack is only heard in videos and in the [editor](/tutorial/tools/editor), not
+while presenting normally.

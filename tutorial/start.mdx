@@ -11,6 +11,9 @@ TypeScript code, or in a mix of both.
 - [**Code slides**](#your-first-code-presentation) give you full
   control over each slide and its animations.
 
+Presentations can be a mix of both types if you have both simple and complex
+slides.
+
 ## Your First Markdown Presentation
 
 Create a presentation that's written in Markdown:
@@ -26,8 +29,8 @@ npm run serve
 ```
 
 Visit the URL shown in your terminal (usually `http://localhost:8080/`) to see
-your presentation. Press the spacebar or the right arrow key to advance, and the
-left arrow key to go back.
+your presentation. Press the spacebar or the right arrow key to advance, and
+press the left arrow key to go back.
 
 ### Understanding `slides.md`
 
@@ -39,8 +42,8 @@ Your slides are defined in `src/slides.md`:
 - The first `#` heading on a slide is its title. Below it, write your slide's
   content in [Markdown](https://commonmark.org/help/).
 - A slide can start with options, followed by another line of `---`. Here,
-  `layout: title` uses the `title` layout, a built-in layout that centers the
-  text and makes its title larger.
+  `layout: title` uses a built-in layout that centers the text and makes its
+  title larger.
 
 Try adding a slide to the end of the file:
 
@@ -61,9 +64,9 @@ Try adding a slide to the end of the file:
 
 Your presentation reloads automatically whenever you save a change.
 
-### Changing how slides look
+### Slide theme
 
-`src/theme.ts` defines how Markdown slides looks. Try changing the text's color:
+`src/theme.ts` defines how Markdown slides look. Try changing the text's color:
 
 ```typescript
 import { Color } from "presenter";
@@ -118,8 +121,9 @@ export const presentation = Presentation({
 });
 ```
 
-The initial presentation has just a single slide. Once you've added more, press the
-spacebar or the right arrow key to advance, and the left arrow key to go back.
+The initial presentation has just a single slide. Once you've added more, press
+the spacebar or the right arrow key to advance, and press the left arrow key to
+go back.
 
 ### Understanding slides
 
@@ -159,15 +163,16 @@ case, both are `Text` objects.
 
 Try changing the text of the subtitle. You should see your presentation update!
 
-Objects in Presenter.js have **properties** that define how they appear.
-These `Text` objects include properties like:
+Objects in Presenter.js have **properties** that define how they appear. These
+`Text` objects include several properties:
 
-- `x` and `y` are where the object goes. `0, 0` is the upper-left corner of the
-  slide, and `3840, 2160` is the lower-right corner. The `position` function is a
-  shorthand for them: `position(0.5, 0.5)` is the center of the slide.
-- `anchor` is the part of the object that goes at its `x` and `y`. Here,
-  `Anchor.BOTTOM` puts the bottom of the title at the center of the slide, and
-  `Anchor.TOP` puts the top of the subtitle just below it.
+- `x` and `y` are where the object is positioned. `0, 0` is the upper-left
+  corner of the slide, and `3840, 2160` is the lower-right corner. The
+  `position` function is a shorthand for them: `position(0.5, 0.5)` is the
+  center of the slide.
+- `anchor` is the part of the object that is positioned at its `x` and `y`.
+  Here, `Anchor.BOTTOM` puts the bottom of the title at the center of the slide,
+  and `Anchor.TOP` puts the top of the subtitle just below it.
 - `fontSize` and `fontWeight` are how large and how bold the text is.
 - `maxWidth` is how wide the text can be before it wraps, and `alignment` centers
   its lines if it does.

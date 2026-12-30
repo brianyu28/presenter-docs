@@ -11,14 +11,14 @@ import * as staggerBackward from "@site/src/examples/reference/StaggerBackward";
 # Timing and Stagger
 
 Animations in the same build all start together, unless you specify otherwise. There are a
-few ways to do that:
+few ways to change when animations start:
 
-| To                                         | Use                                                       |
+| Goal                                       | Feature                                                   |
 | ------------------------------------------ | --------------------------------------------------------- |
 | Start one animation later                  | [`delay`](#delay)                                         |
 | Start each object in a list after the last | [`stagger`](#stagger)                                     |
 | Play animations one after another          | [`Sequence`](/docs/animation/sequence-and-pause#sequence) |
-| Make everything after one animation wait   | [`block`](#waiting)                                       |
+| Make everything after one animation wait   | [`block`](#blocking-animations)                           |
 | Add time between animations                | [`Pause`](/docs/animation/sequence-and-pause#pause)       |
 | Wait for you to advance                    | A separate [build](/docs/core/slide#builds)               |
 
@@ -30,8 +30,8 @@ A `delay` is how many milliseconds an animation waits before it starts:
 
 ## Stagger
 
-`stagger` works on a list of objects. It defines how many milliseconds there are between when
-each one starts:
+`stagger` works on a list of objects. It defines how many milliseconds there are between
+when each object starts:
 
 <Example module={stagger} code={staggerCode} />
 
@@ -39,21 +39,22 @@ A negative `stagger` starts with the last object:
 
 <Example module={staggerBackward} code={staggerBackwardCode} />
 
-`delay` applies to the whole list, before the first object starts. With `block`, what
-comes next waits for all of them.
+`delay` applies to the whole list, before the first object starts. With `block`, later
+animations wait for every object in the list.
 
-## Waiting
+## Blocking animations
 
 With `block`, every animation that's later in the same build waits for this one to end:
 
 <Example module={blocking} code={blockingCode} />
 
-A [`Sequence`](/docs/animation/sequence-and-pause) is usually simpler. Within one,
+A [`Sequence`](/docs/animation/sequence-and-pause) is usually simpler. Within a sequence,
 `block` isn't needed.
 
-## Measuring time
+## Timing functions
 
-These functions work out when animations play, for tools that need to know.
+These functions calculate when animations play, for tools that need that
+information.
 
 ### getSlideAnimationDuration
 
@@ -70,14 +71,14 @@ getAnimationTimings(build: SlideAnimation): AnimationTiming[]
 ```
 
 Returns when each part of a build plays, including its pauses, in the order they're
-written. All of its times are in milliseconds since the build started:
+written. All times are in milliseconds since the build started:
 
-| Property     | Type     | Description                                          |
-| ------------ | -------- | ---------------------------------------------------- |
-| `animation`  | `T`      | The animation.                                       |
-| `startTime`  | `number` | When it starts, before its own `delay`.              |
-| `changeTime` | `number` | When its object starts to change, after its `delay`. |
-| `endTime`    | `number` | When it ends.                                        |
+| Property     | Type     | Description                                                 |
+| ------------ | -------- | ----------------------------------------------------------- |
+| `animation`  | `T`      | The animation.                                              |
+| `startTime`  | `number` | When the part starts, before its own `delay`.               |
+| `changeTime` | `number` | When the part's object starts to change, after its `delay`. |
+| `endTime`    | `number` | When the part ends.                                         |
 
 ### getAnimationParts
 
@@ -103,8 +104,8 @@ getSlideStateAtTime(slide: Slide, time: number, transitionDuration: number): Sli
 ```
 
 Returns which build a video of a slide is in at some time since the slide started, as a
-`buildIndex`, and how far into it as a `buildTime`. A `buildTime` of `null` is after the
-last build ends. During the transition to the slide, the `buildIndex` is 0.
+`buildIndex`, and how far into the build as a `buildTime`. A `buildTime` of `null` is
+after the last build ends. During the transition to the slide, the `buildIndex` is 0.
 
 ### getSlideTransitionDuration
 
@@ -112,7 +113,8 @@ last build ends. During the transition to the slide, the `buildIndex` is 0.
 getSlideTransitionDuration(presentation, slideIndex: number): number
 ```
 
-Returns how long the transition to a slide takes, which is 0 if it doesn't have one.
+Returns how long the transition to a slide takes, which is 0 if the slide doesn't have a
+transition.
 
 ### isTimedPresentation
 
@@ -120,7 +122,7 @@ Returns how long the transition to a slide takes, which is 0 if it doesn't have 
 isTimedPresentation(presentation: Presentation): boolean
 ```
 
-Returns whether a presentation has a `soundtrack`, or a slide with a `duration`.
+Returns whether a presentation has a `soundtrack` or a slide with a `duration`.
 
 ### getKeySlideBuildIndices
 

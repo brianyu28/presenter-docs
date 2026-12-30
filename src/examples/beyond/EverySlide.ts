@@ -1,12 +1,4 @@
-import {
-  Anchor,
-  Circle,
-  Color,
-  Presentation,
-  Rectangle,
-  Slide,
-  Text,
-} from "presenter";
+import { Anchor, Circle, Color, Presentation, Rectangle, Slide, Text } from "presenter";
 
 const slides = ["#eab308", "#2563eb", "#dc2626"].map((color) =>
   Slide({

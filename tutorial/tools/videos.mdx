@@ -4,7 +4,8 @@ You can turn a presentation into a video, with narration or music that your slid
 
 ## Adding a soundtrack
 
-Put an audio file in your presentation's `public` directory, and set it as the `soundtrack`:
+Put an audio file in your presentation's `public` directory and set it as the
+`soundtrack`:
 
 ```typescript title="src/presentation.ts"
 import { Presentation, Soundtrack } from "presenter";
@@ -36,8 +37,8 @@ export const PlanetsSlide = Slide({
 });
 ```
 
-The [visual editor](/tutorial/tools/editor#adding-audio) shows your audio under
-each slide, which makes it easier to line up animations to points in the soundtrack.
+The [visual editor](/tutorial/tools/editor#adding-audio) shows your audio under each
+slide, which makes it easier to line up animations with points in the soundtrack.
 
 ## Saving the video
 
@@ -51,6 +52,6 @@ The video is saved as an MP4 in the `exports` directory.
 
 ## Learn more
 
-- [Frames and video](/docs/tools/cli#frames-and-video) in the reference
-  covers export options, and [Presentation](/docs/core/presentation) covers
-  soundtracks.
+- See the reference for more information about [frames and
+  video](/docs/tools/cli#frames-and-video) and
+  [soundtracks](/docs/core/presentation#soundtrack).

@@ -1,13 +1,4 @@
-import {
-  Anchor,
-  Circle,
-  Color,
-  FadeIn,
-  Group,
-  Rectangle,
-  Slide,
-  Text,
-} from "presenter";
+import { Anchor, Circle, Color, FadeIn, Group, Rectangle, Slide, Text } from "presenter";
 
 const PlanetCard = (name: string, color: string, x: number) =>
   Group(

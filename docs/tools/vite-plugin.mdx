@@ -1,14 +1,14 @@
 # Vite Plugin
 
 `presenter(options?)` from `presenter/vite` is a plugin for [Vite](https://vite.dev),
-which presentations use to run and build. It does two things:
+which presentations use to run and build. The plugin does two things:
 
 - Turns [Markdown files](/docs/markdown/syntax) that you import into slides
 - Runs a [relay](/docs/audience/relay) for
   [live presentations](/docs/audience/live-options) while you're developing
 
-Presentations made with `npm create presenter` already have it. To add it to another
-project:
+Presentations made with `npm create presenter` already have the plugin. To add it to
+another project:
 
 ```ts title="vite.config.ts"
 import { presenter } from "presenter/vite";
@@ -50,9 +50,9 @@ presenter({ markdown: { theme: "./src/theme.ts" } });
 presenter({ live: { url: "https://live.example.com" } });
 ```
 
-The relay only starts when a presentation with `live` set is opened. Its data is kept in
-a `.presenter` directory, which Git ignores. See [Relay](/docs/audience/relay) for the
-environment variables that it uses.
+The relay only starts when a presentation with `live` set is opened. The relay's data is
+kept in a `.presenter` directory, which Git ignores. See [Relay](/docs/audience/relay) for
+the environment variables that it uses.
 
 ## Types for Markdown files {/* #types */}
 

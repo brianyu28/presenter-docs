@@ -44,7 +44,8 @@ presentation only includes what it uses.
 | `presenter/relay/cloudflare` | The relay, for Cloudflare Workers                                                         |
 | `presenter/client`           | [Types](/docs/tools/vite-plugin#types) for importing Markdown files                       |
 
-The below are separate packages of their own, not part of `presenter` itself but related and officially supported.
+The packages below are separate from `presenter` but are related and officially
+supported.
 
 | Package            | Contents                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------- |
@@ -52,11 +53,11 @@ The below are separate packages of their own, not part of `presenter` itself but
 | `presenter-code`   | [Code](/docs/code-and-terminal/code) and [terminals](/docs/code-and-terminal/terminal) |
 | `presenter-editor` | The [visual editor](/tutorial/tools/editor)                                            |
 
-## Reading this reference
+## Conventions
 
-- Every property is optional unless its default is **Required**. Leaving one out, or
-  setting it to `undefined`, uses its default.
-- Sizes and positions are in the slide's pixels coordinates (3840x2160 by default).
+- Every property is optional unless its default is **Required**. Leaving one out or
+  setting it to `undefined` uses its default.
+- Sizes and positions are in the slide's pixel coordinates (3840x2160 by default).
 - Times are in milliseconds.
 - Angles are in degrees.
 - Any property of an object can also be a [live value](/docs/interactivity/live-value),

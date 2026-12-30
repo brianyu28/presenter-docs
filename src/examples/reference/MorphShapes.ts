@@ -1,13 +1,4 @@
-import {
-  Anchor,
-  Circle,
-  Color,
-  Morph,
-  Polygon,
-  Position,
-  Slide,
-  Text,
-} from "presenter";
+import { Anchor, Circle, Color, Morph, Polygon, Position, Slide, Text } from "presenter";
 
 const circle = Circle({
   x: 1920,

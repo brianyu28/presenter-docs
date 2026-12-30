@@ -1,12 +1,4 @@
-import {
-  Animate,
-  Circle,
-  Color,
-  FadeIn,
-  FadeOut,
-  Slide,
-  Spotlight,
-} from "presenter";
+import { Animate, Circle, Color, FadeIn, FadeOut, Slide, Spotlight } from "presenter";
 
 const planet = (x: number, color: string) =>
   Circle({ x, y: 1080, radius: 360, fillColor: Color(color) });

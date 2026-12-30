@@ -12,7 +12,7 @@ SVG(props?): SVG
 
 <Example module={svgIcon} code={svgIconCode} />
 
-For an SVG in a file, use [`Image`](/docs/objects/image) with its path, or import its
+For an SVG in a file, use [`Image`](/docs/objects/image) with its path or import its
 text with `?raw`:
 
 ```typescript
@@ -25,11 +25,11 @@ SVG({ svg: rocket, width: 800, height: 800 });
 
 `SVG` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property          | Type     | Default           | Description                                                                             |
-| ----------------- | -------- | ----------------- | --------------------------------------------------------------------------------------- |
-| `svg`             | `string` | `""`              | The SVG's markup, including its `<svg>` tag.                                            |
-| `x`, `y`          | `number` | `0`               | Where the SVG's `anchor` goes.                                                          |
-| `width`, `height` | `number` | `100`             | The size to draw the SVG at.                                                            |
-| `anchor`          | `Anchor` | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the SVG that sits at `x` and `y`. |
+| Property          | Type     | Default           | Description                                                                                      |
+| ----------------- | -------- | ----------------- | ------------------------------------------------------------------------------------------------ |
+| `svg`             | `string` | `""`              | The SVG's markup, including its `<svg>` tag.                                                     |
+| `x`, `y`          | `number` | `0`               | Where the SVG's `anchor` is positioned.                                                          |
+| `width`, `height` | `number` | `100`             | The size to draw the SVG at.                                                                     |
+| `anchor`          | `Anchor` | `Anchor.TOP_LEFT` | The [point](/docs/core/position-and-anchor#anchor) of the SVG that is positioned at `x` and `y`. |
 
 To animate the parts of a drawing, make it from [shapes](/docs/objects/path) instead.

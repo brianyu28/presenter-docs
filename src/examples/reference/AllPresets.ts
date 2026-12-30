@@ -1,14 +1,4 @@
-import {
-  Circle,
-  Color,
-  Draw,
-  FadeIn,
-  FadeOut,
-  Hide,
-  Show,
-  Slide,
-  Update,
-} from "presenter";
+import { Circle, Color, Draw, FadeIn, FadeOut, Hide, Show, Slide, Update } from "presenter";
 
 const planet = Circle({
   x: 1920,

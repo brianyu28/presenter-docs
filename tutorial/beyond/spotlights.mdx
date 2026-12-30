@@ -6,7 +6,7 @@ import * as highlightText from "@site/src/examples/beyond/HighlightText";
 import * as spotlightBasics from "@site/src/examples/beyond/SpotlightBasics";
 import * as outlineBasics from "@site/src/examples/beyond/OutlineBasics";
 
-# Spotlights, Outlines, and Highlights
+# Focused Regions
 
 ## Spotlights
 
@@ -15,8 +15,8 @@ your audience's attention on a particular object or area of the slide.
 
 <Example module={spotlightBasics} code={spotlightBasicsCode} />
 
-Set `around` to an object or a list of objects, and animate it to move the spotlight.
-For an area that isn't an object, set `x`, `y`, `width`, and `height` instead.
+Set `around` to an object or a list of objects. Animate it to move the spotlight. For an
+area that isn't an object, set `x`, `y`, `width`, and `height` instead.
 
 A spotlight should usually be last in the `objects` list so that it's in front
 of all of the dimmed content.
@@ -38,10 +38,10 @@ another phrase:
 A highlight should usually be before the text in `objects`, so that it appears
 behind the words.
 
-If the highlighted phrase appears more than once, you'll need to specify which
-one to use, as via `match: { text: "planet", nth: 2 }`.
+If the highlighted phrase appears more than once, you'll need to specify which one to
+use, such as with `match: { text: "planet", nth: 2 }`.
 
 ## Learn more
 
-- See [Spotlight](/docs/objects/spotlight) and [Outline](/docs/objects/outline) in the
-  reference.
+- See the reference for more information about [Spotlight](/docs/objects/spotlight),
+  [Outline](/docs/objects/outline), and [TextHighlight](/docs/objects/text-highlight).

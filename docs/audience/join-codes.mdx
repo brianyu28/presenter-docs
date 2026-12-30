@@ -1,12 +1,12 @@
 # Join Codes
 
-Your audience joins a live presentation by scanning a QR code, or by visiting its
-address.
+Your audience joins a live presentation by scanning a QR code or by visiting the
+presentation's address.
 
 ## The join screen
 
-Press Q while presenting to show a QR code over your slides, and again to hide it.
-Change how it looks with the `live` option's `joinScreen`:
+Press Q while presenting to show a QR code over your slides and again to hide it. Change
+how the join screen looks with the `live` option's `joinScreen`:
 
 ```typescript title="src/main.ts"
 live: { joinScreen: { title: "Ask a question!" } },
@@ -27,7 +27,7 @@ live: { joinScreen: { title: "Ask a question!" } },
 LiveQRCode(props?): QRCode
 ```
 
-A code for joining, to put on a slide. It takes the
+`LiveQRCode` is a QR code for joining that you can put on a slide. It takes the
 [properties of a `QRCode`](/docs/objects/qr-code#properties), other than `text`:
 
 ```typescript
@@ -43,12 +43,12 @@ const JoinSlide = Slide({
 });
 ```
 
-It's empty until the presentation connects to its relay.
+The code is empty until the presentation connects to its relay.
 
 ## liveAudienceUrl
 
-A [live value](/docs/interactivity/live-value) with the address that your audience
-visits. It's `""` when the presentation isn't live.
+A [live value](/docs/interactivity/live-value) with the address that your audience visits.
+The address is `""` when the presentation isn't live.
 
 ## liveViewerCount
 

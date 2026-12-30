@@ -1,6 +1,6 @@
 # Exporting
 
-You can save your presentation as a file to send to someone, or to have your
+You can save your presentation as a file to send to someone or to have your
 presentation in a different format.
 
 ## Saving as a PDF
@@ -21,7 +21,7 @@ The PDF is saved in the `exports` directory.
 
 ## Other formats
 
-| Command                           | Save format                         |
+| Command                           | Format                              |
 | --------------------------------- | ----------------------------------- |
 | `npx presenter export pdf`        | PDF                                 |
 | `npx presenter export powerpoint` | PowerPoint file                     |
@@ -31,9 +31,9 @@ The PDF is saved in the `exports` directory.
 
 PowerPoint exports require `npm install pptxgenjs`, and videos require [ffmpeg](https://ffmpeg.org).
 
-Videos on a slide play in PowerPoint, and are pictures in other formats.
+Videos on a slide play in PowerPoint and are pictures in other formats.
 
-## Choosing builds to include
+## Key builds
 
 Exported PDFs won't include animations, so by default they show the final state
 of each slide. If you want to include slide changes along the way as part of the
@@ -54,6 +54,6 @@ To include every build in the slide, set `isAllKey: true` on the slide.
 
 ## Learn more
 
-- [presenter](/docs/tools/cli#export) in the reference covers export
-  options, and [Export Renderers](/docs/tools/export-renderers) covers exporting
-  from a custom script.
+- See the reference for more information about the
+  [presenter](/docs/tools/cli#export) command and [Export
+  Renderers](/docs/tools/export-renderers).

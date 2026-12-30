@@ -1,12 +1,12 @@
 # Utilities
 
-These functions are for tools that work with presentations, and for less common needs.
+These functions are for tools that work with presentations and for less common needs.
 This page also lists where every other function and type is documented.
 
 ## getObjectChildren
 
 `getObjectChildren(object)` returns the objects directly inside another one, such as
-those in a group. It works for defined objects too, and leaves out objects that are only
+those in a group. It works for defined objects too and leaves out objects that are only
 [references](/docs/extensions/define-object#references).
 
 ```ts
@@ -40,9 +40,9 @@ const shapes = slide.objects.filter(
 
 `presenter/3d` has a `ThreeObjectType` in the same way.
 
-## Functions on other pages {/* #functions */}
+## Other functions {/* #functions */}
 
-| Function                                                                                             | What it does                             |
+| Function                                                                                             | Description                              |
 | ---------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | [`extendSlide`](/docs/core/slide)                                                                    | Adds more to a slide                     |
 | [`getBoundingBox`, `getSizingFunctions`](/docs/core/position-and-anchor)                             | Work with positions and sizes            |
@@ -52,15 +52,15 @@ const shapes = slide.objects.filter(
 | [`findText`, `findTextMatches`](/docs/objects/text-highlight)                                        | Find a phrase in some text               |
 | [`histogram`](/docs/objects/chart)                                                                   | Sorts numbers into bins for a chart      |
 | [`getSmoothPathInterpolator`, `interpolateFill`, `interpolateNumber`](/docs/animation/interpolators) | Animate properties in other ways         |
-| [`getAnimationTimings`, `getPresentationTimeline`, and others](/docs/animation/timing-and-stagger)   | Work out when things happen              |
+| [`getAnimationTimings`, `getPresentationTimeline`, and others](/docs/animation/timing-and-stagger)   | Calculate when animations play           |
 | [`isLiveValue`](/docs/interactivity/live-value)                                                      | Checks whether something is a live value |
 | [`createMarkdownSlides`, `parseMarkdown`](/docs/markdown/functions)                                  | Read Markdown                            |
 | [`inspectThreeModel`, `logThreeModelParts`](/docs/3d/models#names)                                   | List the parts of a 3D model             |
 
 ## Types
 
-Each function's properties have a type that you can import, for writing functions of
-your own that take the same ones:
+Each function's properties have a type that you can import, for writing functions of your
+own that take the same properties:
 
 ```ts
 import { Chart, type ChartProps, Color } from "presenter";
@@ -71,10 +71,9 @@ export function BlueChart(props: Partial<ChartProps>) {
 ```
 
 Built-in objects like `Rectangle` and `Text` are types as well as functions, so
-`Partial<Rectangle>` is the type of a rectangle's properties. The others have types of
-their own:
+`Partial<Rectangle>` is the type of a rectangle's properties. These are the other types:
 
-| Import from                                                             | Types                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Entry point                                                             | Types                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `presenter`                                                             | `AnimationParams`, `ChartProps`, `Fill`, `GridCellsProps`, `GridProps`, `HistogramOptions`, `Link`, `MorphParams`, `OutlineProps`, `PauseParams`, `PlayVideoParams`, `QRCodeProps`, `ScreenCaptureProps`, `SlideLayer`, `SlideLayerInfo`, `SlideLink`, `SlideTiming`, `SpotlightProps`, `StackProps`, `StaggerParams`, `TableProps`, `TextHighlightProps`, `TextStyle`, `UpdateParams`, `VariableOptions`, `VariableSliderProps`, `VariableState`, `WebViewContext`, `BrowserCanvasRendererProps` |
 | `presenter`, for [defined objects](/docs/extensions/define-object)      | `ComputedObject`, `ComputedObjectConstructor`, `ComputedObjectContext`, `ObjectDefinition`, `ObjectLoader`, `LoadingStatus`, `PhraseBounds`, `Transition`, `Weighted`                                                                                                                                                                                                                                                                                                                             |
@@ -83,10 +82,10 @@ their own:
 | `presenter/markdown`                                                    | `MarkdownProps`, `MarkdownSlidesProps`, `ParseMarkdownProps`, `MarkdownTheme`, `MarkdownTextStyle`, `MarkdownBlockStyle`, `MarkdownRegionProps`, `MarkdownRegion`, `MarkdownLayoutProps`, `MarkdownLayoutSlide`, `MarkdownStyledLines`                                                                                                                                                                                                                                                            |
 | `presenter/export`                                                      | `ExportConfig`, `PowerPointObjectRenderer`, `PowerPointObjectRendererArgs`                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `presenter/3d`                                                          | `ThreeMesh`, `ThreeSceneProps`, `ThreeModelTarget`, `ThreeModelInspection`, `InstallThreeSceneCaptureApiOptions`, `ThreeSceneCaptureOptions`                                                                                                                                                                                                                                                                                                                                                      |
-| `presenter/equation`                                                    | `EquationProps`, and those behind how an equation is laid out: `EquationTypesetter`, `EquationTypesetting`, `EquationLayout`, `EquationPart`, `EquationKey`, `EquationShape`, `EquationText`, `EquationPaint`, `EquationClip`, `EquationTransform`                                                                                                                                                                                                                                                |
+| `presenter/equation`                                                    | `EquationProps` and those behind how an equation is laid out: `EquationTypesetter`, `EquationTypesetting`, `EquationLayout`, `EquationPart`, `EquationKey`, `EquationShape`, `EquationText`, `EquationPaint`, `EquationClip`, `EquationTransform`                                                                                                                                                                                                                                                 |
 | `presenter-code`                                                        | `CodeProps`, `TerminalProps`, `Block`, `BlockProps`, `CodeTarget`, `InsertionPoint`, `InsertOptions`, `MoveOptions`, `StyledChar`, `Span`, `OutputStep`, and others named on the [Code](/docs/code-and-terminal/code) and [Terminal](/docs/code-and-terminal/terminal) pages                                                                                                                                                                                                                      |
 
 `presenter/3d` also exports what tools like the visual editor use to draw and measure
 scenes, such as `THREE_SCENE_RENDERER`, `getRenderedThreeSceneCanvas`, and the
 `PresenterThreeApi`. So does `presenter/equation`, with `MATHJAX_TYPESETTER`.
-Presentations don't need them.
+Presentations don't need these exports.

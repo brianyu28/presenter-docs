@@ -2,6 +2,16 @@
 
 This is the documentation website for [Presenter.js](https://github.com/brianyu28/presenter).
 
+## Examples
+
+The examples in `src/examples` are shown on pages exactly as they're written. To format them, run:
+
+```bash
+npm run format-examples
+```
+
+This uses Prettier, with a plugin in `plugins/oneLineImports.mjs` that keeps each import on one line. In `.prettierrc`, it's only on for examples and for code blocks in `docs` and `tutorial`.
+
 ## Agent Skill
 
 The skill in `skills/presenter` teaches AI agents how to use Presenter.js, and can be installed by running:

@@ -12,26 +12,26 @@ Grid(props?): Grid
 
 <Example module={gridBasics} code={gridBasicsCode} />
 
-Add only the grid to the slide's `objects`, since it draws what's in it. Its items can
-still be animated on their own. Animating `items` or `cols` moves items to their new
+Add only the grid to the slide's `objects`, since the grid draws its own items. The items
+can still be animated on their own. Animating `items` or `cols` moves items to their new
 places.
 
 ## Properties
 
 `Grid` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property     | Type                        | Default                    | Description                                                                              |
-| ------------ | --------------------------- | -------------------------- | ---------------------------------------------------------------------------------------- |
-| `items`      | `(SlideObject \| null)[]`   | `[]`                       | The objects, from left to right and then down. `null` leaves a cell empty.               |
-| `cols`       | `number \| null`            | `null`                     | How many columns there are. `null` puts everything in one row.                           |
-| `gapX`       | `number`                    | `0`                        | Space between columns.                                                                   |
-| `gapY`       | `number`                    | `0`                        | Space between rows.                                                                      |
-| `cellWidth`  | `GridCellSize`              | `null`                     | The width of each cell. With `null`, each column is as wide as its widest item.          |
-| `cellHeight` | `GridCellSize`              | `null`                     | The height of each cell. With `null`, each row is as tall as its tallest item.           |
-| `alignX`     | `Alignment \| null`         | `Alignment.CENTER`         | Where items go from left to right in their cells. With `null`, it's by their own `x`.    |
-| `alignY`     | `VerticalAlignment \| null` | `VerticalAlignment.MIDDLE` | Where items go from top to bottom in their cells. With `null`, it's by their own `y`.    |
-| `x`, `y`     | `number`                    | `0`                        | Where the grid's `anchor` goes.                                                          |
-| `anchor`     | `Anchor`                    | `Anchor.TOP_LEFT`          | The [point](/docs/core/position-and-anchor#anchor) of the grid that sits at `x` and `y`. |
+| Property     | Type                        | Default                    | Description                                                                                       |
+| ------------ | --------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------- |
+| `items`      | `(SlideObject \| null)[]`   | `[]`                       | The objects, from left to right and then down. `null` leaves a cell empty.                        |
+| `cols`       | `number \| null`            | `null`                     | How many columns there are. `null` puts everything in one row.                                    |
+| `gapX`       | `number`                    | `0`                        | Space between columns.                                                                            |
+| `gapY`       | `number`                    | `0`                        | Space between rows.                                                                               |
+| `cellWidth`  | `GridCellSize`              | `null`                     | The width of each cell. With `null`, each column is as wide as its widest item.                   |
+| `cellHeight` | `GridCellSize`              | `null`                     | The height of each cell. With `null`, each row is as tall as its tallest item.                    |
+| `alignX`     | `Alignment \| null`         | `Alignment.CENTER`         | Where items go from left to right in their cells. With `null`, it's by their own `x`.             |
+| `alignY`     | `VerticalAlignment \| null` | `VerticalAlignment.MIDDLE` | Where items go from top to bottom in their cells. With `null`, it's by their own `y`.             |
+| `x`, `y`     | `number`                    | `0`                        | Where the grid's `anchor` is positioned.                                                          |
+| `anchor`     | `Anchor`                    | `Anchor.TOP_LEFT`          | The [point](/docs/core/position-and-anchor#anchor) of the grid that is positioned at `x` and `y`. |
 
 `cellWidth` and `cellHeight` can be a function of a cell's row and column, which start
 from 0:
@@ -46,9 +46,9 @@ Grid({ items, cols: 3, cellWidth: (row, col) => (col === 0 ? 1200 : 600) });
 Grid.cells(props): { grid: SizedGroup, objects: (SlideObject | null)[][] }
 ```
 
-The legacy Presenter.js grid that doesn't lay out automatically based on item
-sizes. It makes a [`Group`](/docs/objects/group) from a function that returns
-the object for each cell:
+`Grid.cells` is the legacy Presenter.js grid, which doesn't lay itself out automatically
+based on item sizes. It makes a [`Group`](/docs/objects/group) from a function that
+returns the object for each cell:
 
 | Property          | Type                                                | Default           | Description                                                |
 | ----------------- | --------------------------------------------------- | ----------------- | ---------------------------------------------------------- |
@@ -56,6 +56,6 @@ the object for each cell:
 | `rows`, `cols`    | `number`                                            | `1`               | How many rows and columns there are.                       |
 | `width`, `height` | `number \| ((row: number, col: number) => number)`  | `0`               | The size of each cell.                                     |
 | `gapX`, `gapY`    | `number`                                            | `0`               | Space between columns and rows.                            |
-| `x`, `y`          | `number`                                            | `0`               | Where the grid's `anchor` goes.                            |
-| `anchor`          | `Anchor`                                            | `Anchor.TOP_LEFT` | The point of the grid that sits at `x` and `y`.            |
+| `x`, `y`          | `number`                                            | `0`               | Where the grid's `anchor` is positioned.                   |
+| `anchor`          | `Anchor`                                            | `Anchor.TOP_LEFT` | The point of the grid that is positioned at `x` and `y`.   |
 | `groupProps`      | `Partial<SizedGroup>`                               | `{}`              | More properties for the group.                             |

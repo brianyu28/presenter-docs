@@ -6,7 +6,7 @@ import * as numberFormats from "@site/src/examples/reference/NumberFormats";
 
 A `format` says how to write a number. [Text](/docs/objects/text),
 [charts](/docs/objects/chart), [tables](/docs/objects/table), and
-[sliders](/docs/interactivity/variable-slider) use them.
+[sliders](/docs/interactivity/variable-slider) use formats.
 
 <Example module={numberFormats} code={numberFormatsCode} />
 
@@ -23,7 +23,7 @@ A `NumberFormat` has these properties, along with any of the
 | `suffix` | `string` | `""`      | Text after the number.                           |
 | `locale` | `string` | `"en-US"` | The language and region to write the number for. |
 
-These are some useful ones, with how each writes 1500:
+These are some useful formats, with how each writes 1500:
 
 | Format                                   | Result            |
 | ---------------------------------------- | ----------------- |
@@ -57,7 +57,7 @@ counting between. Counting from 0 to 1500 only shows whole numbers, and counting
 to 1.5 shows one decimal place. A function gets the rounded number too, or at least two
 decimal places if it's counting between 0 and 1.
 
-To choose, set `maximumFractionDigits`.
+To choose the number of decimal places, set `maximumFractionDigits`.
 
 ## formatNumber
 

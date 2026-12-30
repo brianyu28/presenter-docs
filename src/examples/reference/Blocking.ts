@@ -18,7 +18,7 @@ export const slide = Slide({
       // Waits for Mercury to arrive
       Animate(venus, { x: 3340 }),
       Pause(500),
-      // Waits for Mercury, and then for the pause
+      // Waits for Mercury and then for the pause
       Animate(earth, { x: 3340 }),
     ],
   ],

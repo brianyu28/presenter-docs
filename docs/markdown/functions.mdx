@@ -4,8 +4,8 @@ import * as markdownObject from "@site/src/examples/reference/MarkdownObject";
 
 # Functions
 
-These come from `presenter/markdown`, to use Markdown in slides that are written in
-code.
+These functions come from `presenter/markdown`, to use Markdown in slides that are written
+in code.
 
 ## Markdown
 
@@ -17,18 +17,18 @@ Makes a [`Text`](/docs/objects/text) object from Markdown:
 
 <Example module={markdownObject} code={markdownObjectCode} />
 
-It takes the same properties as `Text`, along with a `theme`, which has
-[styles for each kind of element](/docs/markdown/themes#elements). Set a `width`, so
-that long paragraphs wrap.
+`Markdown` takes the same properties as `Text`, along with a `theme`, which has [styles
+for each kind of element](/docs/markdown/themes#elements). Set a `width`, so that long
+paragraphs wrap.
 
 Markdown can be indented to line up with the code around it, as long as it starts on a
 line of its own.
 
-It supports the same [text](/docs/markdown/syntax#text) as slides do. Tables and images
-become plain text, since it only makes one text object.
+`Markdown` supports the same [text](/docs/markdown/syntax#text) as slides do. Tables and
+images become plain text, since it only makes one text object.
 
 Headings are sized when the text is made, so animating `fontSize` doesn't change them.
-To animate the size of everything, put the text in a [`Group`](/docs/objects/group), and
+To animate the size of everything, put the text in a [`Group`](/docs/objects/group) and
 animate the group's `scale`.
 
 ## parseMarkdown
@@ -46,11 +46,11 @@ Animate(notes, {
 });
 ```
 
-| Option     | Type                                | Default | Description                                                                           |
-| ---------- | ----------------------------------- | ------- | ------------------------------------------------------------------------------------- |
-| `fontSize` | `number \| undefined`               | `100`   | The font size of the text object that it's for, which other sizes are relative to.    |
-| `theme`    | `PartialMarkdownTheme \| undefined` | `{}`    | [Styles](/docs/markdown/themes#elements) for each kind of element.                    |
-| `isInline` | `boolean \| undefined`              | `false` | Whether it's all one line, like a title, so that text like “1. Mercury” isn't a list. |
+| Option     | Type                                | Default | Description                                                                                  |
+| ---------- | ----------------------------------- | ------- | -------------------------------------------------------------------------------------------- |
+| `fontSize` | `number \| undefined`               | `100`   | The font size of the text object that the content is for, which other sizes are relative to. |
+| `theme`    | `PartialMarkdownTheme \| undefined` | `{}`    | [Styles](/docs/markdown/themes#elements) for each kind of element.                           |
+| `isInline` | `boolean \| undefined`              | `false` | Whether it's all one line, like a title, so that text like “1. Mercury” isn't a list.        |
 
 ## createMarkdownSlides
 
@@ -58,7 +58,7 @@ Animate(notes, {
 createMarkdownSlides(source: string, options?): Slide[]
 ```
 
-Makes slides from Markdown that isn't in a file, or in one that's imported as text:
+Makes slides from Markdown that isn't in a file or from a file that's imported as text:
 
 ```typescript
 import { createMarkdownSlides } from "presenter/markdown";
@@ -66,8 +66,8 @@ import { createMarkdownSlides } from "presenter/markdown";
 const slides = createMarkdownSlides("# Hello, world!", { theme });
 ```
 
-Importing a Markdown file does this for you. On its own, it needs to be given anything
-that the Markdown uses other than text and tables:
+Importing a Markdown file does this for you. On its own, `createMarkdownSlides` needs to
+be given anything that the Markdown uses other than text and tables:
 
 | Option     | Type                                                | Default      | Description                                                                       |
 | ---------- | --------------------------------------------------- | ------------ | --------------------------------------------------------------------------------- |

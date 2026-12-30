@@ -11,31 +11,31 @@ A scene is made of meshes. `ThreeBox` and `ThreeSphere` are simple shapes, and
 
 <Example module={threeTiles} code={threeTilesCode} />
 
-## Every mesh
+## Mesh properties
 
 Boxes, spheres, panels, and [models](/docs/3d/models) all have these properties, which
 can be animated along with `opacity`:
 
-| Property                              | Type                                  | Description                                                                     |
-| ------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------- |
-| `x`, `y`, `z`                         | `number`                              | Where its center is, or a model's own origin                                    |
-| `rotationX`, `rotationY`, `rotationZ` | `number`                              | Rotation around each axis, in degrees                                           |
-| `scale`                               | `number`                              | How big it is, as a multiple of its size                                        |
-| `scaleX`, `scaleY`, `scaleZ`          | `number`                              | Scale along one axis, multiplied by `scale`                                     |
-| `color`                               | `Color`                               | Color of a box or sphere. White by default. For a model, use `materialColor`.   |
-| `wireframe`                           | `boolean`                             | Whether to draw only the edges of a box's or sphere's triangles                 |
-| `parent`                              | `ThreeMesh \| ThreeModelNode \| null` | Another mesh, or a [part of a model](/docs/3d/models#parts), that it moves with |
+| Property                              | Type                                  | Description                                                                           |
+| ------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
+| `x`, `y`, `z`                         | `number`                              | Where the center of the mesh is, or a model's own origin                              |
+| `rotationX`, `rotationY`, `rotationZ` | `number`                              | Rotation around each axis, in degrees                                                 |
+| `scale`                               | `number`                              | How large the mesh is, as a multiple of its default size                              |
+| `scaleX`, `scaleY`, `scaleZ`          | `number`                              | Scale along one axis, multiplied by `scale`                                           |
+| `color`                               | `Color`                               | Color of a box or sphere. White by default. For a model, use `materialColor`.         |
+| `wireframe`                           | `boolean`                             | Whether to draw only the edges of a box's or sphere's triangles                       |
+| `parent`                              | `ThreeMesh \| ThreeModelNode \| null` | Another mesh, or a [part of a model](/docs/3d/models#parts), that the mesh moves with |
 
-### Moving together {/* #parent */}
+### Parent meshes {/* #parent */}
 
-A mesh with a `parent` moves, turns, scales, and fades with it. Its own position,
-rotation, and scale are measured from its parent:
+A mesh with a `parent` moves, turns, scales, and fades with the parent. The mesh's own
+position, rotation, and scale are measured from the parent:
 
 <Example module={threeMoon} code={threeMoonCode} />
 
-Both still go in the scene's list of meshes. An animation can change the parent, and the
-mesh stays where it is rather than jumping. Animate its position in the same animation
-to move it to a place on its new parent:
+Both meshes still need to be in the scene's list of meshes. An animation can change the
+parent, and the mesh stays where it is rather than jumping. Animate the mesh's position in
+the same animation to move the mesh to a place on the new parent:
 
 ```ts
 Animate(ball, { parent: hand, x: 0, y: 0, z: 0 });
@@ -46,8 +46,8 @@ Animate(ball, { parent: hand, x: 0, y: 0, z: 0 });
 | Property                        | Type             | Default | Description                                                                                              |
 | ------------------------------- | ---------------- | ------- | -------------------------------------------------------------------------------------------------------- |
 | `width`, `height`, `depth`      | `number`         | `1`     | Size along each axis                                                                                     |
-| `cornerRadius`                  | `number`         | `0`     | Radius of its rounded edges and corners                                                                  |
-| `front`                         | `SlideObject[]`  | `[]`    | Slide objects to draw on its front, which is the side that faces `+z`                                    |
+| `cornerRadius`                  | `number`         | `0`     | Radius of the box's rounded edges and corners                                                            |
+| `front`                         | `SlideObject[]`  | `[]`    | Slide objects to draw on the box's front, which is the side that faces `+z`                              |
 | `textureWidth`, `textureHeight` | `number \| null` | `null`  | Size of the coordinate system that `front` is drawn in. By default, 500 for each unit of the box's size. |
 
 A box that's 2 wide and 2 tall has a front that's 1000 by 1000, so its center is
@@ -55,11 +55,11 @@ A box that's 2 wide and 2 tall has a front that's 1000 by 1000, so its center is
 
 ## ThreeSphere
 
-| Property         | Type     | Default | Description                                                          |
-| ---------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `radius`         | `number` | `1`     | Distance from its center to its surface                              |
-| `widthSegments`  | `number` | `32`    | How many pieces it's made of from side to side. More looks smoother. |
-| `heightSegments` | `number` | `16`    | How many pieces it's made of from top to bottom                      |
+| Property         | Type     | Default | Description                                                                         |
+| ---------------- | -------- | ------- | ----------------------------------------------------------------------------------- |
+| `radius`         | `number` | `1`     | Distance from the sphere's center to its surface                                    |
+| `widthSegments`  | `number` | `32`    | How many pieces the sphere is made of from side to side. More pieces look smoother. |
+| `heightSegments` | `number` | `16`    | How many pieces the sphere is made of from top to bottom                            |
 
 ## ThreePresenterGroup
 

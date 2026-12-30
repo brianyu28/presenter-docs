@@ -1,13 +1,4 @@
-import {
-  Anchor,
-  Animate,
-  Circle,
-  Color,
-  defineObject,
-  Slide,
-  type SlideObject,
-  Text,
-} from "presenter";
+import { Anchor, Animate, Circle, Color, defineObject, Slide, type SlideObject, Text } from "presenter";
 
 const mars = Circle({
   x: 900,

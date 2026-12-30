@@ -131,7 +131,7 @@ const sidebars: SidebarsConfig = {
           "audience/questions",
           "audience/reactions",
         ]),
-        group("Going Live", "Open inputs, and let phones connect", [
+        group("Going Live", "Open inputs and let phones connect", [
           "audience/open-and-close",
           "audience/join-codes",
           "audience/relay",

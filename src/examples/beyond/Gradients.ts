@@ -1,11 +1,4 @@
-import {
-  Animate,
-  Circle,
-  Color,
-  LinearGradient,
-  Rectangle,
-  Slide,
-} from "presenter";
+import { Animate, Circle, Color, LinearGradient, Rectangle, Slide } from "presenter";
 
 const orange = Color("#f59e0b");
 const red = Color("#dc2626");

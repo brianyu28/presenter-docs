@@ -15,7 +15,7 @@ Variable<T>(initialValue: T, options?): Variable<T>
 
 <Example module={planetSize} code={planetSizeCode} />
 
-`initialValue` can be a number, or anything else, like text, `true`, or a list:
+`initialValue` can be a number or anything else, like text, `true`, or a list:
 
 <Example module={variableList} code={variableListCode} />
 
@@ -24,17 +24,17 @@ next, and several slides can use it.
 
 ## Options
 
-| Option       | Type     | Description                                                                                                                                                                                                    |
-| ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`       | `string` | What the variable is called in the navigator, and beside a [slider](/docs/interactivity/variable-slider). Variables with a name can be changed in the navigator, where your audience doesn't see the controls. |
-| `min`, `max` | `number` | The least and the most that a number can be set to.                                                                                                                                                            |
-| `step`       | `number` | What a number is rounded to a multiple of when it's set by hand, counting from `min`.                                                                                                                          |
+| Option       | Type     | Description                                                                                                                              |
+| ------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`       | `string` | The variable's name, shown beside a [slider](/docs/interactivity/variable-slider). Named variables can also be changed in the navigator. |
+| `min`, `max` | `number` | The least and the most that a number can be set to.                                                                                      |
+| `step`       | `number` | What a number is rounded to a multiple of when it's set by hand, counting from `min`.                                                    |
 
 ## Methods
 
 | Method      | Type                                                           | Description                                                                                                                          |
 | ----------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `get`       | `() => T`                                                      | Returns the value now, or what it's changing to.                                                                                     |
+| `get`       | `() => T`                                                      | Returns the value now or what it's changing to.                                                                                      |
 | `set`       | `(value: T \| ((current: T) => T), duration?: number) => void` | [Changes the value](#changing-a-variable).                                                                                           |
 | `reset`     | `() => void`                                                   | Goes back to the value that the slide's animations give it.                                                                          |
 | `subscribe` | `(listener: (value: T) => void) => () => void`                 | Calls a function each time the value that's shown changes, including partway through an animation. Returns a function that stops it. |
@@ -42,9 +42,9 @@ next, and several slides can use it.
 
 ## Changing a variable
 
-`set` changes a variable by hand, like when something is
-[clicked or dragged](/docs/interactivity/event-handling). Give it a new value, or a function
-that gets the current one:
+`set` changes a variable by hand, like when something is [clicked or
+dragged](/docs/interactivity/event-handling). Give it a new value or a function that
+gets the current one:
 
 ```typescript
 size.set(500);
@@ -52,8 +52,8 @@ size.set((current) => current + 50);
 size.set(500, 1000); // Over 1000 milliseconds
 ```
 
-What uses the variable moves to its new value over 400 milliseconds, or right away while
-something is dragged. Numbers stay between `min` and `max`, on a `step`.
+Objects that use the variable move to its new value over 400 milliseconds or right away
+while something is dragged. Numbers stay between `min` and `max`, on a `step`.
 
 Press R while presenting to reset every variable.
 
@@ -70,4 +70,4 @@ The variable doesn't need to be in the slide's `objects`. A value that you set b
 lasts until an animation changes the variable.
 
 In [exports](/docs/tools/cli#export), each variable has the value that animations give
-it, or its `initialValue`.
+it or its `initialValue`.

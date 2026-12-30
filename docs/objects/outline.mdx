@@ -12,8 +12,8 @@ Outline(props?): Outline
 
 <Example module={outlineBasics} code={outlineBasicsCode} />
 
-`around` is an object, or a list of them. The outline follows them as they move, even if
-they're in a group, and animating `around` moves it to others.
+`around` is an object or a list of them. The outline follows them as they move, even if
+they're in a group, and animating `around` moves the outline to other objects.
 
 For a part of the slide that isn't an object, like part of an image, leave out `around`
 and set a position and size:
@@ -26,19 +26,19 @@ Outline({ x: 400, y: 300, width: 1200, height: 800 });
 
 `Outline` supports these properties in addition to the [common properties](/docs/core/common-properties):
 
-| Property          | Type                                   | Default             | Description                                                                                 |
-| ----------------- | -------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
-| `around`          | `SlideObject \| SlideObject[] \| null` | `null`              | What to go around.                                                                          |
-| `gap`             | `number`                               | `20`                | Space between the outline and what it's around.                                             |
-| `gapX`, `gapY`    | `number \| null`                       | `null`              | Space on the sides, and above and below, instead of `gap`.                                  |
-| `x`, `y`          | `number`                               | `0`                 | Without `around`, where the outline's `anchor` goes.                                        |
-| `width`, `height` | `number`                               | `200`               | Without `around`, the size of the outline.                                                  |
-| `anchor`          | `Anchor`                               | `Anchor.TOP_LEFT`   | The [point](/docs/core/position-and-anchor#anchor) of the outline that sits at `x` and `y`. |
-| `strokeColor`     | `Color`                                | `Color.BLACK`       | The color of the line.                                                                      |
-| `strokeWidth`     | `number`                               | `10`                | The width of the line.                                                                      |
-| `cornerRadius`    | `number`                               | `0`                 | How round the corners are, in pixels.                                                       |
-| `fillColor`       | `Color \| LinearGradient`              | `Color.TRANSPARENT` | The color or [gradient](/docs/core/color#lineargradient) inside.                            |
-| `drawn`           | `number`                               | `1`                 | How much of the line is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).     |
+| Property          | Type                                   | Default             | Description                                                                                          |
+| ----------------- | -------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `around`          | `SlideObject \| SlideObject[] \| null` | `null`              | What to go around.                                                                                   |
+| `gap`             | `number`                               | `20`                | Space between the outline and what it's around.                                                      |
+| `gapX`, `gapY`    | `number \| null`                       | `null`              | Space on the sides, and above and below, instead of `gap`.                                           |
+| `x`, `y`          | `number`                               | `0`                 | Without `around`, where the outline's `anchor` is positioned.                                        |
+| `width`, `height` | `number`                               | `200`               | Without `around`, the size of the outline.                                                           |
+| `anchor`          | `Anchor`                               | `Anchor.TOP_LEFT`   | The [point](/docs/core/position-and-anchor#anchor) of the outline that is positioned at `x` and `y`. |
+| `strokeColor`     | `Color`                                | `Color.BLACK`       | The color of the line.                                                                               |
+| `strokeWidth`     | `number`                               | `10`                | The width of the line.                                                                               |
+| `cornerRadius`    | `number`                               | `0`                 | How round the corners are, in pixels.                                                                |
+| `fillColor`       | `Color \| LinearGradient`              | `Color.TRANSPARENT` | The color or [gradient](/docs/core/color#lineargradient) inside.                                     |
+| `drawn`           | `number`                               | `1`                 | How much of the line is drawn, from 0 to 1. See [`Draw`](/docs/animation/presets#draw).              |
 
 An outline in a [`Group`](/docs/objects/group) isn't counted when the group's size is
 measured.

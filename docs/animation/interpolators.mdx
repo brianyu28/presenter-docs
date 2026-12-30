@@ -5,32 +5,33 @@ import * as snapping from "@site/src/examples/beyond/Snapping";
 # Interpolators
 
 An interpolator finds the values between where a property starts and where it ends. The
-built-in ones are for numbers, colors, and gradients. Anything else switches right away,
-unless it's one of the [properties that move on their
-own](/docs/animation/animate#what-can-be-animated).
+built-in interpolators are for numbers, colors, and gradients. Anything else switches
+right away, unless it's one of the [properties that move on their
+own](/docs/animation/animate#animatable-properties).
 
-To change something else smoothly, or to change a number in another way, pass your own
-in an animation's `interpolators`:
+To change something else smoothly or to change a number in another way, pass your own
+interpolator in an animation's `interpolators`:
 
 <Example module={snapping} code={snappingCode} />
 
 ## Interpolator
 
-| Function      | Type                                                               | Description                                                                                                                                                                            |
-| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check`       | `(value: unknown, propertyName: string) => value is T`             | Returns whether this interpolator is for a property. It's called with the property's name, and with the value that it starts at and then the one that it ends at.                      |
-| `interpolate` | `(from: T, to: T, proportion: number, propertyName?: string) => T` | Returns the value to show. `proportion` is how far along the change is, after its [easing](/docs/animation/easing): 0 is the start and 1 is the end, though some easings go past them. |
+| Function      | Type                                                               | Description                                                                                                          |
+| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `check`       | `(value: unknown, propertyName: string) => value is T`             | Returns whether to use this interpolator, given a value and the property's name.                                     |
+| `interpolate` | `(from: T, to: T, proportion: number, propertyName?: string) => T` | Returns the value to show. `proportion` is the progress after [easing](/docs/animation/easing), usually from 0 to 1. |
 
-An animation tries each of its `interpolators` in order, and then the built-in ones. The
-first whose `check` returns `true` for both values is used. `interpolate` isn't called
-for the very start or end, which are always exactly the values that you wrote.
+An animation tries each of its `interpolators` in order and then the built-in ones. The
+first interpolator whose `check` returns `true` for both values is used. `interpolate`
+isn't called for the very start or end, which are always exactly the values that you
+wrote.
 
 An animation's `interpolators` are used for all of its properties, so have `check` look
 at the property's name, unless it's for every property with that type of value.
 
 ## Built-in interpolators
 
-| Interpolator                                          | What it does                                 |
+| Interpolator                                          | Behavior                                     |
 | ----------------------------------------------------- | -------------------------------------------- |
 | [`retypeText`](/docs/objects/text#textretype)         | Deletes old text and types new text          |
 | [`switchText`](/docs/objects/text#changing-text)      | Switches text right away, rather than fading |

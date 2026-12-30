@@ -13,17 +13,18 @@ const demo = ScreenCapture({ x: 400, y: 400, width: 3000, height: 1600 });
 Slide({ objects: [demo] });
 ```
 
-When the slide opens, the browser asks which window or screen to share. Sharing stops
-when the slide goes away.
+When the slide opens, the browser asks which window or screen to share. Sharing stops when
+the slide is no longer shown.
 
 ## Properties
 
-It returns a [`WebView`](/docs/objects/web-view#properties), and takes the same
-properties except for `src` and `mount`. These two are different:
+`ScreenCapture` returns a [`WebView`](/docs/objects/web-view#properties) and
+takes the same properties except for `src` and `mount`. These two properties are
+different:
 
-| Property    | Type        | Default          | Description                                                                   |
-| ----------- | ----------- | ---------------- | ----------------------------------------------------------------------------- |
-| `zoom`      | `number`    | `1`              | How much to enlarge the video from its own size. The box stays the same size. |
-| `alignment` | `Alignment` | `Alignment.LEFT` | Which side of the box the video is enlarged from, if there's a `zoom`         |
+| Property    | Type        | Default          | Description                                                                       |
+| ----------- | ----------- | ---------------- | --------------------------------------------------------------------------------- |
+| `zoom`      | `number`    | `1`              | How much to enlarge the video from its default size. The box stays the same size. |
+| `alignment` | `Alignment` | `Alignment.LEFT` | Which side of the box the video is enlarged from, if there's a `zoom`             |
 
 Set `poster` to an image to show in [exports](/docs/tools/cli#export).

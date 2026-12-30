@@ -1,11 +1,4 @@
-import {
-  Anchor,
-  Animate,
-  Color,
-  Rectangle,
-  Slide,
-  type Interpolator,
-} from "presenter";
+import { Anchor, Animate, Color, Rectangle, Slide, type Interpolator } from "presenter";
 
 const box = Rectangle({
   x: 500,

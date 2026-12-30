@@ -11,10 +11,10 @@ import * as swapLabel from "@site/src/examples/reference/SwapLabel";
 # Drawing Context
 
 The `draw` function of a [defined object](/docs/extensions/define-object) receives a
-context, `ctx`, as its second argument. It measures things, finds other objects, and
-follows changes.
+context, `ctx`, as its second argument. The context measures text, finds other objects,
+and follows changes.
 
-| Context                                            | Returns                                                |
+| Member                                             | Value                                                  |
 | -------------------------------------------------- | ------------------------------------------------------ |
 | [`slideSize`](#slidesize)                          | The slide's `width` and `height`                       |
 | [`transition(key)`](#transition)                   | What a property is changing from and to, or `null`     |
@@ -34,8 +34,8 @@ The size of the slide, for placing things relative to it:
 
 ## transition
 
-`ctx.transition(key)` returns how a property is changing, or `null` if it isn't. It
-works for every kind of property.
+`ctx.transition(key)` returns how a property is changing, or `null` if it isn't.
+`transition` works for every kind of property.
 
 <Example module={swapLabel} code={swapLabelCode} />
 
@@ -52,7 +52,7 @@ after a change to any of `keys`. It returns each layout with its `weight`, like 
 the old one and 0.3 for the new one. When nothing is changing, there's only one layout,
 with a weight of 1.
 
-It handles animations that overlap, so it's the best way to animate an object whose
+`layouts` handles animations that overlap, so it's the best way to animate an object whose
 parts change. See [Transition Helpers](/docs/extensions/transition-helpers) for a full
 example. If any of the `keys` are numbers, list them in
 [`discrete`](/docs/extensions/define-object#discrete) too.
@@ -66,9 +66,9 @@ around it:
 
 ## boundsAround
 
-`ctx.boundsAround(objects)` returns the box around an object, or a list of them, as they
-are now, partway through any animations. The result has an `origin`, with the `x` and `y`
-of its top-left corner, and a `size`, with its `width` and `height`.
+`ctx.boundsAround(objects)` returns the box around an object or a list of them, as they
+are now, partway through any animations. The result has an `origin`, with the `x` and
+`y` of its top-left corner, and a `size`, with its `width` and `height`.
 
 ```ts
 const bounds = ctx.boundsAround(title);
@@ -76,24 +76,24 @@ if (bounds === null) return [];
 const bottom = bounds.origin.y + bounds.size.height;
 ```
 
-It's `null` for objects whose size isn't known yet, like an image that's still loading. The
-box is in the coordinates of the object that's being drawn, even if the others are in groups
-somewhere else, and includes how they're turned. See the
-[caption example](/docs/extensions/define-object#references).
+The result is `null` for objects whose size isn't known yet, like an image that's still
+loading. The box is in the coordinates of the object that's being drawn, even if the
+others are in groups somewhere else, and includes the objects' rotation. See the [caption
+example](/docs/extensions/define-object#references).
 
 ## boundsOf
 
 `ctx.boundsOf(object)` returns the same kind of box for one object, to lay things out next
-to it. It's in the coordinates of whatever that object is in, such as its group, and leaves
-out its `rotation`, so that turning an object doesn't move the ones beside it. It works for
-objects that `draw` makes too.
+to it. The box is in the coordinates of whatever that object is in, such as its group, and
+leaves out its `rotation`, so that turning an object doesn't move the ones beside it.
+`boundsOf` works for objects that `draw` makes too.
 
 ## boundsOfPhrase
 
 `ctx.boundsOfPhrase(text, target)` finds part of a `Text`. It returns one box for each
 line that the phrase is on, each with an `origin`, a `size`, and the text's `rotation`.
 The `target` works like that of a [`TextHighlight`](/docs/objects/text-highlight). Leave
-it out for boxes around all of the text.
+`target` out for boxes around all of the text.
 
 <Example module={phraseArrow} code={phraseArrowCode} />
 

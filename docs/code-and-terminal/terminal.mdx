@@ -12,7 +12,8 @@ import * as terminalRerun from "@site/src/examples/reference/TerminalRerun";
 
 <Example module={terminalRun} code={terminalRunCode} />
 
-It comes from the `presenter-code` package, which doesn't need Shiki for terminals:
+`Terminal` comes from the `presenter-code` package, which doesn't need Shiki for
+terminals:
 
 ```bash
 npm install presenter-code
@@ -20,12 +21,12 @@ npm install presenter-code
 
 Like [`Code`](/docs/code-and-terminal/code), it returns a `group` to add to the slide's
 `objects`, and methods that each return the animations for one build. The same
-[rules](/docs/code-and-terminal/code#rules) apply: call the methods in order, and make a
+[rules](/docs/code-and-terminal/code#rules) apply: call the methods in order and make a
 new `Terminal` for each slide.
 
 ## Commands
 
-| Method                              | What it does                                                          |
+| Method                              | Description                                                           |
 | ----------------------------------- | --------------------------------------------------------------------- |
 | `run(command, output?, options?)`   | Types a command, presses Enter, prints its output, and shows a prompt |
 | `type(text, options?)`              | Types without pressing Enter                                          |
@@ -41,12 +42,12 @@ Use `type` and `enter` to pause on a command before running it, instead of using
 
 ## Output
 
-Output is a line, or a list of steps:
+Output is a line or a list of steps:
 
-| Step                | What it does                                              |
+| Step                | Behavior                                                  |
 | ------------------- | --------------------------------------------------------- |
 | A line              | Prints a line                                             |
-| `{ write: line }`   | Prints a line, and lets the next step continue it         |
+| `{ write: line }`   | Prints a line and lets the next step continue it          |
 | `{ wait: 500 }`     | Waits, in milliseconds                                    |
 | `{ input: "text" }` | Types text and presses Enter, like for a program's prompt |
 
@@ -67,11 +68,11 @@ terminal.run("ls", [[{ text: "src", color: "blue" }, "  package.json"]]);
 
 ### Colors
 
-A color is a Presenter.js [`Color`](/docs/core/color), or one of the terminal's own:
-`black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `gray`, or a
-bright color, like `brightRed`.
+A color is a Presenter.js [`Color`](/docs/core/color) or one of the terminal's own colors:
+`black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `gray`, or a bright
+color, like `brightRed`.
 
-Output saved from a real command keeps its colors. Save it to a file, and import it as
+Output saved from a real command keeps its colors. Save it to a file and import it as
 text:
 
 ```bash
@@ -84,7 +85,7 @@ import results from "./test.txt?raw";
 terminal.run("npm test", results);
 ```
 
-## Programs without a prompt
+## Hiding the prompt
 
 With `prompt: null`, a terminal shows only a program's output and what's typed into it:
 
@@ -102,9 +103,9 @@ The caret starts hidden without a prompt. `showCaret()` shows it.
 | `text`     | `Output`                   | `[]`          | Output that's there from the start, above the first prompt             |
 | `lines`    | `number \| null`           | Fits the text | How many lines to show at first                                        |
 | `cols`     | `number`                   | `60`          | How many columns to show at first                                      |
-| `grow`     | `boolean`                  | `true`        | Whether it grows to fit its output                                     |
-| `maxLines` | `number \| null`           | `12`          | How many lines it can grow to before it scrolls instead                |
-| `maxCols`  | `number \| null`           | `null`        | How many columns it can grow to. Longer lines are cut off.             |
+| `grow`     | `boolean`                  | `true`        | Whether the terminal grows to fit its output                           |
+| `maxLines` | `number \| null`           | `12`          | How many lines the terminal can grow to before it scrolls instead      |
+| `maxCols`  | `number \| null`           | `null`        | How many columns the terminal can grow to. Longer lines are cut off.   |
 | `edits`    | `Partial<TerminalOptions>` | `{}`          | Defaults for every [animation](#animation-options)                     |
 | `focus`    | `Partial<FocusOptions>`    | `{}`          | Defaults for every [focus](/docs/code-and-terminal/code#focus-options) |
 
@@ -128,7 +129,7 @@ Lines don't wrap, so make `cols` or `maxCols` big enough for the longest one.
 | --------------------- | ----------------------------------- | ----------------------- | --------------------------------------------------------------------------- |
 | `x`, `y`              | `number`                            | `0`                     | Position on the slide                                                       |
 | `anchor`              | `Anchor`                            | `Anchor.TOP_LEFT`       | Which part of the terminal is at `x` and `y`                                |
-| `opacity`             | `number`                            | `1`                     | How see-through the terminal is                                             |
+| `opacity`             | `number`                            | `1`                     | How opaque the terminal is, from 0 to 1                                     |
 | `fontFamily`          | `string`                            | A monospace system font | Any monospace font                                                          |
 | `fontSize`            | `number`                            | `100`                   | Size of the text                                                            |
 | `lineSpacing`         | `number`                            | `1.15`                  | Distance from one line to the next, as a multiple of the font size          |

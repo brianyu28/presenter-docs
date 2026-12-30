@@ -19,27 +19,27 @@ Objects are drawn in order, so later ones are in front of earlier ones.
 
 ## Properties
 
-| Property                   | Type                         | Default            | Description                                                                                                                                                                                                                |
-| -------------------------- | ---------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `objects`                  | `SlideObject[]`              | `[]`               | The [objects](/docs/objects) on the slide, from back to front.                                                                                                                                                             |
-| `animations`               | `SlideAnimation[]`           | `[]`               | The slide's [builds](#builds), in order.                                                                                                                                                                                   |
-| `title`                    | `string`                     | `""`               | The slide's name, shown in the navigator. Not drawn on the slide.                                                                                                                                                          |
-| `backgroundColor`          | `Color \| LinearGradient`    | The presentation's | The color or [gradient](/docs/core/color#lineargradient) behind the slide.                                                                                                                                                 |
-| `background`, `foreground` | `SlideLayer \| null`         | The presentation's | Objects behind and in front of the slide's own, instead of [the presentation's](/docs/core/presentation#every-slide). `null` is none.                                                                                      |
-| `notes`                    | `string \| null`             | `null`             | Presenter notes for when the slide opens, shown in the navigator. They can have [Markdown](/docs/markdown/syntax#text). Animations can have `notes` too.                                                                   |
-| `shortcut`                 | `string \| string[] \| null` | `null`             | One or more strings that jump to the slide: press G, type one, and press Enter.                                                                                                                                            |
-| `description`              | `string \| null`             | `null`             | A description of the slide for screen readers.                                                                                                                                                                             |
-| `transition`               | `SlideTransition \| null`    | The presentation's | How the slide before leads to this one, like a [`MatchTransition()`](/docs/animation/match-transition). It plays when advancing to the slide, but not when going back or jumping to it. `null` shows the slide right away. |
-| `autoPlayFirstBuild`       | `boolean`                    | `false`            | Whether advancing to this slide also plays its first build, for a slide that starts out looking like the end of the one before.                                                                                            |
-| `duration`                 | `number \| null`             | `null`             | How long the slide lasts in a [video](/docs/core/presentation#soundtrack), in milliseconds, including its transition. With `null`, it lasts as long as its transition and builds do.                                       |
-| `isStartKey`               | `boolean`                    | `false`            | Whether [exports](#key-builds) include how the slide looks before any builds.                                                                                                                                              |
-| `isEndKey`                 | `boolean`                    | `true`             | Whether exports include how the slide looks after its last build.                                                                                                                                                          |
-| `isAllKey`                 | `boolean`                    | `false`            | Whether exports include every build.                                                                                                                                                                                       |
+| Property                   | Type                         | Default            | Description                                                                                                                                                  |
+| -------------------------- | ---------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `objects`                  | `SlideObject[]`              | `[]`               | The [objects](/docs/objects) on the slide, from back to front.                                                                                               |
+| `animations`               | `SlideAnimation[]`           | `[]`               | The slide's [builds](#builds), in order.                                                                                                                     |
+| `title`                    | `string`                     | `""`               | The slide's name, shown in the navigator. Not drawn on the slide.                                                                                            |
+| `backgroundColor`          | `Color \| LinearGradient`    | The presentation's | The color or [gradient](/docs/core/color#lineargradient) behind the slide.                                                                                   |
+| `background`, `foreground` | `SlideLayer \| null`         | The presentation's | Objects behind and in front of the slide's own, instead of [the presentation's](/docs/core/presentation#every-slide). `null` is none.                        |
+| `notes`                    | `string \| null`             | `null`             | Presenter notes for when the slide opens, shown in the navigator. They can have [Markdown](/docs/markdown/syntax#text). Animations can have `notes` too.     |
+| `shortcut`                 | `string \| string[] \| null` | `null`             | One or more strings that jump to the slide: press G, type one of the strings, and press Enter.                                                               |
+| `description`              | `string \| null`             | `null`             | A description of the slide for screen readers.                                                                                                               |
+| `transition`               | `SlideTransition \| null`    | The presentation's | The transition from the previous slide, like a [`MatchTransition()`](/docs/animation/match-transition). `null` shows the slide right away.                   |
+| `autoPlayFirstBuild`       | `boolean`                    | `false`            | Whether advancing to this slide also plays its first build, for a slide that starts out looking like the end of the slide before.                            |
+| `duration`                 | `number \| null`             | `null`             | How long the slide lasts in a [video](/docs/core/presentation#soundtrack), in milliseconds, including its transition. `null` fits its transition and builds. |
+| `isStartKey`               | `boolean`                    | `false`            | Whether [exports](#key-builds) include how the slide looks before any builds.                                                                                |
+| `isEndKey`                 | `boolean`                    | `true`             | Whether exports include how the slide looks after its last build.                                                                                            |
+| `isAllKey`                 | `boolean`                    | `false`            | Whether exports include every build.                                                                                                                         |
 
 ## Builds
 
 Each item of `animations` is a **build**, which plays when you advance. A build is one
-animation, or a list of animations that play together:
+animation or a list of animations that play together:
 
 ```typescript
 Slide({
@@ -79,7 +79,7 @@ Slide({
 
 ## Notes
 
-`notes` can have Markdown, and can be indented to line up with the code around them:
+`notes` can have Markdown and can be indented to line up with the code around them:
 
 ```typescript
 Slide({
@@ -100,10 +100,10 @@ A single newline is the same as a space, so leave a blank line between paragraph
 extendSlide(slide: Slide, extension?: Partial<Slide> | null): Slide
 ```
 
-Returns a slide with more added to it, for functions that make slides from a template.
-The extension's `objects` go in front of the slide's own, and its `animations` play
-after the slide's own. Anything else in it, like `title` and `notes`, replaces the
-slide's.
+Returns a slide with more added to it, for functions that make slides from a template. The
+extension's `objects` go in front of the slide's own, and its `animations` play after the
+slide's own. Anything else in the extension, like `title` and `notes`, replaces the
+slide's own.
 
 ```typescript
 import { extendSlide, Slide, Text } from "presenter";

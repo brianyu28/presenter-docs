@@ -1,13 +1,4 @@
-import {
-  Anchor,
-  Animate,
-  Chart,
-  ChartKind,
-  Circle,
-  Color,
-  Slide,
-  Text,
-} from "presenter";
+import { Anchor, Animate, Chart, ChartKind, Circle, Color, Slide, Text } from "presenter";
 
 const chart = Chart({
   kind: ChartKind.LINE,

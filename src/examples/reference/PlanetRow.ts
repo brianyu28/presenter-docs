@@ -1,13 +1,4 @@
-import {
-  Animate,
-  blend,
-  Circle,
-  Color,
-  defineObject,
-  getPresence,
-  matchParts,
-  Slide,
-} from "presenter";
+import { Animate, blend, Circle, Color, defineObject, getPresence, matchParts, Slide } from "presenter";
 
 const COLORS: Record<string, Color> = {
   Venus: Color("#f59e0b"),

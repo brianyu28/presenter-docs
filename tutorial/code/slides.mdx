@@ -4,13 +4,14 @@ import * as planetSlides from "@site/src/examples/code/PlanetSlides";
 
 # Slides
 
-When you write slides in code, you choose exactly what's on each one, where it
-goes, and how it moves. If you haven't made a code presentation yet, start with
-[Your First Code Presentation](/tutorial/start#your-first-code-presentation).
+When you create slides with code, you can precisely define what objects are on
+the slide, where they're positioned, and how they animate. If you haven't made a
+code presentation yet, start with [Your First Code
+Presentation](/tutorial/start#your-first-code-presentation).
 
 ## Creating a slide
 
-Create a slide with `Slide`, and give it a list of `objects` to show. You can
+Create a slide with `Slide` and give it a list of `objects` to show. You can
 define slides anywhere, but it's often helpful for organization to keep each
 slide in a file of its own:
 
@@ -29,9 +30,10 @@ export const MarsSlide = Slide({
 The `title` is optional and isn't shown on the slide, but it's helpful for
 finding a slide in the navigator while presenting.
 
-## Adding a slide to a presentation
+## Adding a slide
 
-Import the slide in `src/presentation.ts`, and add it to `slides`:
+To add a slide to a presentation, import the slide in `src/presentation.ts` and
+add it to `slides`:
 
 ```typescript title="src/presentation.ts"
 import { Presentation } from "presenter";
@@ -59,9 +61,10 @@ want:
 
 Slides written in code can go next to slides written in Markdown, so you can
 write simple slides quickly in Markdown and save code for more complex needs.
-See [Combining Markdown with
-code](/tutorial/markdown/slides#combining-markdown-with-code).
+See [Adding code slides](/tutorial/markdown/slides#adding-code-slides) for more
+information.
 
 ## Next steps
 
-Continue to [Objects](/tutorial/code/objects) to learn what you can put on a slide.
+Continue to [Objects](/tutorial/code/objects) to learn what you can put on a
+slide.

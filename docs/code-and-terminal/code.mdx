@@ -10,12 +10,12 @@ import * as codeMorph from "@site/src/examples/reference/CodeMorph";
 
 # Code
 
-`Code(source, props)` shows code with syntax highlighting, and animates typing it,
+`Code(source, props)` shows code with syntax highlighting and animates typing it,
 changing it, and pointing at parts of it.
 
 <Example module={codeChanges} code={codeChangesCode} />
 
-It comes from a separate package, `presenter-code`. [Shiki](https://shiki.style) adds
+`Code` comes from a separate package, `presenter-code`. [Shiki](https://shiki.style) adds
 [syntax highlighting](/docs/code-and-terminal/languages-and-themes):
 
 ```bash
@@ -29,17 +29,17 @@ that each return the animations for one build.
 ## Rules
 
 A `Code` keeps track of what its code looks like after each animation, so that the next
-one starts from there.
+animation starts from there.
 
 1. **Call its methods in the order that the animations play.**
-2. **Use each `Code` on one slide.** Make a new one for each slide, even for the same
+2. **Use each `Code` on one slide.** Make a new `Code` for each slide, even for the same
    code.
 3. **Change each `Code` at most once in a build.** An edit, a `focus`, and a `scroll`
    can share a build, but two edits can't.
 
 ## Source
 
-The source can be a string, or a file's text. Vite imports a file as text with `?raw`:
+The source can be a string or a file's text. Vite imports a file as text with `?raw`:
 
 ```ts
 import before from "./code/greet1.py?raw";
@@ -77,7 +77,7 @@ Code that's already colored works too, as a list of lines that are each a list o
 | --------------------- | ----------------------------------- | ----------------------- | ------------------------------------------------------------------ |
 | `x`, `y`              | `number`                            | `0`                     | Position on the slide                                              |
 | `anchor`              | `Anchor`                            | `Anchor.TOP_LEFT`       | Which part of the block is at `x` and `y`                          |
-| `opacity`             | `number`                            | `1`                     | How see-through the block is                                       |
+| `opacity`             | `number`                            | `1`                     | How opaque the block is, from 0 to 1                               |
 | `fontFamily`          | `string`                            | A monospace system font | Any monospace font                                                 |
 | `fontSize`            | `number`                            | `100`                   | Size of the code                                                   |
 | `lineSpacing`         | `number`                            | `1.15`                  | Distance from one line to the next, as a multiple of the font size |
@@ -99,7 +99,7 @@ Code that's already colored works too, as a list of lines that are each a list o
 Each method returns the animations for one build. All of them take
 [edit options](#edit-options) last.
 
-| Method                            | What it does                              |
+| Method                            | Description                               |
 | --------------------------------- | ----------------------------------------- |
 | `write(options?)`                 | Types the code, when it started `hidden`  |
 | `to(code, options?)`              | Changes the code into another version     |
@@ -112,8 +112,8 @@ Each method returns the animations for one build. All of them take
 <Example module={codeEdits} code={codeEditsCode} />
 
 `to` is usually all you need. It finds the differences between the two versions, moves
-code that's in a new place, and types or deletes the rest. Use the others when you want
-to choose the exact change.
+code that's in a new place, and types or deletes the rest. Use the other methods when you
+want to choose the exact change.
 
 ### Morphing
 
@@ -132,7 +132,7 @@ that's in both versions moves to its new place, and the rest fades:
 | `msPerDelete`       | `number`            | `20`                | Milliseconds to delete each character. `8` for `erase`.                                                                      |
 | `pauseBetweenEdits` | `number`            | `300`               | Milliseconds between changes in different places                                                                             |
 | `shiftDuration`     | `number`            | `250`               | Milliseconds for lines to slide out of the way                                                                               |
-| `moveDuration`      | `number`            | `900`               | Milliseconds for code to move, or for all of a morph                                                                         |
+| `moveDuration`      | `number`            | `900`               | Milliseconds for code to move or for all of a morph                                                                          |
 | `moves`             | `boolean`           | `true`              | Whether code that's in a new place moves there, instead of being typed again. `false` for `replace`, `insert`, and `remove`. |
 | `instantIndent`     | `boolean`           | `true`              | Whether a new line's indentation appears all at once                                                                         |
 | `caret`             | `CaretMode`         | The block's `caret` | When to show [the caret](#the-caret) during this edit                                                                        |
@@ -147,10 +147,10 @@ that's inserted or moved.
 
 <Example module={codeFocus} code={codeFocusCode} />
 
-| Method                       | What it does                                                         |
+| Method                       | Description                                                          |
 | ---------------------------- | -------------------------------------------------------------------- |
 | `focus(target, options?)`    | Focuses on a [target](#targets), or a list of them, and nothing else |
-| `addFocus(target, options?)` | Focuses on more code, and keeps what's already in focus              |
+| `addFocus(target, options?)` | Focuses on more code and keeps what's already in focus               |
 | `unfocus(options?)`          | Ends the focus                                                       |
 
 The focus follows its code when an edit moves it. To focus on code as it's typed, put
@@ -179,7 +179,7 @@ both in one build, with the edit first:
 A target finds code by what it says. It finds code as it is at that point in the slide,
 after the animations before it.
 
-| Target                               | What it finds                                      |
+| Target                               | Match                                              |
 | ------------------------------------ | -------------------------------------------------- |
 | `"steps"`                            | The only place that these words appear             |
 | `/print\(.*\)/`                      | The only match of a regular expression             |
@@ -189,7 +189,7 @@ after the animations before it.
 | `{ lines: [3, 5] }`                  | Whole lines, from the first through the last       |
 | `{ from: "def", to: ":" }`           | From the start of one target to the end of another |
 
-If text appears more than once, the error lists the lines that it's on.
+If text appears more than once, the error lists the lines that the text is on.
 
 `code.find(target)` returns where a target is, as `start` and `end` offsets into
 `code.code`, which is the code after every animation so far.
@@ -198,7 +198,7 @@ If text appears more than once, the error lists the lines that it's on.
 
 A point is a place to insert code, move it to, or show the caret.
 
-| Point                | Where it is                                   |
+| Point                | Location                                      |
 | -------------------- | --------------------------------------------- |
 | `{ before: target }` | Just before a target                          |
 | `{ after: target }`  | Just after a target                           |
@@ -210,27 +210,27 @@ A point is a place to insert code, move it to, or show the caret.
 
 `caret` sets when the bar that shows where code is being typed appears.
 
-| `caret`    | When it shows                                       |
+| `caret`    | Visibility                                          |
 | ---------- | --------------------------------------------------- |
 | `"typing"` | While code is being typed                           |
 | `"always"` | From the first edit on, staying where each one ends |
 | `"never"`  | Never during an edit                                |
 
-`showCaret(point?, { duration? })` and `hideCaret({ duration? })` show and hide it in a
-build of their own.
+`showCaret(point?, { duration? })` and `hideCaret({ duration? })` show and hide the caret
+in a build of their own.
 
 ## Scrolling and size
 
-| Method                                   | What it does                               |
+| Method                                   | Description                                |
 | ---------------------------------------- | ------------------------------------------ |
 | `scroll(line, { duration? })`            | Scrolls until a line is at the top         |
 | `resize({ lines, cols }, { duration? })` | Changes how many lines and columns to show |
 
-Set `lines` to show part of a longer file, and then `scroll` through it.
+Set `lines` to show part of a longer file and then `scroll` through it.
 
 ## Animating the block
 
-`code.group` is one object, and can be animated like any other. As well as `x`, `y`,
+`code.group` is one object and can be animated like any other. As well as `x`, `y`,
 `opacity`, `scale`, and `rotation`, you can animate `fontSize`, `lineSpacing`, and the
 block's colors:
 
@@ -245,8 +245,8 @@ block's colors:
 a number to start from. Leave `text`, `focus`, `caret`, `lines`, `cols`, and `scrollTop`
 to the methods above.
 
-`code.group.width` and `code.group.height` are about how big the block is at first, for
-placing other objects next to it.
+`code.group.width` and `code.group.height` are the approximate size of the block before
+any animations, for placing other objects next to it.
 
 ## Windows
 
@@ -260,7 +260,7 @@ placing other objects next to it.
 | `titleColor`      | `Color`          | The theme's       | Color of the title                  |
 | `titleFontFamily` | `string`         | `titleFontFamily` | Font of the title                   |
 
-## Your own defaults
+## Custom defaults
 
 To use the same font and colors for all of a presentation's code, wrap `Code` in a
 function:

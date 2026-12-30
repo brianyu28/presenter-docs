@@ -19,18 +19,18 @@ has a list of `points`.
 
 ## Outlines
 
-Set a `strokeWidth` to give a shape an outline, and a `strokeColor` for its color. Use
+Set a `strokeWidth` to give a shape an outline and a `strokeColor` for its color. Use
 `Draw` to draw the outline:
 
 <Example module={outlines} code={outlinesCode} />
 
-`Transparent(blue)` is a see-through version of a color, so that animating to `blue`
-fades it in. For a shape that's only an outline, use `Color.TRANSPARENT`.
+`Transparent(blue)` is a transparent version of a color, so that animating to `blue` fades
+it in. For a shape that's only an outline, use `Color.TRANSPARENT`.
 
 ## Gradients
 
 Use a `LinearGradient` as a `fillColor` to blend from one color to another. Its `angle` is
-the direction that it goes, where 90 is from top to bottom:
+the direction of the gradient, where 90 is from top to bottom:
 
 <Example module={gradients} code={gradientsCode} />
 
@@ -49,6 +49,6 @@ slide.
 
 ## Learn more
 
-- [Rectangle](/docs/objects/rectangle), [Circle](/docs/objects/circle),
-  [Polygon](/docs/objects/polygon), and [Path](/docs/objects/path) in the reference
-  show additional properties for shapes.
+- See the reference for more information about [Rectangle](/docs/objects/rectangle),
+  [Circle](/docs/objects/circle), [Polygon](/docs/objects/polygon), and
+  [Path](/docs/objects/path).

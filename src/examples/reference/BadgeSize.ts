@@ -1,11 +1,4 @@
-import {
-  Animate,
-  Color,
-  defineObject,
-  Rectangle,
-  Slide,
-  Text,
-} from "presenter";
+import { Animate, Color, defineObject, Rectangle, Slide, Text } from "presenter";
 
 const Badge = defineObject({
   type: "Badge",

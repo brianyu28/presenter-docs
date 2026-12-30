@@ -1,11 +1,4 @@
-import {
-  Animate,
-  Circle,
-  Color,
-  Slide,
-  Variable,
-  VariableSlider,
-} from "presenter";
+import { Animate, Circle, Color, Slide, Variable, VariableSlider } from "presenter";
 
 const size = Variable(300, { name: "Size", min: 100, max: 600 });
 

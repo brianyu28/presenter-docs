@@ -13,7 +13,7 @@ VariableSlider(variable: Variable<number>, props?): VariableSlider
 
 <Example module={sliderOptions} code={sliderOptionsCode} />
 
-Drag the knob, or click the track. The arrow keys work too, after Tab selects the knob.
+Drag the knob or click the track. The arrow keys work too, after Tab selects the knob.
 The variable needs a `min` and a `max`, and its `step` is how far apart the slider's
 stops are.
 
@@ -23,12 +23,12 @@ stops are.
 
 | Property      | Type                   | Default                | Description                                                                                                                     |
 | ------------- | ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `x`, `y`      | `number`               | `0`                    | Where the slider's `anchor` goes.                                                                                               |
+| `x`, `y`      | `number`               | `0`                    | Where the slider's `anchor` is positioned.                                                                                      |
 | `width`       | `number`               | `800`                  | The width of the slider.                                                                                                        |
-| `anchor`      | `Anchor`               | `Anchor.TOP_LEFT`      | The [point](/docs/core/position-and-anchor#anchor) of the slider that sits at `x` and `y`.                                      |
+| `anchor`      | `Anchor`               | `Anchor.TOP_LEFT`      | The [point](/docs/core/position-and-anchor#anchor) of the slider that is positioned at `x` and `y`.                             |
 | `label`       | `string \| null`       | The variable's `name`  | The text above the left of the track.                                                                                           |
 | `format`      | `NumberFormat \| null` | `{}`                   | How to write the value, above the right of the track. `null` leaves it out. See [Number Formats](/docs/objects/number-formats). |
-| `showRange`   | `boolean`              | `false`                | Whether to write the least and the most that it can be, under the ends of the track.                                            |
+| `showRange`   | `boolean`              | `false`                | Whether to write the least and the most that the value can be, under the ends of the track.                                     |
 | `textStyle`   | `Partial<TextStyle>`   | `{ fontSize: 64 }`     | The [style](/docs/objects/text#style) of the slider's text.                                                                     |
 | `fillColor`   | `Color`                | `Color(37, 125, 224)`  | The color of the track before the knob.                                                                                         |
 | `trackColor`  | `Color`                | `Color(214, 217, 224)` | The color of the rest of the track.                                                                                             |
