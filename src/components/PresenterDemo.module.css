@@ -135,6 +135,13 @@
   padding: 1rem;
 }
 
+/* As wide as its longest line, since Safari cuts off anything outside of it while it fades in */
+.expandableCodeBlock code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
 .expandButton {
   display: inline-flex;
   align-items: center;

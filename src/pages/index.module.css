@@ -66,13 +66,14 @@
 }
 
 /* Lines up with the sections below, which have this margin too */
-@media screen and (min-width: 997px) {
+@media screen and (min-width: 880px) {
   .heroBanner {
     padding: 0 20px;
   }
 }
 
-@media screen and (max-width: 996px) {
+/* iPhone Duo is at least 890px wide in landscape, so it gets the slides beside the title */
+@media screen and (max-width: 879px) {
   .heroContent {
     padding-top: 3.5rem;
     padding-bottom: 1rem;
